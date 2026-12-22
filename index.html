@@ -354,13 +354,13 @@ const MOODS={
  warm:"warm golden hour light, nostalgic tones, soft haze, gentle contrast, natural colors",
  dark:"low-key lighting, single hard light source, deep blacks, muted palette, moody atmosphere"};
 const FORMAT={poster:"vertical poster, 4:5 aspect ratio",story:"vertical story, 9:16 aspect ratio",thumb:"YouTube thumbnail, 16:9 aspect ratio",social:"square social post, 1:1 aspect ratio",pack:"product packaging hero shot, square 1:1 aspect ratio"};
-function genPrompt(){
+function genPrompt(silent){
   const topic=$("#pTopic").value.trim()||"a moody still life";
   const m=MOODS[$("#pMood").value], f=FORMAT[$("#pType").value];
   $("#pOut").value=`Photorealistic ${f} about: ${topic}. ${m}. Shot on a full-frame camera, 50mm lens, realistic textures and natural skin tones, true-to-life colors, professional color grading. Composition: clear single focal point in the upper third, generous empty space on one side reserved for Arabic headline text, simple background with depth separation. No text, no letters, no logos, no watermarks, no cartoon or illustration style, no oversaturated colors. High detail, 4k, editorial quality.`;
-  toast("البرومبت جاهز");
+  if(!silent)toast("البرومبت جاهز");
 }
-$("#pGen").onclick=genPrompt;
+$("#pGen").onclick=()=>genPrompt();
 $("#pCopy").onclick=()=>{const t=$("#pOut");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast("تم النسخ")).catch(()=>{document.execCommand("copy");toast("تم النسخ")});};
 
 /* ===== 9) التابات والتشغيل ===== */
@@ -372,7 +372,7 @@ function showTab(t){
 $$(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
-renderTypes(); renderSizes(); compute(); renderChk(); genPrompt();
+renderTypes(); renderSizes(); compute(); renderChk(); genPrompt(true);
 showTab(((location.hash||"").replace("#","").replace("/",""))||get(S.tab,"spec"));
 window.addEventListener("hashchange",()=>{showTab((location.hash||"").replace("#","").replace("/",""));});
 </script>
