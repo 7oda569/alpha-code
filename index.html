@@ -839,14 +839,17 @@ function runOCR(){
   $("#ocrNote").textContent="بجهّز محرّك القراءة…";
   loadTess(err=>{
     if(err){$("#ocrNote").textContent="مقدرتش أحمّل محرّك القراءة — محتاج نت أول مرة.";btn.disabled=false;btn.textContent="اقرأ النص";return;}
-    Tesseract.recognize(SCAN.img,"ara+eng",{logger:m=>{if(m.status==="recognizing text")$("#ocrNote").textContent="بقرأ… "+Math.round(m.progress*100)+"٪";}})
-      .then(({data})=>{
+    Tesseract.createWorker("ara+eng",1,{workerPath:"./worker.min.js",workerBlobURL:false,
+      corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0",
+      langPath:"https://tessdata.projectnaptha.com/4.0.0",
+      logger:m=>{if(m.status==="recognizing text")$("#ocrNote").textContent="بقرأ… "+Math.round(m.progress*100)+"٪";}})
+      .then(async w=>{const {data}=await w.recognize(SCAN.img); await w.terminate();
         SCAN.text=(data.text||"").trim(); SCAN.words=data.words||[];
         $("#ocrOut").value=SCAN.text;
         $("#ocrNote").textContent="خلص — "+SCAN.text.split(/\s+/).filter(Boolean).length+" كلمة. راجع العربي، وارد يطلع مش دقيق.";
         btn.disabled=false; btn.textContent="اقرأ تاني"; renderFonts(); renderElems();
       })
-      .catch(e=>{$("#ocrNote").textContent="القراءة فشلت: "+e.message;btn.disabled=false;btn.textContent="اقرأ النص";});
+      .catch(e=>{$("#ocrNote").textContent="القراءة فشلت: "+(e&&e.message||e);btn.disabled=false;btn.textContent="اقرأ النص";});
   });
 }
 
