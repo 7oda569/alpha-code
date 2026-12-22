@@ -843,7 +843,7 @@ function runOCR(){
       corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0",
       langPath:"https://tessdata.projectnaptha.com/4.0.0",
       logger:m=>{if(m.status==="recognizing text")$("#ocrNote").textContent="بقرأ… "+Math.round(m.progress*100)+"٪";}})
-      .then(async w=>{const {data}=await w.recognize(SCAN.img); await w.terminate();
+      .then(async w=>{const cv=document.createElement("canvas");cv.width=SCAN.img.width;cv.height=SCAN.img.height;cv.getContext("2d").drawImage(SCAN.img,0,0);const {data}=await w.recognize(cv); await w.terminate();
         SCAN.text=(data.text||"").trim(); SCAN.words=data.words||[];
         $("#ocrOut").value=SCAN.text;
         $("#ocrNote").textContent="خلص — "+SCAN.text.split(/\s+/).filter(Boolean).length+" كلمة. راجع العربي، وارد يطلع مش دقيق.";
