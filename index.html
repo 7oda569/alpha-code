@@ -7,7 +7,7 @@
 <title>الدستور — دستور تصميم محمود</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Amiri:wght@700&family=Tajawal:wght@400;700&family=Reem+Kufi:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2A000C;--bg2:#3B0111;--card:#4A0016;--gold:#C8913E;--gold2:#E3B978;--w:#FDFEFE;--m:#C9A9A9;--line:rgba(200,145,62,.28);--ok:#57C08B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -152,6 +152,27 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <p class="note" style="margin:0">JPG أو PNG. الصورة الكبيرة بتتصغّر داخليًا للقياس، والأرقام نسبة مئوية فمش بتتأثر.</p>
   </div>
   <div id="scanOut"></div>
+  <div class="card" id="ocrCard">
+    <span class="lbl">قراءة النص من الصورة</span>
+    <button class="btn ghost" id="ocrBtn">اقرأ النص (OCR عربي + إنجليزي)</button>
+    <p class="note" id="ocrNote">أول مرة بيحمّل محرّك القراءة (~٢ ميجا)، بعدها بيشتغل من الكاش. الإنجليزي أدق من العربي.</p>
+    <textarea id="ocrOut" placeholder="النص هيظهر هنا، وتقدر تعدّله."></textarea>
+  </div>
+  <div class="card" id="elemCard">
+    <span class="lbl">العناصر المستخدمة</span>
+    <div id="elemList"><p class="note">ارفع صورة الأول، وبعدها العناصر هتتقص لوحدها.</p></div>
+  </div>
+  <div class="card" id="fontCard">
+    <span class="lbl">الخط — أقرب مطابقة</span>
+    <div id="fontList"><p class="note">بعد قراءة النص، هتشوفه مكتوب بكل خط وتختار الأقرب.</p></div>
+    <p class="note">مطابقة بالعين مش تحديد: معرفة الخط الحقيقي من صورة محتاجة موديل.</p>
+  </div>
+  <div class="card" id="libCard">
+    <span class="lbl">مكتبة التصاميم</span>
+    <input id="libName" placeholder="اسم التصميم (اختياري)">
+    <button class="btn" id="saveBtn">احفظ التصميم في المكتبة</button>
+    <div id="libList" style="margin-top:12px"></div>
+  </div>
   <h2 style="margin-top:20px"><span class="n">تحت التحليل</span>قائمة التحقق</h2>
   <p class="lead">١٢ بند قبل أي تسليم. بتتحفظ لوحدها.</p>
   <div class="bar"><i id="barFill"></i></div>
@@ -694,6 +715,141 @@ function renderScan(r){
   t2.getContext("2d").drawImage(window.__scanImg,0,0,t2.width,t2.height);
 }
 
+/* ===== 12) النص والعناصر والخطوط والمكتبة ===== */
+const SCAN={img:null,rep:null,regions:[],text:"",font:"Cairo",words:[]};
+const LKEY="dastour.lib";
+const FONTS2=[["Cairo","Cairo"],["Tajawal","Tajawal"],["Almarai","Almarai"],["Amiri","Amiri"],["Reem Kufi","Reem Kufi"],["Noto Kufi","Noto Kufi Arabic"],["Aref Ruqaa","Aref Ruqaa"]];
+const getLib=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||"[]")}catch(e){return[]}};
+function cropTo(img,x,y,w,h,maxw){
+  const c=document.createElement("canvas");
+  const sc=Math.min(1,maxw/Math.max(1,w));
+  c.width=Math.max(1,Math.round(w*sc)); c.height=Math.max(1,Math.round(h*sc));
+  c.getContext("2d").drawImage(img,x,y,w,h,0,0,c.width,c.height);
+  return c;
+}
+function findRegions(img,rep){
+  const sc=rep.sc, cw=rep.cw, ch=rep.ch;
+  const c=document.createElement("canvas"); c.width=cw;c.height=ch;
+  const cx=c.getContext("2d"); cx.drawImage(img,0,0,cw,ch);
+  const d=cx.getImageData(0,0,cw,ch).data;
+  const out=[]; const seen=new Uint8Array(cw*ch);
+  const cols=rep.pal.slice(1,4).map(p=>[parseInt(p.hex.substr(1,2),16),parseInt(p.hex.substr(3,2),16),parseInt(p.hex.substr(5,2),16),p.hex]);
+  for(const col of cols){
+    const mask=new Uint8Array(cw*ch);
+    for(let k=0,i=0;k<cw*ch;k++,i+=4){
+      const dr=d[i]-col[0],dg=d[i+1]-col[1],db=d[i+2]-col[2];
+      if(dr*dr+dg*dg+db*db<900) mask[k]=1;
+    }
+    const stack=[];
+    for(let k=0;k<cw*ch;k++){
+      if(!mask[k]||seen[k])continue;
+      stack.length=0; stack.push(k); seen[k]=1;
+      let n=0,minx=cw,maxx=0,miny=ch,maxy=0;
+      while(stack.length){
+        const q=stack.pop(), x=q%cw, y=(q-x)/cw; n++;
+        if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y;
+        const nb=[q-1,q+1,q-cw,q+cw];
+        for(const p2 of nb){ if(p2<0||p2>=cw*ch)continue; const px=p2%cw;
+          if(Math.abs(px-x)>1)continue;
+          if(mask[p2]&&!seen[p2]){seen[p2]=1;stack.push(p2);} }
+      }
+      if(n>cw*ch*0.0025){
+        out.push({x:minx,y:miny,w:maxx-minx+1,h:maxy-miny+1,hex:col[3],area:+(100*n/(cw*ch)).toFixed(1)});
+      }
+    }
+  }
+  out.sort((a,b)=>b.area-a.area);
+  const keep=[];
+  for(const r of out){
+    const dup=keep.some(k=>Math.abs(k.x-r.x)<6&&Math.abs(k.y-r.y)<6&&Math.abs(k.w-r.w)<8&&Math.abs(k.h-r.h)<8);
+    if(!dup)keep.push(r);
+    if(keep.length>=8)break;
+  }
+  return keep;
+}
+function renderElems(){
+  const img=SCAN.img, rep=SCAN.rep;
+  if(!img||!rep)return;
+  SCAN.regions=findRegions(img,rep);
+  const sc=rep.sc;
+  if(!SCAN.regions.length){$("#elemList").innerHTML='<p class="note">مفيش مناطق واضحة اتقصّت — ممكن التصميم متدرج أو صورة واحدة.</p>';return;}
+  $("#elemList").innerHTML=SCAN.regions.map((r,i)=>{
+    const x=Math.round(r.x/sc), y=Math.round(r.y/sc), w=Math.round(r.w/sc), h=Math.round(r.h/sc);
+    const cc=cropTo(img,x,y,w,h,220), url=cc.toDataURL("image/jpeg",0.8);
+    const q=encodeURIComponent(((SCAN.text||"").split("\n")[0]||"")+" "+r.hex);
+    return `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+      <img src="${url}" style="width:64px;height:64px;object-fit:contain;background:#2A000C;border-radius:8px;border:1px solid var(--line)">
+      <div style="flex:1">
+        <div style="font-size:12.5px">عنصر ${i+1} · <span dir="ltr">${r.hex}</span></div>
+        <div class="note" style="margin:2px 0 4px">${w}×${h}px · ${r.area}٪ من التصميم</div>
+        <a href="${url}" download="element-${i+1}.jpg" style="font-size:11.5px;color:var(--gold2)">حمّل القص</a>
+        <span style="color:#5A3A46"> · </span>
+        <a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--gold2)">دوّر على الأصل</a>
+      </div></div>`;
+  }).join("")+`<p class="note">القص بنفس دقة الصورة، فالعنصر الصغير هيفضل صغير — واللينك بيوصلك للأصل.</p>`;
+}
+function renderFonts(){
+  const sample=((SCAN.text||$("#ocrOut").value||"التايبوجرافي مش خط حلو").split("\n").filter(Boolean)[0]||"التايبوجرافي مش خط حلو").slice(0,40);
+  $("#fontList").innerHTML=FONTS2.map(([n,f])=>`<div class="fprev" data-f="${n}" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;cursor:pointer;background:${SCAN.font===n?"rgba(200,145,62,.16)":"#3B0111"}">
+     <div style="font-family:'${f}';font-size:22px;line-height:1.6;color:#F3E7D8">${sample}</div>
+     <div class="note" style="margin:0">${n}</div></div>`).join("");
+  $$("#fontList .fprev").forEach(el=>el.onclick=()=>{SCAN.font=el.dataset.f;renderFonts();});
+}
+function renderLib(){
+  const a=getLib();
+  if(!a.length){$("#libList").innerHTML='<p class="note">المكتبة فاضية. أي تصميم تحفظه هيتخزن هنا بصورته وعناصره.</p>';return;}
+  $("#libList").innerHTML=a.map((r,i)=>`<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+    <img src="${r.thumb}" style="width:54px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
+    <div style="flex:1">
+      <div style="font-size:12.5px">${r.name||"تصميم"} · <span dir="ltr">${r.w}×${r.h}</span></div>
+      <div class="note" style="margin:2px 0">${new Date(r.ts).toLocaleDateString("ar-EG")} · ${(r.pal||[]).slice(1,4).map(p=>p.hex).join(" · ")} · ${(r.elems||[]).length} عنصر</div>
+      <button class="btn ghost" data-open="${i}" style="padding:4px 8px;font-size:11px;width:auto;display:inline-block">افتح</button>
+      <button class="btn ghost" data-del="${i}" style="padding:4px 8px;font-size:11px;width:auto;display:inline-block;border-color:#8A3A48;color:#E2566B">امسح</button>
+    </div></div>`).join("");
+  $$("#libList [data-del]").forEach(b=>b.onclick=()=>{const a2=getLib();a2.splice(+b.dataset.del,1);localStorage.setItem(LKEY,JSON.stringify(a2));renderLib();});
+  $$("#libList [data-open]").forEach(b=>b.onclick=()=>{const r=getLib()[+b.dataset.open];
+    $("#libList").insertAdjacentHTML("afterbegin",`<div class="card" style="margin:8px 0"><span class="lbl">${r.name||"تصميم"}</span>
+    <div class="note">${r.w}×${r.h} · هامش ${r.margins?r.margins.left:""}٪ · مساحة فاضية ${r.empty}٪ · خط ${r.font||"—"}</div>
+    <p style="font-size:12.5px;white-space:pre-wrap;margin:6px 0">${(r.text||"").slice(0,500)}</p>
+    <div class="note">${(r.elems||[]).map(e=>e.hex).join(" · ")}</div></div>`);});
+}
+function saveToLib(){
+  if(!SCAN.img||!SCAN.rep){alert("ارفع صورة الأول");return;}
+  const img=SCAN.img, rep=SCAN.rep;
+  const th=cropTo(img,0,0,img.width,img.height,260);
+  const elems=SCAN.regions.map(r=>{const cc=cropTo(img,Math.round(r.x/rep.sc),Math.round(r.y/rep.sc),Math.round(r.w/rep.sc),Math.round(r.h/rep.sc),120);
+    return {hex:r.hex,thumb:cc.toDataURL("image/jpeg",0.7)};});
+  const rec={id:Date.now(),ts:Date.now(),name:$("#libName").value.trim(),w:img.width,h:img.height,
+    thumb:th.toDataURL("image/jpeg",0.7),pal:rep.pal,margins:rep.margins,empty:rep.empty,
+    text:$("#ocrOut").value||"",font:SCAN.font,elems};
+  const a=getLib(); a.unshift(rec);
+  try{localStorage.setItem(LKEY,JSON.stringify(a.slice(0,15)));}catch(e){alert("مساحة التخزين امتلت — امسح تصميم قديم.");return;}
+  $("#libName").value=""; renderLib(); alert("اتحفظ في المكتبة");
+}
+function loadTess(cb){
+  if(window.Tesseract)return cb();
+  const s=document.createElement("script");
+  s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";
+  s.onload=()=>cb(); s.onerror=()=>cb("err");
+  document.head.appendChild(s);
+}
+function runOCR(){
+  if(!SCAN.img){alert("ارفع صورة الأول");return;}
+  const btn=$("#ocrBtn"); btn.disabled=true; btn.textContent="بقرأ…";
+  $("#ocrNote").textContent="بجهّز محرّك القراءة…";
+  loadTess(err=>{
+    if(err){$("#ocrNote").textContent="مقدرتش أحمّل محرّك القراءة — محتاج نت أول مرة.";btn.disabled=false;btn.textContent="اقرأ النص";return;}
+    Tesseract.recognize(SCAN.img,"ara+eng",{logger:m=>{if(m.status==="recognizing text")$("#ocrNote").textContent="بقرأ… "+Math.round(m.progress*100)+"٪";}})
+      .then(({data})=>{
+        SCAN.text=(data.text||"").trim(); SCAN.words=data.words||[];
+        $("#ocrOut").value=SCAN.text;
+        $("#ocrNote").textContent="خلص — "+SCAN.text.split(/\s+/).filter(Boolean).length+" كلمة. راجع العربي، وارد يطلع مش دقيق.";
+        btn.disabled=false; btn.textContent="اقرأ تاني"; renderFonts(); renderElems();
+      })
+      .catch(e=>{$("#ocrNote").textContent="القراءة فشلت: "+e.message;btn.disabled=false;btn.textContent="اقرأ النص";});
+  });
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
@@ -705,12 +861,14 @@ $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); renderFund(); genPrompt(true);
+renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); renderFund(); renderLib(); genPrompt(true);
 const fI=document.getElementById("fImg");
 if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
- im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);renderScan(r);}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
+ im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);SCAN.img=im;SCAN.rep=r;SCAN.text="";renderScan(r);renderElems();renderFonts();}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
  im.onerror=()=>{document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">الملف مش صورة مقروءة.</p></div>';};
  im.src=u;};
+const oB=document.getElementById("ocrBtn"); if(oB)oB.onclick=runOCR;
+const sB=document.getElementById("saveBtn"); if(sB)sB.onclick=saveToLib;
 showTab(_hp[0]||get(S.tab,"spec"));
 window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
