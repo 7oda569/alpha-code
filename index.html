@@ -840,8 +840,8 @@ function runOCR(){
   loadTess(err=>{
     if(err){$("#ocrNote").textContent="مقدرتش أحمّل محرّك القراءة — محتاج نت أول مرة.";btn.disabled=false;btn.textContent="اقرأ النص";return;}
     Tesseract.createWorker("ara+eng",1,{workerPath:"./worker.min.js",workerBlobURL:false,
-      corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0",
-      langPath:"https://tessdata.projectnaptha.com/4.0.0",
+      corePath:"./core",
+      langPath:"./lang",
       logger:m=>{if(m.status==="recognizing text")$("#ocrNote").textContent="بقرأ… "+Math.round(m.progress*100)+"٪";}})
       .then(async w=>{const cv=document.createElement("canvas");cv.width=SCAN.img.width;cv.height=SCAN.img.height;cv.getContext("2d").drawImage(SCAN.img,0,0);const {data}=await w.recognize(cv); await w.terminate();
         SCAN.text=(data.text||"").trim(); SCAN.words=data.words||[];
