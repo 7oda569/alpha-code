@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B0111">
+<title>الدستور — دستور تصميم محمود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2A000C;--bg2:#3B0111;--card:#4A0016;--gold:#C8913E;--gold2:#E3B978;--w:#FDFEFE;--m:#C9A9A9;--line:rgba(200,145,62,.28);--ok:#57C08B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#3B0111,#2A000C 60%,#220009);color:var(--w);font-family:Cairo,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;padding-bottom:84px}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 8px;text-align:center}
+.logo{font-family:Amiri,serif;font-size:36px;color:var(--gold);line-height:1.1}
+.sub{font-size:12px;color:var(--m);margin-top:4px}
+h2{font-size:18px;margin:16px 0 4px}
+h2 .n{display:block;font-size:12px;color:var(--gold);font-weight:400}
+p.lead{color:var(--m);font-size:12.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.lbl{font-size:12px;color:var(--gold2);font-weight:700;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chip{background:#3B0111;border:1px solid var(--line);color:var(--w);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--gold);color:#2A000C;border-color:var(--gold);font-weight:700}
+select,input,textarea{width:100%;background:#3B0111;color:var(--w);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:14px;margin-bottom:9px}
+textarea{min-height:120px;resize:vertical;direction:ltr;text-align:left;font-size:12.5px;line-height:1.6}
+.btn{display:block;width:100%;background:var(--gold);color:#2A000C;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-weight:400;font-size:13px;padding:9px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:13px}.row .k small{display:block;font-size:10.5px;color:var(--m);line-height:1.5}
+.row .v{font-size:14.5px;font-weight:700;color:var(--gold2);white-space:nowrap;direction:ltr}
+.tag{display:inline-block;font-size:10px;background:rgba(200,145,62,.16);color:var(--gold2);border-radius:5px;padding:0 6px;margin-inline-start:5px}
+.preview{background:#3B0111;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;overflow:hidden}
+.pv-h{font-weight:900;line-height:1.1;color:var(--gold)}
+.pv-s{color:var(--gold2);margin-top:6px}
+.pv-b{color:#F3E7D8;margin-top:6px}
+#chkCount{direction:ltr;text-align:right}
+.note{font-size:11px;color:var(--m);line-height:1.7;margin:8px 0 0}
+section{display:none}section.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(42,0,12,.97);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:9}
+.nav{max-width:480px;margin:0 auto;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;background:none;border:0;color:var(--m);font:inherit;font-size:10.5px;padding:6px 2px;cursor:pointer;line-height:1.3}
+.nav button b{display:block;font-size:15px;margin-bottom:1px;font-weight:400}
+.nav button.on{color:var(--gold)}
+.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:var(--card)}
+.acc>button{width:100%;text-align:right;background:none;border:0;color:var(--w);font:inherit;font-size:14px;font-weight:700;padding:12px 13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.acc>button i{color:var(--gold);font-style:normal;font-size:12px}
+.acc .body{display:none;padding:0 13px 10px}
+.acc.open .body{display:block}
+.rule{padding:9px 0;border-top:1px dashed rgba(200,145,62,.18)}
+.rule p{margin:0;font-size:12.8px;line-height:1.75}
+.rule .num{color:var(--gold2);font-weight:700;direction:ltr;display:inline-block;font-size:12px}
+.rule .src{display:block;font-size:10.5px;color:var(--m);margin-top:2px}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;background:var(--card);cursor:pointer}
+.chk .box{flex:0 0 20px;height:20px;border:1.5px solid var(--gold);border-radius:6px;margin-top:3px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#2A000C}
+.chk.done .box{background:var(--gold)}
+.chk.done .t{color:var(--m);text-decoration:line-through}
+.chk .t{font-size:13px;line-height:1.6}
+.bar{height:7px;background:#3B0111;border-radius:99px;overflow:hidden;margin:4px 0 12px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:.25s}
+.sw{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18);cursor:pointer}
+.sw:last-child{border-bottom:0}
+.dot{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);flex:0 0 38px}
+.sw b{font-size:12.5px;font-weight:400;display:block;color:var(--m)}
+.sw code{font-size:13px;color:var(--gold2);direction:ltr}
+.lock{background:#3B0111;border:1px solid var(--line);border-radius:12px;padding:20px 12px;text-align:center;margin-top:10px}
+.lock .nm{font-family:Amiri,serif;font-size:30px;color:var(--gold)}
+.lock .gd{font-size:10px;letter-spacing:.42em;color:var(--gold2);margin-top:4px;direction:ltr}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#2A000C;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.mis{font-size:12.5px;color:var(--m);padding:6px 0;border-bottom:1px dashed rgba(200,145,62,.15)}
+.mis:last-child{border:0}
+footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">الدستور</div>
+  <div class="sub">دستور تصميم محمود · كل رقم مربوط بقاعدة</div>
+</header>
+
+<section id="s-spec" class="on">
+  <h2><span class="n">القسم ١</span>مولّد المواصفات</h2>
+  <p class="lead">اختار نوع التصميم ومقاسه، وخُد الأرقام جاهزة.</p>
+  <div class="card">
+    <span class="lbl">نوع التصميم</span>
+    <div class="chips" id="types"></div>
+    <span class="lbl">المقاس</span>
+    <select id="size"></select>
+  </div>
+  <div class="card" id="specOut"></div>
+  <div class="card">
+    <span class="lbl">معاينة السكيل</span>
+    <div class="preview" id="pv">
+      <div class="pv-h" id="pvH">الكلام بيبان قبل ما يتقري</div>
+      <div class="pv-s" id="pvS">العنوان ٢٠٠٪ من النص، والمساند ١٣٥٪</div>
+      <div class="pv-b" id="pvB">النص الأساسي بتباعد أسطر ١٧٠٪ في العربي، وطول السطر بين ٤٥ و٩٠ حرف، ومحاذاة على محور واحد.</div>
+    </div>
+    <p class="note">المعاينة مصغّرة بالنسبة والتناسب، عشان تشوف الفرق بين المستويات قبل ما تفتح البرنامج.</p>
+  </div>
+</section>
+
+<section id="s-lib">
+  <h2><span class="n">القسم ٢</span>المكتبة</h2>
+  <p class="lead">كل قاعدة بجملتها ورقمها ومصدرها.</p>
+  <div id="lib"></div>
+</section>
+
+<section id="s-check">
+  <h2><span class="n">القسم ٣</span>قائمة التحقق</h2>
+  <p class="lead">١٢ بند قبل أي تسليم. بتتحفظ لوحدها.</p>
+  <div class="bar"><i id="barFill"></i></div>
+  <p class="note" id="chkCount" style="margin:0 0 10px">٠ / ١٢</p>
+  <div id="chk"></div>
+  <button class="btn ghost" id="chkReset">تصفير القائمة</button>
+  <h2 style="margin-top:22px"><span class="n">تحت القائمة</span>الغلطات الشائعة</h2>
+  <div class="card" id="mistakes"></div>
+</section>
+
+<section id="s-id">
+  <h2><span class="n">القسم ٤</span>هويتي</h2>
+  <p class="lead">الألوان والخطوط والقواعد العربية. دوس على أي لون ينسخ الكود.</p>
+  <div class="card" id="swatches"></div>
+  <div class="card" id="fonts"></div>
+  <div class="card" id="arRules"></div>
+  <div class="lock">
+    <div class="nm">Mhamoud ∞</div>
+    <div class="gd">GRAPHIC DESIGN</div>
+  </div>
+</section>
+
+<section id="s-prompt">
+  <h2><span class="n">القسم ٥</span>مولّد البرومبت</h2>
+  <p class="lead">برومبت صورة إنجليزي جاهز، واقعي مش كرتوني، ومن غير نص جوه الصورة.</p>
+  <div class="card">
+    <span class="lbl">نوع التصميم</span>
+    <select id="pType">
+      <option value="poster">بوستر</option>
+      <option value="story">ستوري</option>
+      <option value="thumb">ثمنيل يوتيوب</option>
+      <option value="social">بوست سوشيال</option>
+      <option value="pack">باكجنج</option>
+    </select>
+    <span class="lbl">الموضوع</span>
+    <input id="pTopic" value="لاعب كورة في ملعب ليلي" placeholder="اكتب الموضوع">
+    <span class="lbl">المود</span>
+    <select id="pMood">
+      <option value="cinematic">سينمائي</option>
+      <option value="clean">نظيف</option>
+      <option value="luxury">فخم</option>
+      <option value="sport">رياضي</option>
+      <option value="warm">حنين</option>
+      <option value="dark">غامق</option>
+    </select>
+    <button class="btn" id="pGen">ولّد البرومبت</button>
+  </div>
+  <div class="card">
+    <span class="lbl">البرومبت</span>
+    <textarea id="pOut" readonly></textarea>
+    <button class="btn ghost" id="pCopy">انسخ</button>
+    <p class="note" id="pTip">سيب مساحة فاضية للنص العربي، وحطه بعد كده في فوتوبيا أو كانفا.</p>
+  </div>
+</section>
+
+<footer>الدستور · نسخة ١ · كل رقم مربوط بقاعدة</footer>
+</div>
+
+<nav><div class="nav">
+  <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
+  <button data-t="lib"><b>▤</b>المكتبة</button>
+  <button data-t="check"><b>✓</b>التحقق</button>
+  <button data-t="id"><b>◆</b>هويتي</button>
+  <button data-t="prompt"><b>✎</b>البرومبت</button>
+</div></nav>
+<div id="toast">تم النسخ</div>
+<script>
+/* ===== 1) إعدادات الأنواع والمقاسات ===== */
+const TYPES={
+  poster:{name:"بوستر",factor:.030,unit:8,lead:1.70,sizes:["1080×1350","1080×1080","1080×1920","A4 مطبوع 2480×3508"]},
+  story:{name:"ستوري",factor:.028,unit:4,lead:1.70,sizes:["1080×1920","1080×1350"]},
+  thumb:{name:"ثمنيل",factor:.045,unit:8,lead:1.55,sizes:["1280×720","1080×1080"]},
+  social:{name:"سوشيال",factor:.030,unit:4,lead:1.65,sizes:["1080×1080","1080×1350","1200×630"]},
+  pack:{name:"باكجنج",factor:.022,unit:8,lead:1.60,sizes:["1000×1000 dieline","1500×1500"]}
+};
+const dims=s=>{const m=s.match(/(\d+)×(\d+)/);return{w:+m[1],h:+m[2]};};
+
+/* ===== 2) المكتبة: كل قاعدة بجملتها ورقمها ومصدرها ===== */
+const LIB=[
+{t:"التايبوجرافي",r:[
+["حجم النص الأساسي من 10 لـ 12 نقطة في المطبوع، ومتقربش من 9","10–12pt","The Futur · Satori"],
+["وعلى الشاشة من 15 لـ 25 بكسل للنص الأساسي","15–25px","Satori Graphics"],
+["تباعد الأسطر من 120٪ لـ 145٪ من حجم الخط: خط 10 نقطة يبقى تباعده 12 لـ 14.5","120–145%","Butterick"],
+["طول السطر من 45 لـ 90 حرف مع المسافات؛ أقل من كده العين تقطع كتير، وأكتر تتوه","45–90","Butterick"],
+["العنوان الرئيسي من 180٪ لـ 200٪ من حجم النص، والفرعي 130٪ لـ 150٪","180–200%","The Futur"],
+["التباين بالقفز مش بالتدريج: من Light لـ Bold، ومن 30 لـ 15","jump","The Futur"],
+["خط واحد، أو خطين من تصنيفين مختلفين (سيريف مع سانس). خطين سانس مع بعض = صراع","2 max","Satori"],
+["محاذاة على محور واحد: حافة واحدة لكل البلوك، مش كل سطر في حاله","1 axis","Gareth David"],
+["الكابيتال أقل من سطر واحد، ومعاها تباعد حروف 5٪ لـ 12٪ (لاتيني بس)","5–12%","Butterick"],
+["في العربي: تباعد الأسطر أعلى من اللاتيني، ابدأ من 1.6 واختبر","≥1.6","تقرير التايبوجرافي"],
+["في العربي: ممنوع تباعد الحروف لأنه بيفك وصل الحروف، وممنوع الكابيتال","0","تقرير التايبوجرافي"],
+["Amiri بيخفي الميم في «كما» و«لما»، فخليه للعناوين الكبيرة بس، والنص Cairo أو Tajawal","Amiri >","تقرير التايبوجرافي"]]},
+{t:"اللوجو",r:[
+["البراند هو انطباع العميل، واللوجو مجرد رمز ليه. لو اللوجو حلو والباقي مش متسق، مفيش براند","brand ≠ logo","The Futur"],
+["مساحة الحماية حوالين اللوجو = ارتفاع الحرف (X) من الأربع جهات، وممنوع أي عنصر يدخلها","X","Satori"],
+["قلّل اللوجو لحد ما يبوظ، وسجّل الحجم ده كحد أدنى، وامنع أي استخدام تحته","min size","Satori"],
+["الشبكة تُستخدم للبناء من الأول، مش تتلزق على الشكل بعد ما تخلص عشان تبرره","build first","Creative Bloq"],
+["سلّم 3 نسخ على الأقل: أفقي، عمودي، أيقونة. ونسخة أبيض ونسخة أسود قبل أي لون","3 + B/W","Satori"],
+["أربع عائلات: Wordmark، Pictorial، Abstract، ونظام لوجو من أصل واحد","4","Vox"],
+["ياهو 2013 لفّت علامة التعجب 9 درجات وقالت «رياضية»، والنقاد قالوا ده تبرير مش تصميم","9°","Vox"],
+["معنى اللوجو بييجي من الاستخدام مش من الرسم","—","Vox"]]},
+{t:"اللاي أوت",r:[
+["خمسة مبادئ تحكم كل تكوين: القرب، المساحة الفارغة، المحاذاة، التباين، التكرار","5","LearnFree"],
+["اختار الشبكة الأول: Baseline، Column، Modular، Manuscript، أو هرمية","grid 1st","Satori"],
+["في شبكة السطور كل الأحجام مضاعفات تباعد النص: نص 14 → عنوان 28، مش 22","14→28","Satori"],
+["هامش خارجي من 5٪ لـ 8٪ من عرض التصميم: على 1080 يبقى 54 لـ 86 بكسل","5–8%","Gareth David"],
+["كسر واحد منظم أفضل من عشر كسرات: صورة على 3 أعمدة تلفت، 5 عناصر برة الشبكة فوضى","1 break","Gareth David"],
+["الهرمية بتتظبط بثلاث أدوات: الحجم، والتغميق، والقرب من المدخل","3 tools","Satori"],
+["مسافات متساوية في كل حتة = مفيش تجميع ومفيش أولوية","×","LearnFree"]]},
+{t:"الكولور جريدنج",r:[
+["مرحلتين بالترتيب: تصحيح (توازن أبيض، تعريض، هايلايت، نويز، مطابقة الكادرات) وبعدين جريدنج","2 steps","Film Riot"],
+["المساحة اللونية Rec.709 للتوزيع العادي، وRec.2020 وHDR للسينما","709","Film Riot"],
+["اللوكات الأساسية: Teal & Orange، Bleach Bypass، Cross-processing، Desaturated gritty، Pastel، Day-for-night، أبيض وأسود","7 looks","Learn Color Grading"],
+["حماية البشرة أهم من اللوك: hue-vs-hue curve بتمنع الوش من الاحمرار","skin 1st","Film Riot"],
+["التشبع بيتظبط مش بيتفتح على الآخر؛ اللوك القوي من التباين والظل","not 100%","AAA Presets"],
+["الطابع يبدأ من التصوير: إضاءة وديكور وخامات. البوست مش بيصلّح صورة مش متظبطة","on set","Film Supply"],
+["تحط LUT جاهز على كل حاجة من غير تعديل = نتيجة طينية","×","Film Riot"]]},
+{t:"الباكجنج",r:[
+["الانطباع الأول بياخد حوالي 200 مللي ثانية، والقرار بيتبني في أول 3 ثواني على الرف","200ms / 3s","Confetti"],
+["حوالي 70٪ من قرارات الشراء بتاخد في المتجر نفسه، فالرف هو ساحة المعركة","70%","Jukebox"],
+["اختبار إجباري: صغّر التصميم لـ 100×100 بكسل. لو الاسم مش مقروء، التصميم مش جاهز","100×100","Satori"],
+["طبقتين: طبقة العلامة (اسم كبير ووعد واضح)، وطبقة وظيفية (مكونات، باركود، تحذيرات) بخط تاني بسيط","2 layers","Jukebox"],
+["مواصفات التسليم: CMYK مش RGB، لون العلامة Pantone، bleed، صور 300dpi، خطوط outlined، dielines على layer منفصلة","300dpi","Jukebox"],
+["الخامة جزء من الهوية: مطفي أو المع أو Spot UV، وكل واحدة ليها إحساس مختلف في الإيد","finish","Jukebox"],
+["الهيكل نفسه بيتصمم قبل الوش، ولو الهيكل غلط مفيش جرافيك بينقذه","dieline 1st","GraphiqVibe"]]},
+{t:"حركة العين",r:[
+["في النص والويب العين بتمشي على شكل F: تثبيتات أكتر في أعلى الصفحة وعلى أول الكلام","F","NN/g"],
+["في البوسترات: العنوان والصور بياخدوا أعلى عدد تثبيتات (دراسة: 20 تثبيت للعنوان)","20 fix","Ateneo"],
+["مسار واحد مقصود: مدخل (وش أو تباين أو سؤال) → عنوان → صورة → معلومة → إجراء","1 path","StudioBinder"],
+["من 3 لـ 4 نقاط توقف كحد أقصى في التصميم الواحد","3–4","NN/g"],
+["أدوات التوجيه: اتجاه نظر الشخصية، الخطوط والأسهم، تكرار لون واحد، وتدرّج الحدة للضباب","4 tools","StudioBinder"],
+["اختبارين: صغّر لـ 25٪ وشوف عينك بتبدأ فين، وبعدين Gaussian Blur 3 بكسل","25% / 3px","تقرير حركة العين"]]},
+{t:"ألوان من الطبيعة",r:[
+["صورة واحدة بإضاءة واحدة، واسحب منها 5 ألوان: مسيطر، ثانوي، لمسة، محايد غامق، محايد فاتح","5","Adobe Color"],
+["التوزيع 60/30/10: لون مسيطر 60٪، ثانوي 30٪، لمسة 10٪","60/30/10","freeCodeCamp"],
+["الطبيعة نادرًا بتطلع مشبعة 100٪: نزّل التشبع 10٪ لـ 20٪ قبل ما تستخدم اللون","−10–20%","Pat Kay"],
+["اسحب من الظل والمتون مش من الهايلايت، لأن الهايلايت بيطلع أبيض محروق","shadows","Pat Kay"],
+["اختبر التباين 4.5:1 للنص العادي و3:1 للنص الكبير (WCAG AA)","4.5:1","WCAG"],
+["سيب لون محايد للتنفس: رمادي أو بيج. من غيره التصميم بيبقى صرخة","1 neutral","Pat Kay"]]},
+{t:"براند صحي",r:[
+["الأساس في جملة واحدة: لمين؟ بيوعد بإيه؟ وبيختلف إزاي؟ لو مش قادر تكتبها، مفيش براند","1 sentence","The Futur"],
+["النظام البصري: لوجو + 3 ألوان + خطين + شبكة + قواعد استخدام","1 system","The Futur"],
+["نظام صوت: 5 كلمات بتستخدمها و5 ممنوعة، عشان النبرة تفضل واحدة","5+5","HubSpot"],
+["دليل استخدام قصير 10 لـ 15 صفحة بيقول اتعمل إيه وممنوع إيه؛ الدليل الطويل محدش بيقراه","10–15pg","Frontify"],
+["الخطوة الأولى تشخيص مش تصميم: جرد كل نقاط التلامس وقيم الاتساق قبل أي حكم","audit","Frontify"],
+["تدقيق كل 6 شهور، وقياس واحد: هل الناس بتعرفك من غير ما تشوف اسمك؟","6 mo","Frontify"]]},
+{t:"فكّ البوستر",r:[
+["تباين الأبيض النقي قصاد الأسود المقفول، مش رمادي على رمادي","100%","فك البوسترات"],
+["تلات طبقات عمق: خلفية، عنصر متوسط، وعنصر قدام. من غيرها التصميم بيبقى ملزوق","3 layers","فك البوسترات"],
+["الدائرة كأداة تركيب: بتحصر الوش أو العنوان وتعمل بؤرة ببلاش","circle","فك البوسترات"],
+["النص يدخل جوه الصورة ويخرج من الكادر، مش يقف على الحافة","in-frame","فك البوسترات"],
+["ريم لايت بدل الظل الأسود: بيطلع الشخصية من الخلفية من غير ما توسّخها","rim light","فك البوسترات"],
+["شعار واحد لكل نادي، وصف رعاة بقاعدة واحدة (نفس الطول والمسافة)","1 crest","فك البوسترات"],
+["ممنوع فلير بلا مصدر ضوء في الكادر","no fake","فك البوسترات"]]}
+];
+
+/* ===== 3) قائمة التحقق والغلطات ===== */
+const CHECKS=["التباين: 4.5:1 للنص و3:1 للكبير","حجم النص مش أقل من 15 بكسل شاشة / 10 نقطة مطبوع","طول السطر بين 45 و90 حرف","محاذاة على محور واحد (يمين في العربي)","مفيش قص في الوش أو النص عند الحواف","تباعد حروف صفر في العربي","هامش 5–8٪ من العرض من الأربع جهات","هرمية واضحة: عنوان أقوى حاجة في التصميم","ألوان الهوية بس: نبيتي وذهبي وأوف وايت","مقاس التصدير صح (PNG للشاشة، CMYK للطبع)","اختبار 100×100 بكسل: الاسم لسه مقروء","اختبار 25٪ + ضباب 3 بكسل: المسار مفهوم"];
+const MISTAKES=["تصغير الخط عشان الكلام يدخل، بدل ما تقلل الكلام","أربع خطوط في بوستر واحد وكل واحد بحجم مختلف","تمدّد الحروف بمسافات في العربي فتتفك الكلمة","نص أبيض على خلفية فاتحة أو قميص فاتح","كل عنصر بحجم ومسافة مختلفة، فمفيش إيقاع","نص ملزوق في الحواف فبيتقص على الموبايل","شبكة مرسومة بعد التصميم عشان تبرره","رفع التشبع بدل رفع التباين في الصورة"];
+const COLORS=[["نبيتي أساسي","#3B0111"],["نبيتي غامق","#4A0016"],["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"]];
+const FONTS=[["Cairo","النص والواجهات — الأكثر أمانًا للعربي"],["Almarai","نص بديل، أوزان ناعمة للفقرات"],["Amiri","عناوين كبيرة بس — بيخفي الميم في كما/لما"],["Abril Fatface","لاتيني دسبلاي للعناوين الإنجليزية"]];
+const ARRULES=["تباعد الأسطر 1.6 أو أكتر، واختبر بالعين","tracking صفر دايمًا — أي زيادة بتفك وصل الحروف","ممنوع الكابيتال في العربي","الأرقام بالإنجليزي (0-9) في التصاميم","محور واحد: يمين","٣ مستويات بس: عنوان، مساند، نص"];
+
+/* ===== 4) مولّد المواصفات ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let curType="poster";
+const S={type:"dastour.type",size:"dastour.size",tab:"dastour.tab",chk:"dastour.check"};
+const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+function renderTypes(){
+  $("#types").innerHTML=Object.keys(TYPES).map(k=>`<button class="chip${k===curType?" on":""}" data-k="${k}">${TYPES[k].name}</button>`).join("");
+  $$("#types .chip").forEach(b=>b.onclick=()=>{curType=b.dataset.k;set(S.type,curType);renderTypes();renderSizes();compute();});
+}
+function renderSizes(){
+  const list=TYPES[curType].sizes, keep=get(S.size,"");
+  $("#size").innerHTML=list.map(s=>`<option${s===keep?" selected":""}>\u2066${s}\u2069</option>`).join("");
+  if(!list.includes($("#size").value))$("#size").selectedIndex=0;
+}
+function compute(){
+  const t=TYPES[curType], size=$("#size").value, d=dims(size), w=d.w;
+  const body=Math.min(90,Math.max(15,Math.round(w*t.factor)));
+  const head=Math.round(body*2.0), sub=Math.round(body*1.35), det=Math.round(body*0.78);
+  const lh=Math.round(head*1.15), ls=Math.round(sub*1.35), lb=Math.round(body*t.lead), ld=Math.round(det*1.55);
+  const margin=Math.round(w*0.06), gut=t.unit*2;
+  const col=Math.round((w-margin*2-gut*11)/12);
+  const minChars=Math.round(45*body*0.52), maxChars=Math.round(90*body*0.52);
+  const rows=[
+    ["عنوان","head",head+"px","عنوان = 200%","leading "+lh+"px"],
+    ["مساند","sub",sub+"px","مساند = 135%","leading "+ls+"px"],
+    ["نص أساسي","body",body+"px","15–25px شاشة","leading "+lb+"px"],
+    ["تفاصيل","detail",det+"px","≈78% من النص","leading "+ld+"px"]
+  ];
+  $("#specOut").innerHTML=`<span class="lbl">سكيل الخطوط · \u2066${size}\u2069</span>`+
+    rows.map(r=>`<div class="row"><div class="k">${r[0]}<small>${r[3]} · ${r[4]}</small></div><div class="v">${r[2]}</div></div>`).join("")+
+    `<span class="lbl" style="margin-top:14px">المسافات والشبكة</span>
+     <div class="row"><div class="k">وحدة المسافة<small>كل مسافة مضاعف للوحدة</small></div><div class="v">${t.unit}px</div></div>
+     <div class="row"><div class="k">الفراغ بين الأعمدة<small>2 × الوحدة</small></div><div class="v">${gut}px</div></div>
+     <div class="row"><div class="k">الهامش الخارجي<small>6% من العرض</small></div><div class="v">${margin}px</div></div>
+     <div class="row"><div class="k">الشبكة<small>12 عمود</small></div><div class="v">${col}px</div></div>
+     <div class="row"><div class="k">عرض صندوق النص<small>45–90 حرف</small></div><div class="v">${minChars}–${maxChars}px</div></div>
+     <span class="lbl" style="margin-top:14px">التباين</span>
+     <div class="row"><div class="k">النص العادي<small>WCAG AA</small></div><div class="v">4.5:1</div></div>
+     <div class="row"><div class="k">النص الكبير (عنوان/مساند)<small>WCAG AA</small></div><div class="v">3:1</div></div>`;
+  const k=Math.min(1,300/w), f=x=>Math.max(11,Math.round(x*k*1.35));
+  $("#pvH").style.fontSize=f(head)+"px"; $("#pvS").style.fontSize=f(sub)+"px"; $("#pvB").style.fontSize=f(body)+"px";
+  $("#pvH").style.lineHeight="1.15"; $("#pvS").style.lineHeight="1.35"; $("#pvB").style.lineHeight=t.lead;
+}
+
+/* ===== 5) المكتبة ===== */
+$("#lib").innerHTML=LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length} قاعدة</i></button><div class="body">`+
+  g.r.map(r=>`<div class="rule"><p>${r[0]} <span class="num">${r[1]}</span></p><span class="src">${r[2]}</span></div>`).join("")+`</div></div>`).join("");
+$$("#lib .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+
+/* ===== 6) قائمة التحقق ===== */
+let done={}; try{done=JSON.parse(get(S.chk,"{}")||"{}")}catch(e){done={}}
+function renderChk(){
+  $("#chk").innerHTML=CHECKS.map((c,i)=>`<div class="chk${done[i]?" done":""}" data-i="${i}"><div class="box">${done[i]?"✓":""}</div><div class="t">${c}</div></div>`).join("");
+  $$("#chk .chk").forEach(el=>el.onclick=()=>{const i=el.dataset.i;done[i]=!done[i];set(S.chk,JSON.stringify(done));renderChk();});
+  const n=Object.values(done).filter(Boolean).length;
+  $("#barFill").style.width=(n/CHECKS.length*100)+"%";
+  $("#chkCount").textContent=n+" / "+CHECKS.length;
+}
+$("#chkReset").onclick=()=>{done={};set(S.chk,"{}");renderChk();};
+
+/* ===== 7) الهوية ===== */
+$("#swatches").innerHTML=`<span class="lbl">الألوان</span>`+COLORS.map(c=>`<div class="sw" data-hex="${c[1]}"><div class="dot" style="background:${c[1]}"></div><div><code>${c[1]}</code><b>${c[0]}</b></div></div>`).join("");
+$("#fonts").innerHTML=`<span class="lbl">الخطوط</span>`+FONTS.map(f=>`<div class="row"><div class="k">${f[0]}<small>${f[1]}</small></div></div>`).join("");
+$("#arRules").innerHTML=`<span class="lbl">قواعد العربي</span>`+ARRULES.map(r=>`<div class="row"><div class="k">${r}</div></div>`).join("");
+$("#mistakes").innerHTML=MISTAKES.map(m=>`<div class="mis">✕ ${m}</div>`).join("");
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1400);}
+document.addEventListener("click",e=>{const sw=e.target.closest(".sw");if(!sw)return;const hex=sw.dataset.hex;
+  (navigator.clipboard?navigator.clipboard.writeText(hex):Promise.reject()).then(()=>toast("تم نسخ "+hex)).catch(()=>toast(hex));});
+
+/* ===== 8) مولّد البرومبت ===== */
+const MOODS={
+ cinematic:"cinematic lighting, deep shadows, teal and orange grade, film grain, shallow depth of field, anamorphic look",
+ clean:"clean studio lighting, soft even light, minimal props, airy negative space, crisp focus",
+ luxury:"luxurious mood, dark burgundy backdrop, warm gold rim light, glossy highlights, rich contrast, premium editorial feel",
+ sport:"dramatic stadium floodlights, dynamic angle, high contrast, motion energy, sweat and texture detail, broadcast sports poster look",
+ warm:"warm golden hour light, nostalgic tones, soft haze, gentle contrast, natural colors",
+ dark:"low-key lighting, single hard light source, deep blacks, muted palette, moody atmosphere"};
+const FORMAT={poster:"vertical poster, 4:5 aspect ratio",story:"vertical story, 9:16 aspect ratio",thumb:"YouTube thumbnail, 16:9 aspect ratio",social:"square social post, 1:1 aspect ratio",pack:"product packaging hero shot, square 1:1 aspect ratio"};
+function genPrompt(){
+  const topic=$("#pTopic").value.trim()||"a moody still life";
+  const m=MOODS[$("#pMood").value], f=FORMAT[$("#pType").value];
+  $("#pOut").value=`Photorealistic ${f} about: ${topic}. ${m}. Shot on a full-frame camera, 50mm lens, realistic textures and natural skin tones, true-to-life colors, professional color grading. Composition: clear single focal point in the upper third, generous empty space on one side reserved for Arabic headline text, simple background with depth separation. No text, no letters, no logos, no watermarks, no cartoon or illustration style, no oversaturated colors. High detail, 4k, editorial quality.`;
+  toast("البرومبت جاهز");
+}
+$("#pGen").onclick=genPrompt;
+$("#pCopy").onclick=()=>{const t=$("#pOut");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast("تم النسخ")).catch(()=>{document.execCommand("copy");toast("تم النسخ")});};
+
+/* ===== 9) التابات والتشغيل ===== */
+function showTab(t){
+  $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
+  $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  set(S.tab,t); window.scrollTo(0,0);
+}
+$$(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+$("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
+curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
+renderTypes(); renderSizes(); compute(); renderChk(); genPrompt();
+showTab((location.hash||"").replace("#","")||get(S.tab,"spec"));
+</script>
+</body>
+</html>
