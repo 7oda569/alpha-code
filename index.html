@@ -92,6 +92,11 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <span class="lbl">المقاس</span>
     <select id="size"></select>
   </div>
+  <div class="card">
+    <span class="lbl">وضع التايبوجرافي</span>
+    <div class="chips" id="modes"></div>
+  </div>
+  <div class="card" id="modeInfo"></div>
   <div class="card" id="specOut"></div>
   <div class="card">
     <span class="lbl">معاينة السكيل</span>
@@ -275,9 +280,26 @@ const FONTS=[["Cairo","النص والواجهات — الأكثر أمانًا
 const ARRULES=["تباعد الأسطر 1.6 أو أكتر، واختبر بالعين","tracking صفر دايمًا — أي زيادة بتفك وصل الحروف","ممنوع الكابيتال في العربي","الأرقام بالإنجليزي (0-9) في التصاميم","محور واحد: يمين","٣ مستويات بس: عنوان، مساند، نص"];
 
 /* ===== 4) مولّد المواصفات ===== */
+/* ===== أوضاع التايبوجرافي: كل وضع بسكيله ومسافاته وقواعده ===== */
+const MODES={
+ editorial:{name:"تحريري",head:1.75,sub:1.30,lead:[1.10,1.30,1.65],margin:.07,unit:8,chars:[50,80],w:[900,600,400],fam:"Amiri",fonts:"Amiri للعنوان + Cairo للنص",suit:"مقالات، صفحات مجلات، بوستات نص طويلة",
+  rules:["العنوان 175٪ مش 200٪ — التحريري بيكسب من التنفّس","تباعد النص 1.65 وتباعد العنوان 1.10 (سطور العنوان بتتلم)","سطر 50–80 حرف وهامش 7٪","Amiri للعنوان بس؛ في الفقرات بيخفي الميم في كما/لما"]},
+ swiss:{name:"سويسري",head:2.60,sub:1.15,lead:[1.00,1.10,1.45],margin:.06,unit:8,chars:[30,55],w:[900,700,400],fam:"Cairo",fonts:"Cairo بأوزان مختلفة بس",suit:"بوسترات تايبوجرافي، أغلفة، شغل معارض",
+  rules:["قفزة العنوان 260٪ — الأكبر في كل الأوضاع","تباعد ضيق: 1.45 للنص و1.00 للعنوان، فبيبقى كتلة","سطر قصير 30–55 حرف ومحاذاة حادة، ممنوع الوسط","خط واحد بأوزان مختلفة، ممنوع خط تاني معاه"]},
+ luxury:{name:"فخم",head:2.00,sub:1.45,lead:[1.25,1.50,1.85],margin:.09,unit:8,chars:[40,65],w:[700,400,300],fam:"Amiri",fonts:"Amiri أو Abril Fatface للعنوان + Almarai للنص",suit:"هوية، دعوات، براندات، مناسبات",
+  rules:["هامش 9٪ — الفخامة مساحة فاضية مش زخرفة","تباعد النص 1.85، والمسافات بين العناصر 16px (وحدتين)","عنوان بذهبي واحد بس في التصميم، والباقي أوف وايت","وزن 300 مسموح للنص هنا — الرهافة جزء من اللوك"]},
+ sport:{name:"رياضي",head:2.20,sub:1.40,lead:[1.05,1.20,1.50],margin:.05,unit:8,chars:[30,55],w:[900,800,600],fam:"Cairo",fonts:"Cairo 900 للعنوان + 600 للنص",suit:"ماتشات، نتائج، ثمنيلات، تغطية",
+  rules:["عنوان 220٪ وأوزان 900 — لازم يتقري من متر بعيد","هامش 5٪: مساحة الإعلان غالية","أرقام إنجليزي دايمًا، والنص 30–55 حرف بس","طبقة عنوان + طبقة نتيجة + صف رعاة بقاعدة واحدة"]},
+ quote:{name:"اقتباس",head:1.90,sub:1.25,lead:[1.35,1.50,1.95],margin:.10,unit:8,chars:[30,50],w:[700,400,400],fam:"Amiri",fonts:"Amiri للاقتباس + Cairo للمصدر",suit:"بوسترات اقتباس، آيات، حكم، كروت",
+  rules:["الاقتباس هو البطل: 190٪ وتباعد 1.35 — أوسع من العنوان العادي","سطر 30–50 حرف، ومحاذاة وسط مسموحة هنا بس","هامش 10٪ ومساحة فاضية فوق وتحت","المصدر بحجم التفاصيل (78٪) وبذهبي باهت"]},
+ minimal:{name:"مينيمال",head:1.60,sub:1.20,lead:[1.20,1.40,1.70],margin:.10,unit:8,chars:[45,70],w:[700,400,300],fam:"Cairo",fonts:"Cairo 700 للعنوان + 400 للنص",suit:"براند، واجهات، بوستات هادية",
+  rules:["قفزة العنوان 160٪ بس — الهدوء هو الفكرة","3 عناصر كحد أقصى في التصميم","هامش 10٪ ولون واحد + محايد","وزنين بس: 700 و400"]},
+ classic:{name:"عربي كلاسيكي",head:1.90,sub:1.35,lead:[1.50,1.70,1.95],margin:.08,unit:8,chars:[40,65],w:[700,400,400],fam:"Amiri",fonts:"Amiri للعنوان + Cairo للنص",suit:"ديني، تراثي، مناسبات، دعوات",
+  rules:["تباعد الأسطر أعلى من أي وضع تاني: 1.95 للنص","تباعد العنوان 1.50 عشان التشكيل يتنفس","ممنوع tracking وممنوع كابيتال نهائيًا","هامش 8٪ وسطر 40–65 حرف"]}
+};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let curType="poster";
-const S={type:"dastour.type",size:"dastour.size",tab:"dastour.tab",chk:"dastour.check"};
+let curType="poster", curMode="editorial";
+const S={type:"dastour.type",size:"dastour.size",mode:"dastour.mode",tab:"dastour.tab",chk:"dastour.check"};
 const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
@@ -285,39 +307,53 @@ function renderTypes(){
   $("#types").innerHTML=Object.keys(TYPES).map(k=>`<button class="chip${k===curType?" on":""}" data-k="${k}">${TYPES[k].name}</button>`).join("");
   $$("#types .chip").forEach(b=>b.onclick=()=>{curType=b.dataset.k;set(S.type,curType);renderTypes();renderSizes();compute();});
 }
+
+function renderModes(){
+  $("#modes").innerHTML=Object.keys(MODES).map(k=>`<button class="chip${k===curMode?" on":""}" data-m="${k}">${MODES[k].name}</button>`).join("");
+  $$("#modes .chip").forEach(b=>b.onclick=()=>{curMode=b.dataset.m;set(S.mode,curMode);renderModes();compute();});
+}
+function renderModeInfo(){
+  const m=MODES[curMode];
+  $("#modeInfo").innerHTML=`<span class="lbl">وضع ${m.name}</span>
+   <div class="row"><div class="k">الخطوط<small>${m.suit}</small></div><div class="v" style="direction:rtl;font-size:12px;color:#E3B978">${m.fonts}</div></div>`+
+   m.rules.map(r=>`<div class="row"><div class="k">${r}</div></div>`).join("");
+}
 function renderSizes(){
   const list=TYPES[curType].sizes, keep=get(S.size,"");
   $("#size").innerHTML=list.map(s=>`<option${s===keep?" selected":""}>\u2066${s}\u2069</option>`).join("");
   if(!list.includes($("#size").value))$("#size").selectedIndex=0;
 }
 function compute(){
-  const t=TYPES[curType], size=$("#size").value, d=dims(size), w=d.w;
+  const t=TYPES[curType], m=MODES[curMode], size=$("#size").value, d=dims(size), w=d.w;
   const body=Math.min(90,Math.max(15,Math.round(w*t.factor)));
-  const head=Math.round(body*2.0), sub=Math.round(body*1.35), det=Math.round(body*0.78);
-  const lh=Math.round(head*1.15), ls=Math.round(sub*1.35), lb=Math.round(body*t.lead), ld=Math.round(det*1.55);
-  const margin=Math.round(w*0.06), gut=t.unit*2;
+  const head=Math.round(body*m.head), sub=Math.round(body*m.sub), det=Math.round(body*0.78);
+  const lh=Math.round(head*m.lead[0]), ls=Math.round(sub*m.lead[1]), lb=Math.round(body*m.lead[2]), ld=Math.round(det*1.55);
+  const margin=Math.round(w*m.margin), gut=m.unit*2;
   const col=Math.round((w-margin*2-gut*11)/12);
-  const minChars=Math.round(45*body*0.52), maxChars=Math.round(90*body*0.52);
+  const minChars=Math.round(m.chars[0]*body*0.52), maxChars=Math.round(m.chars[1]*body*0.52);
+  renderModeInfo();
   const rows=[
-    ["عنوان","head",head+"px","عنوان = 200%","leading "+lh+"px"],
-    ["مساند","sub",sub+"px","مساند = 135%","leading "+ls+"px"],
-    ["نص أساسي","body",body+"px","15–25px شاشة","leading "+lb+"px"],
+    ["عنوان","head",head+"px","عنوان = "+Math.round(m.head*100)+"%","leading "+lh+"px"],
+    ["مساند","sub",sub+"px","مساند = "+Math.round(m.sub*100)+"%","leading "+ls+"px"],
+    ["نص أساسي","body",body+"px","تباعد "+Math.round(m.lead[2]*100)+"%","leading "+lb+"px"],
     ["تفاصيل","detail",det+"px","≈78% من النص","leading "+ld+"px"]
   ];
   $("#specOut").innerHTML=`<span class="lbl">سكيل الخطوط · \u2066${size}\u2069</span>`+
     rows.map(r=>`<div class="row"><div class="k">${r[0]}<small>${r[3]} · ${r[4]}</small></div><div class="v">${r[2]}</div></div>`).join("")+
     `<span class="lbl" style="margin-top:14px">المسافات والشبكة</span>
-     <div class="row"><div class="k">وحدة المسافة<small>كل مسافة مضاعف للوحدة</small></div><div class="v">${t.unit}px</div></div>
+     <div class="row"><div class="k">وحدة المسافة<small>كل مسافة مضاعف للوحدة</small></div><div class="v">${m.unit}px</div></div>
      <div class="row"><div class="k">الفراغ بين الأعمدة<small>2 × الوحدة</small></div><div class="v">${gut}px</div></div>
-     <div class="row"><div class="k">الهامش الخارجي<small>6% من العرض</small></div><div class="v">${margin}px</div></div>
+     <div class="row"><div class="k">الهامش الخارجي<small>${Math.round(m.margin*100)}% من العرض</small></div><div class="v">${margin}px</div></div>
      <div class="row"><div class="k">الشبكة<small>12 عمود</small></div><div class="v">${col}px</div></div>
-     <div class="row"><div class="k">عرض صندوق النص<small>45–90 حرف</small></div><div class="v">${minChars}–${maxChars}px</div></div>
+     <div class="row"><div class="k">عرض صندوق النص<small>${m.chars[0]}–${m.chars[1]} حرف</small></div><div class="v">${minChars}–${maxChars}px</div></div>
      <span class="lbl" style="margin-top:14px">التباين</span>
      <div class="row"><div class="k">النص العادي<small>WCAG AA</small></div><div class="v">4.5:1</div></div>
      <div class="row"><div class="k">النص الكبير (عنوان/مساند)<small>WCAG AA</small></div><div class="v">3:1</div></div>`;
   const k=Math.min(1,300/w), f=x=>Math.max(11,Math.round(x*k*1.35));
   $("#pvH").style.fontSize=f(head)+"px"; $("#pvS").style.fontSize=f(sub)+"px"; $("#pvB").style.fontSize=f(body)+"px";
-  $("#pvH").style.lineHeight="1.15"; $("#pvS").style.lineHeight="1.35"; $("#pvB").style.lineHeight=t.lead;
+  $("#pvH").style.lineHeight=m.lead[0]; $("#pvS").style.lineHeight=m.lead[1]; $("#pvB").style.lineHeight=m.lead[2];
+  $("#pvH").style.fontWeight=m.w[0]; $("#pvS").style.fontWeight=m.w[1]; $("#pvB").style.fontWeight=m.w[2];
+  $("#pvH").style.fontFamily=m.fam+",Cairo,sans-serif";
 }
 
 /* ===== 5) المكتبة ===== */
@@ -372,7 +408,8 @@ function showTab(t){
 $$(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
-renderTypes(); renderSizes(); compute(); renderChk(); genPrompt(true);
+curMode=get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
+renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); genPrompt(true);
 showTab(((location.hash||"").replace("#","").replace("/",""))||get(S.tab,"spec"));
 window.addEventListener("hashchange",()=>{showTab((location.hash||"").replace("#","").replace("/",""));});
 </script>
