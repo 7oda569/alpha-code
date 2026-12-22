@@ -74,6 +74,29 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(42,0,12,.97);border-t
 .mis{font-size:12.5px;color:var(--m);padding:6px 0;border-bottom:1px dashed rgba(200,145,62,.15)}
 .mis:last-child{border:0}
 footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
+
+.nav button{font-size:9.5px}
+.nav button b{font-size:14px}
+.tool{background:#3B0111;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.tool select,.tool input{background:#2A000C}
+.tool .two{display:flex;gap:8px}
+.tool .two>*{flex:1;margin-bottom:0}
+.out{font-size:13px;line-height:1.9;margin-top:8px}
+.out b{color:var(--gold2)}
+.pass{color:#57C08B;font-weight:700}.fail{color:#E2566B;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:6px}
+.tbl td{padding:7px 0;border-bottom:1px dashed rgba(200,145,62,.18);font-size:12.3px;line-height:1.65;vertical-align:top}
+.srcx{display:block;font-size:10px;color:var(--m);margin-top:3px;direction:ltr;text-align:right}
+.tbl tr:last-child td{border:0}
+.kind{font-size:9.5px;border-radius:5px;padding:0 5px;margin-inline-start:4px;font-weight:700}
+.kind.m{background:rgba(87,192,139,.18);color:#7BD9AC}
+.kind.r{background:rgba(200,145,62,.18);color:var(--gold2)}
+.srcs{font-size:10.5px;color:var(--m);margin-top:8px;line-height:1.7;direction:ltr;text-align:left}
+</style>
+<style>
+.tool input[type=color]{height:46px;padding:3px;border-radius:10px;background:#2A000C;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tool input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.tool input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
 </style>
 </head>
 <body>
@@ -115,6 +138,12 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <div id="lib"></div>
 </section>
 
+
+<section id="s-fund">
+  <h2><span class="n">القسم ٦</span>الأساسيات الأربعة</h2>
+  <p class="lead">هيراركي، مسافات، ألوان، تكوين — بالأرقام وبأدوات بتحسب معاك. جنب كل رقم <span class="kind m">مقاس</span> يعني معيار تقيسه، أو <span class="kind r">قاعدة</span> يعني اجتهاد متكرر عند المصممين.</p>
+  <div id="fund"></div>
+</section>
 <section id="s-check">
   <h2><span class="n">القسم ٣</span>قائمة التحقق</h2>
   <p class="lead">١٢ بند قبل أي تسليم. بتتحفظ لوحدها.</p>
@@ -177,6 +206,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 <nav><div class="nav">
   <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
   <button data-t="lib"><b>▤</b>المكتبة</button>
+  <button data-t="fund"><b>▦</b>الأساسيات</button>
   <button data-t="check"><b>✓</b>التحقق</button>
   <button data-t="id"><b>◆</b>هويتي</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
@@ -399,6 +429,132 @@ function genPrompt(silent){
 $("#pGen").onclick=()=>genPrompt();
 $("#pCopy").onclick=()=>{const t=$("#pOut");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast("تم النسخ")).catch(()=>{document.execCommand("copy");toast("تم النسخ")});};
 
+/* ===== 10) الأساسيات الأربعة ===== */
+const FUND=[
+{k:"hier",t:"الهيراركي",intro:"الهيراركي مش تكبير العنوان. هو ترتيب: إيه اللي يتشاف الأول، وإيه اللي يتشاف لو حب. تلات رافعات بس: الحجم، الوزن، اللون — واجتماع تلاتتهم لعنصر واحد.",
+ tool:`<div class="tool"><span class="lbl">مولّد سكيل هيراركي</span>
+  <div class="two"><input id="hBase" type="number" value="32" min="8" max="200"><select id="hRatio"><option value="1.125">1.125 (ثانية كبرى)</option><option value="1.2">1.2 (ثالثة صغرى)</option><option value="1.25" selected>1.25 (ثالثة كبرى)</option><option value="1.333">1.333 (رابعة)</option><option value="1.5">1.5 (خامسة)</option><option value="1.618">1.618 (ذهبية)</option></select></div>
+  <div class="out" id="hOut"></div></div>`,
+ rows:[
+  ["٣ مستويات ظاهرة كحد أقصى في التصميم الواحد. الرابع بيتوه.","قاعدة","Refactoring UI"],
+  ["القفزة بين مستوى واللي بعده 1.25 على الأقل. أقل من 1.2 الفرق مش بيتشاف.","قاعدة","Type Scale · Refactoring UI"],
+  ["٣ رافعات للهرمية (حجم/وزن/لون) — والتلاتة مع بعض لعنصر واحد بس، والباقي رافعة أو اتنين.","قاعدة","Refactoring UI"],
+  ["العنوان 180–200٪ من النص، والمساند 130–150٪.","قاعدة","تقرير التايبوجرافي"],
+  ["خفّف الباقي بدل ما تكبّر المهم: العناصر الثانوية تنزل وزن أو لون، مش تزيد حجم.","قاعدة","Refactoring UI"],
+  ["تباين النص الثانوي 60–70٪ من لون الأساس، مش 90٪. لو قريب من الأساس مش هيبقى ثانوي.","قاعدة","Refactoring UI"],
+  ["نص كبير = 24px أو 18.66px عريض. AA بيطلب 3:1 عليه، و4.5:1 للنص العادي.","مقاس","WCAG 2.2 · 1.4.3"],
+  ["اختبار التغميض: غمّض عينك — لازم تشوف ٣ كتل مختلفة. لو كله كتلة واحدة، الهرمية مش موجودة.","قاعدة","Refactoring UI"],
+  ["الهرمية البصرية مش ترتيب المستند: h2 في الكود ممكن يكون أصغر بصريًا من فقرة مهمة.","قاعدة","Refactoring UI"],
+  ["اللافتات آخر حل: لو محتاج تكتب «العنوان» فوق العنوان، الهرمية مش شغالة.","قاعدة","Refactoring UI"]],
+ adds:["في البوستر: مدخل واحد (وش/تباين/سؤال) وبعده ٣–٤ نقاط توقف بس.","الوزن البصري مش الحجم: 700 على 32px بيشد أكتر من 400 على 48px."],
+ srcs:"refactoringui.com · typescale.com · nngroup.com/articles/visual-hierarchy-ux-definition · w3.org/WAI/WCAG22"},
+{k:"space",t:"المسافات",intro:"المسافة مش فراغ. هي الجملة اللي بتقول للعين: دول مع بعض، ودول حاجتين. أرخص أداة تجميع في التصميم كله.",
+ tool:`<div class="tool"><span class="lbl">سكيل المسافات</span>
+  <select id="sUnit"><option value="4">وحدة 4</option><option value="8" selected>وحدة 8</option></select>
+  <div class="out" id="sOut"></div>
+  <span class="lbl" style="margin-top:12px">فاحص القرب (الفرق لازم 2×)</span>
+  <div class="two"><input id="sIn" type="number" value="8" placeholder="داخل المجموعة"><input id="sOut2" type="number" value="24" placeholder="بين المجموعات"></div>
+  <div class="out" id="sRatio"></div></div>`,
+ rows:[
+  ["كل مسافة من سكيل ثابت: 4، 8، 12، 16، 24، 32، 48، 64، 96. أي رقم برة السكيل (13px مثلًا) بيكسر الإيقاع.","مقاس","8-Point Grid · USWDS tokens"],
+  ["المسافة داخل المجموعة لازم تكون نص المسافة بين المجموعات على الأقل (2×).","قاعدة","Law of Proximity · NN/g"],
+  ["شبكة 8 نقط: كل المقاسات والهوامش مضاعفات 8 (ومواد على 4).","مقاس","spec.fm/specifics/8-pt-grid"],
+  ["المسافة ملك الأب مش الابن: الأب هو اللي بيحط المسافة بين أولاده.","قاعدة","Every Layout"],
+  ["الهامش الخارجي 5–8٪ من العرض.","قاعدة","تقرير اللاي أوت"],
+  ["المسافة بين العنوان والنص = 0.5–0.75 من حجم العنوان.","قاعدة","Butterick"],
+  ["الفراغ بين الأقسام ≥ 2× الفراغ داخل القسم، وإلا الأقسام بتتلزق.","قاعدة","NN/g Gestalt"],
+  ["هدف اللمس: 24×24 CSS px حد أدنى (WCAG)، و44×44 آبل، و48×48 مواد.","مقاس","WCAG 2.2 · 2.5.8"],
+  ["المسافة الهندسية مش دايما البصرية: دايرة جنب مربع بتبان أصغر، فبتزوّدها 1–2٪ بالعين.","قاعدة","Logo Geek · Marvel"]],
+ adds:["الفراغ مش فاضي: هو اللي بيقسّم، ولو شيلته هتحتاج خطوط وحدود تعمل نفس الشغل.","الإيقاع الرأسي: خلي كل المسافات مضاعفات تباعد سطر النص."],
+ srcs:"spec.fm/specifics/8-pt-grid · designsystem.digital.gov/design-tokens/spacing-units · flow.donta.io/laws/law-of-proximity · w3.org/WAI/WCAG22/Understanding/target-size-minimum"},
+{k:"color",t:"الألوان",intro:"اللون مش ذوق. جزء منه مقاس (التباين بيتحسب)، وجزء قاعدة (التوزيع والإشباع). الأداة تحت بتحسب التباين الحقيقي لأي لونين.",
+ tool:`<div class="tool"><span class="lbl">فاحص تباين WCAG</span>
+  <div class="two"><input id="cFg" type="color" value="#C8913E"><input id="cBg" type="color" value="#3B0111"></div>
+  <div class="out" id="cOut"></div>
+  <span class="lbl" style="margin-top:12px">توزيع 60/30/10 على مقاس</span>
+  <div class="two"><input id="cW" type="number" value="1080" placeholder="العرض"><input id="cH" type="number" value="1350" placeholder="الارتفاع"></div>
+  <div class="out" id="cArea"></div></div>`,
+ rows:[
+  ["تباين النص العادي 4.5:1 حد أدنى (AA)، والنص الكبير 3:1، والمستوى AAA 7:1.","مقاس","WCAG 2.2 · 1.4.3"],
+  ["عناصر الواجهة والحدود والأيقونات المهمة 3:1 مقابل اللي حوالينها.","مقاس","WCAG 2.2 · 1.4.11"],
+  ["التوزيع 60/30/10: مسيطر، ثانوي، لمسة.","قاعدة","freeCodeCamp · تقرير الألوان"],
+  ["الرمادي على خلفية ملونة بيبان ميت. استخدم درجة من نفس اللون بسطوع أعلى.","قاعدة","Refactoring UI"],
+  ["سلّم الألوان بخطوات متساوية في OKLCH (السطوع L)، مش HSL — HSL مش إدراكي وبيطلع خطوات غير متساوية.","قاعدة","oklch.com"],
+  ["الطبيعة نادرًا مشبعة 100٪: نزّل التشبع 10–20٪ قبل الاستخدام.","قاعدة","Pat Kay"],
+  ["النظام: لون أساسي + ثانوي + محايد غامق + محايد فاتح + أكسنت واحد. أكتر من كده بيبقى ضجيج.","قاعدة","Refactoring UI"],
+  ["هوية محمود: نبيتي #3B0111 (و#4A0016 للعمق)، ذهبي #C8913E، أوف وايت #FDFEFE.","ثابت","هويته"],
+  ["APCA (WCAG 3) لسه مسودة — قيس بـ WCAG 2 دلوقتي، وخد APCA كإشارة تانية بس.","قاعدة","W3C"]],
+ adds:["الألوان المهمة مش بتتفرق باللون لوحده: 8٪ من الرجال عندهم عمى ألوان (deuteranopia أكترها) — ضيف شكل أو وزن.","التباين العالي مش دايما أحسن: نص أسود على أبيض نقي بيزغلل، وخلفية أوف وايت بترتاح أكتر."],
+ srcs:"w3.org/WAI/WCAG22 · webaim.org/articles/contrast · oklch.com · refactoringui.com"},
+{k:"comp",t:"التكوين",intro:"التكوين هو توزيع الأوزان في الكادر: إيه اللي بيشد العين، وفين بتقف، وفين بتخرج. الأرقام هنا بتحسب الشبكة، والباقي قواعد متكررة — مش قوانين فيزياء.",
+ tool:`<div class="tool"><span class="lbl">حاسبة الشبكة</span>
+  <div class="two"><input id="gW" type="number" value="1080" placeholder="العرض"><select id="gCol"><option value="12" selected>12 عمود</option><option value="6">6 أعمدة</option><option value="4">4 أعمدة</option><option value="8">8 أعمدة</option></select></div>
+  <div class="two"><input id="gM" type="number" value="6" placeholder="هامش ٪"><input id="gG" type="number" value="16" placeholder="gutter px"></div>
+  <div class="out" id="gOut"></div>
+  <span class="lbl" style="margin-top:12px">مركز الرؤية والتلت</span>
+  <div class="two"><input id="gH2" type="number" value="1350" placeholder="الارتفاع"><button class="btn ghost" id="gCalc" style="margin:0">احسب</button></div>
+  <div class="out" id="gCen"></div></div>`,
+ rows:[
+  ["شبكة 12 عمود، هامش 5–8٪، وgutter = 2× وحدة المسافة.","قاعدة","Gareth David · Satori"],
+  ["النسبة الذهبية 1.618: مفيش دليل إنها بتفرق في التقييم. مصممين على ريديت بيسمّوها «تبرير بعدي» — استخدمها لو حبيت، مش لأنها قانون.","قاعدة","r/graphic_design · r/photography"],
+  ["قاعدة التلت (4 تقاطعات عند 33٪ و67٪) مفيدة كبداية، لكن مفيش دراسة قوية إنها أحسن من المركز.","قاعدة","r/photography"],
+  ["مركز الرؤية أعلى 5٪ من المركز الهندسي — العين بتحس التوازن فوق شوية.","قاعدة","Optical adjustment · Marvel"],
+  ["بؤرة واحدة لكل تصميم، و3–4 نقاط توقف كحد أقصى.","قاعدة","تقرير حركة العين · NN/g"],
+  ["التوازن بالكتلة مش بالعدد: عنصر غامق كبير في نص الكادر بيعادل ٣ عناصر فاتحة على الناحية التانية.","قاعدة","Gestalt"],
+  ["4 قوانين تجميع: القرب، التشابه، الإغلاق، الاستمرارية. القرب أقواهم وأرخصهم.","قاعدة","NN/g Gestalt"],
+  ["التوازن غير المتماثل بيشد أكتر من المتماثل في البوستر، والمتماثل بيريح في المناسبات الرسمية.","قاعدة","تكوين"]],
+ adds:["الشبكة سقالة مش قفص: كسر واحد مقصود بيلفت، وعشر كسرات بتعمل فوضى.","قاعدة التلت مش بتحل التكوين: العنصر لازم يبقى ليه وزن وحكاية، مش يتقفل على تقاطع."],
+ srcs:"nngroup.com/articles/gestalt-proximity · reddit.com/r/graphic_design (golden ratio threads) · تقرير حركة العين"}
+];
+function renderFund(){
+  $("#fund").innerHTML=FUND.map((m,i)=>`<div class="acc${i===0?" open":""}"><button data-f="${i}">${m.t}<i>${m.rows.length} قاعدة</i></button><div class="body">
+   <p class="note" style="margin:6px 0 0">${m.intro}</p>
+   ${m.tool}
+   <table class="tbl">${m.rows.map(r=>`<tr><td>${r[0]}<span class="kind ${r[1]==="مقاس"?"m":"r"}">${r[1]}</span><span class="srcx">${r[2]}</span></td></tr>`).join("")}</table>
+   <div style="margin-top:10px">${m.adds.map(a=>`<div class="mis">+ ${a}</div>`).join("")}</div>
+   <div class="srcs">${m.srcs}</div></div></div>`).join("");
+  $$("#fund .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+  const q=(location.hash||"").replace("#","").split("/").filter(Boolean);
+  if(q[1]){const idx=FUND.findIndex(m=>m.k===q[1]);if(idx>=0)$$("#fund .acc").forEach((a,i)=>a.classList.toggle("open",i===idx));}
+  wireFund();
+}
+function wireFund(){
+  const hi=()=>{const b=+$("#hBase").value||32,r=+$("#hRatio").value;let v=b,o=[];
+    for(let i=0;i<4;i++){o.push(Math.round(v));v=v*r;}
+    const g=(o[1]/o[0]);$("#hOut").innerHTML=`عنوان <b>${o[3]}px</b> · مساند <b>${o[2]}px</b> · نص <b>${o[1]}px</b> · تفاصيل <b>${o[0]}px</b><br>القفزة بين المستويات ${Math.round((g-1)*100)}٪ ${g<1.2?'<span class="fail">أقل من 20٪ — الفرق مش بيتشاف</span>':'<span class="pass">مقروءة</span>'}`;};
+  if($("#hBase")){$("#hBase").oninput=hi;$("#hRatio").onchange=hi;hi();}
+  const sp=()=>{const u=+$("#sUnit").value,m=[0.5,1,1.5,2,3,4,6,8,12];
+    $("#sOut").innerHTML=m.map(x=>`<b>${x*u}px</b>`).join(" · ");
+    const a=+$("#sIn").value||8,b=+$("#sOut2").value||24,r=b/a;
+    $("#sRatio").innerHTML=`النسبة <b>${r.toFixed(1)}×</b> ${r>=2?'<span class="pass">تمام — المجموعتين منفصلين</span>':'<span class="fail">أقل من 2× — العناصر هتبان مجموعة واحدة</span>'}`;};
+  if($("#sUnit")){$("#sUnit").onchange=sp;$("#sIn").oninput=sp;$("#sOut2").oninput=sp;sp();}
+  const hex2rgb=x=>{x=x.replace("#","");if(x.length===3)x=x.split("").map(c=>c+c).join("");return [0,2,4].map(i=>parseInt(x.substr(i,2),16));};
+  const rgb2hex=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase();
+  const L=x=>{const c=hex2rgb(x).map(v=>v/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+  const rat=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const toHsl=x=>{let [r,g,b]=hex2rgb(x).map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60;}return [h,s,l];};
+  const fromHsl=([h,s,l])=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let r=0,g=0,b=0;
+    if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else[r,g,b]=[c,0,x];
+    return rgb2hex([(r+m)*255,(g+m)*255,(b+m)*255]);};
+  const co=()=>{const f=$("#cFg").value,bg=$("#cBg").value,r=rat(f,bg);
+    let v="";if(r>=7)v='<span class="pass">AAA — نص عادي</span>';else if(r>=4.5)v='<span class="pass">AA — نص عادي</span>';else if(r>=3)v='<span class="fail">AA للنص الكبير بس (18.66px عريض أو 24px)</span>';else v='<span class="fail">راسب — مش مقروء</span>';
+    let fix="";if(r<4.5){const [h,s,l]=toHsl(f);let best=null;
+      for(let i=1;i<=100&&!best;i++){for(const d of [-1,1]){const nl=l+d*i/100;if(nl<0||nl>1)continue;const c=fromHsl([h,s,nl]);if(rat(c,bg)>=4.5){best=c;break;}}}
+      if(best)fix=` · أقرب درجة تعدّي 4.5:1 <b>${best}</b>`;}
+    $("#cOut").innerHTML=`التباين <b>${r.toFixed(2)}:1</b> ${v}${fix}<br><span style="font-size:11px;color:#C9A9A9;direction:ltr;display:inline-block">${f} على ${bg}</span>`;
+    const w=+$("#cW").value||1080,h2=+$("#cH").value||1350,ar=w*h2;
+    $("#cArea").innerHTML=`60٪ = <b>${Math.round(ar*.6).toLocaleString("en-US")}px²</b> · 30٪ = <b>${Math.round(ar*.3).toLocaleString("en-US")}</b> · 10٪ = <b>${Math.round(ar*.1).toLocaleString("en-US")}</b>`;};
+  if($("#cFg")){$("#cFg").oninput=co;$("#cBg").oninput=co;$("#cW").oninput=co;$("#cH").oninput=co;co();}
+  const gr=()=>{const w=+$("#gW").value||1080,c=+$("#gCol").value||12,mp=+$("#gM").value||6,g=+$("#gG").value||16;
+    const m=Math.round(w*mp/100),col=Math.round((w-2*m-g*(c-1))/c);
+    $("#gOut").innerHTML=`الهامش <b>${m}px</b> · عرض العمود <b>${col}px</b> · المساحة النشطة <b>${w-2*m}px</b>`;};
+  const cen=()=>{const h2=+$("#gH2").value||1350;const w=+$("#gW").value||1080;
+    $("#gCen").innerHTML=`المركز الهندسي <b>${Math.round(w/2)} , ${Math.round(h2/2)}</b> · مركز الرؤية <b>${Math.round(w/2)} , ${Math.round(h2*0.45)}</b> (أعلى 5٪)<br>تقاطعات التلت: <b>${Math.round(w/3)} , ${Math.round(h2/3)}</b> و <b>${Math.round(w*2/3)} , ${Math.round(h2*2/3)}</b>`;};
+  if($("#gW")){$("#gW").oninput=gr;$("#gCol").onchange=gr;$("#gM").oninput=gr;$("#gG").oninput=gr;gr();
+    $("#gCalc").onclick=cen;cen();}
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
@@ -410,7 +566,7 @@ $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); genPrompt(true);
+renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); renderFund(); genPrompt(true);
 showTab(_hp[0]||get(S.tab,"spec"));
 window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
