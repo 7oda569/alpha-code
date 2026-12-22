@@ -408,10 +408,11 @@ function showTab(t){
 $$(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
-curMode=get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
+const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
+curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
 renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); genPrompt(true);
-showTab(((location.hash||"").replace("#","").replace("/",""))||get(S.tab,"spec"));
-window.addEventListener("hashchange",()=>{showTab((location.hash||"").replace("#","").replace("/",""));});
+showTab(_hp[0]||get(S.tab,"spec"));
+window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
 </body>
 </html>
