@@ -145,7 +145,14 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <div id="fund"></div>
 </section>
 <section id="s-check">
-  <h2><span class="n">القسم ٣</span>قائمة التحقق</h2>
+  <h2><span class="n">القسم ٣</span>المحلل والتحقق</h2>
+  <p class="lead">ارفع التصميم وهو يقيسه: ألوان وتباين، هوامش ومساحة فاضية، محاور وزوايا. التحليل بيحصل على جهازك، مفيش رفع لأي سيرفر.</p>
+  <div class="card">
+    <input type="file" id="fImg" accept="image/*">
+    <p class="note" style="margin:0">JPG أو PNG. الصورة الكبيرة بتتصغّر داخليًا للقياس، والأرقام نسبة مئوية فمش بتتأثر.</p>
+  </div>
+  <div id="scanOut"></div>
+  <h2 style="margin-top:20px"><span class="n">تحت التحليل</span>قائمة التحقق</h2>
   <p class="lead">١٢ بند قبل أي تسليم. بتتحفظ لوحدها.</p>
   <div class="bar"><i id="barFill"></i></div>
   <p class="note" id="chkCount" style="margin:0 0 10px">٠ / ١٢</p>
@@ -207,7 +214,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
   <button data-t="lib"><b>▤</b>المكتبة</button>
   <button data-t="fund"><b>▦</b>الأساسيات</button>
-  <button data-t="check"><b>✓</b>التحقق</button>
+  <button data-t="check"><b>⌾</b>المحلل</button>
   <button data-t="id"><b>◆</b>هويتي</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
@@ -555,6 +562,138 @@ function wireFund(){
     $("#gCalc").onclick=cen;cen();}
 }
 
+/* ===== 11) محلّل الصورة ===== */
+function scanImage(img){
+  const MAX=760, sc=Math.min(1,MAX/Math.max(img.width,img.height));
+  const cw=Math.round(img.width*sc), ch=Math.round(img.height*sc);
+  const c=document.createElement("canvas"); c.width=cw; c.height=ch;
+  const cx=c.getContext("2d"); cx.drawImage(img,0,0,cw,ch);
+  const d=cx.getImageData(0,0,cw,ch).data, total=cw*ch;
+  const hx=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase();
+  const map=new Map();
+  const add=(r,g,b)=>{const k=((r>>4)<<8)|((g>>4)<<4)|(b>>4);let o=map.get(k);if(!o){o={n:0,r:0,g:0,b:0};map.set(k,o);}o.n++;o.r+=r;o.g+=g;o.b+=b;};
+  for(let i=0;i<cw;i++)for(const j of [0,1,ch-2,ch-1]){const k=(j*cw+i)*4;add(d[k],d[k+1],d[k+2]);}
+  for(let j=0;j<ch;j++)for(const i of [0,1,cw-2,cw-1]){const k=(j*cw+i)*4;add(d[k],d[k+1],d[k+2]);}
+  let bg=null;for(const o of map.values())if(!bg||o.n>bg.n)bg=o;
+  const bgc=[bg.r/bg.n,bg.g/bg.n,bg.b/bg.n];
+  map.clear();
+  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const k=(j*cw+i)*4;add(d[k],d[k+1],d[k+2]);}
+  const colors=[...map.values()].map(o=>({n:o.n,r:o.r/o.n,g:o.g/o.n,b:o.b/o.n})).sort((a,b)=>b.n-a.n);
+  const rows=new Int32Array(ch), cols=new Int32Array(cw), ink=new Uint8Array(total);
+  let inkN=0;
+  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const k=(j*cw+i)*4;const dr=d[k]-bgc[0],dg=d[k+1]-bgc[1],db=d[k+2]-bgc[2];
+    if(dr*dr+dg*dg+db*db>3600){ink[j*cw+i]=1;inkN++;rows[j]++;cols[i]++;}}
+  const thr=Math.max(2,Math.round(cw*0.004));
+  let top=0,bot=ch-1,lf=0,rt=cw-1;
+  while(top<ch&&rows[top]<=thr)top++;
+  while(bot>top&&rows[bot]<=thr)bot--;
+  while(lf<cw&&cols[lf]<=thr)lf++;
+  while(rt>lf&&cols[rt]<=thr)rt--;
+  const pct=v=>+(100*v).toFixed(1);
+  const margins={top:pct(top/ch),bottom:pct((ch-1-bot)/ch),left:pct(lf/cw),right:pct((cw-1-rt)/cw)};
+  const empty=pct(1-inkN/total);
+  // axes: strong vertical ink columns
+  let maxc=0;for(let i=0;i<cw;i++)if(cols[i]>maxc)maxc=cols[i];
+  const axes=[];
+  for(let i=0;i<cw;i++){if(cols[i]>=maxc*0.5&&cols[i]>=cols[i-1]&&cols[i]>=cols[i+1]){const p=pct(i/cw);
+    if(!axes.length||Math.abs(axes[axes.length-1].p-p)>3)axes.push({p,px:i,v:cols[i]});}
+  axes.sort((a,b)=>b.v-a.v);axes.splice(3);axes.sort((a,b)=>a.p-b.p);}
+  // text bands (estimate)
+  const bands=[];let st=-1;
+  for(let j=0;j<ch;j++){const on=rows[j]>cw*0.015;
+    if(on&&st<0)st=j;
+    if((!on||j===ch-1)&&st>=0){const en=on?j:j-1,hh=en-st+1;
+      if(hh>=5){let cnt=0;for(let q=st;q<=en;q++)cnt+=rows[q];
+        bands.push({y:st,h:hh,d:+(cnt/(hh*cw)).toFixed(2)});}
+      st=-1;}}
+  bands.sort((a,b)=>b.h-a.h);
+  // dominant edge angle
+  const gray=new Float32Array(total);
+  for(let k=0,i=0;k<total;k++,i+=4)gray[k]=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+  const hist=new Float64Array(180);let tot=0;
+  for(let j=1;j<ch-1;j++)for(let i=1;i<cw-1;i++){
+    const a=gray[(j-1)*cw+i+1]+2*gray[j*cw+i+1]+gray[(j+1)*cw+i+1];
+    const b=gray[(j-1)*cw+i-1]+2*gray[j*cw+i-1]+gray[(j+1)*cw+i-1];
+    const cc=gray[(j+1)*cw+i-1]+2*gray[(j+1)*cw+i]+gray[(j+1)*cw+i+1];
+    const dd=gray[(j-1)*cw+i-1]+2*gray[(j-1)*cw+i]+gray[(j-1)*cw+i+1];
+    const gx=a-b, gy=cc-dd, m=Math.hypot(gx,gy);
+    if(m>120){let ang=Math.atan2(gy,gx)*180/Math.PI; if(ang<0)ang+=180; hist[Math.round(ang)%180]+=m; tot+=m;}}
+  const pk=[];
+  for(let i=0;i<180;i++){if(hist[i]>hist[(i+179)%180]&&hist[i]>=hist[(i+1)%180]&&hist[i]>0)pk.push({i,v:hist[i]});}
+  pk.sort((a,b)=>b.v-a.v);
+  const peaks=pk.slice(0,3).map(o=>({deg:o.i>90?o.i-180:o.i,share:tot?pct(o.v/tot):0}));
+  const tiltP=pk.map(o=>({deg:o.i>90?o.i-180:o.i,share:tot?pct(o.v/tot):0})).find(o=>Math.abs(o.deg)>3&&Math.abs(o.deg)<87)||null;
+  let peak=0;for(let i=0;i<180;i++)if(hist[i]>hist[peak])peak=i;
+  const share=tot?pct(hist[peak]/tot):0;
+  // contrast
+  const L=c=>{const f=[c.r,c.g,c.b].map(v=>v/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return .2126*f[0]+.7152*f[1]+.0722*f[2];};
+  const rat=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const pal=colors.slice(0,6).map(c=>({hex:hx([c.r,c.g,c.b]),area:pct(c.n/total),ratio:+rat(c,{r:bgc[0],g:bgc[1],b:bgc[2]}).toFixed(2)}));
+  const idc=[{r:59,g:1,b:17},{r:200,g:145,b:62},{r:253,g:254,b:254}];
+  const idHit=idc.filter(t=>colors.slice(0,12).some(c=>Math.hypot(c.r-t.r,c.g-t.g,c.b-t.b)<26)).length;
+  return {w:img.width,h:img.height,sc,cw,ch,bg:hx(bgc),margins,empty,pal,axes:axes.slice(0,3),
+    bands:bands.slice(0,6).map(b=>({hpx:b.h,hpct:pct(b.h/ch),d:b.d})),angle:{deg:peak>90?peak-180:peak,share,peaks,tilt:tiltP},idHit,
+    bandRatios:bands.slice(0,4).map((b,i,a)=>i?+(b.h/a[i-1].h).toFixed(2):1)};
+}
+function renderScan(r){
+  const c12=CHECKS;
+  const m=r.margins, pass=v=>v>=4.5&&v<=9;
+  const worst=r.pal.slice(1).reduce((a,b)=>a.ratio<b.ratio?a:b,r.pal[1]||r.pal[0]);
+  const check=[
+    ["التباين",worst&&worst.ratio>=4.5?"pass":"fail",`أضعف لون أساسي ${worst?worst.hex+" = "+worst.ratio+":1":"—"}`],
+    ["الهوامش 5–8٪",pass(m.left)&&pass(m.right)&&pass(m.top)?"pass":"warn",`شمال ${m.left}٪ · يمين ${m.right}٪ · فوق ${m.top}٪ · تحت ${m.bottom}٪`],
+    ["المساحة الفاضية",r.empty>=35&&r.empty<=80?"pass":"warn",`${r.empty}٪ فاضي`],
+    ["عدد المحاور",r.axes.length<=2?"pass":"warn",`${r.axes.length} محور رأسي واضح`],
+    ["كتل النص",r.bands.length>=3?"pass":"warn",`${r.bands.length} كتلة ظاهرة`],
+    ["الزاوية السائدة",r.angle.share<45?"pass":"warn",`${r.angle.deg}° بتمثل ${r.angle.share}٪ من الحدود`],
+    ["ألوان الهوية",r.idHit>=2?"pass":"warn",`${r.idHit} من ٣ ألوان من هويتك`],
+    ["مقاس التصدير",r.w>=1000?"pass":"warn",`${r.w}×${r.h}px`]
+  ];
+  const badge=v=>v==="pass"?'<span class="pass">تمام</span>':v==="fail"?'<span class="fail">راسب</span>':'<span style="color:#E3B978;font-weight:700">شوف</span>';
+  $("#scanOut").innerHTML=`
+  <div class="card">
+    <span class="lbl">الألوان الفعلية على الصورة</span>
+    ${r.pal.map(p=>`<div class="sw" style="cursor:default"><div class="dot" style="background:${p.hex}"></div><div><code>${p.hex}</code><b>${p.area}٪ من الصورة · تباين ${p.ratio}:1 مع الخلفية</b></div></div>`).join("")}
+    <p class="note">الخلفية اللي القياس عليها: <span dir="ltr">${r.bg}</span></p>
+  </div>
+  <div class="card">
+    <span class="lbl">الهوامش والمساحة الفاضية <span class="kind m">مقاس</span></span>
+    <div class="row"><div class="k">فوق / تحت</div><div class="v">${m.top}٪ / ${m.bottom}٪</div></div>
+    <div class="row"><div class="k">يمين / شمال</div><div class="v">${m.right}٪ / ${m.left}٪</div></div>
+    <div class="row"><div class="k">مساحة فاضية<small>نسبة البكسلات القريبة من الخلفية</small></div><div class="v">${r.empty}٪</div></div>
+    <div class="row"><div class="k">المحتوى بيبدأ من<small>تقدير من أول/آخر بكسل فيه حبر</small></div><div class="v">${(100-m.right-m.left).toFixed(1)}٪ عرض</div></div>
+  </div>
+  <div class="card">
+    <span class="lbl">المحاور والزوايا</span>
+    <div class="row"><div class="k">محاور رأسية واضحة</div><div class="v">${r.axes.map(a=>a.p+"٪").join(" · ")||"—"}</div></div>
+    <div class="row"><div class="k">الزوايا السائدة<small>من اتجاه الحدود القوية</small></div><div class="v">${(r.angle.peaks||[]).map(p=>p.deg+"° "+p.share+"٪").join(" · ")||r.angle.deg+"°"}</div></div>
+    <div class="row"><div class="k">وزن الزاوية<small>نسبتها من مجموع الحدود</small></div><div class="v">${r.angle.share}٪</div></div>
+    <div class="row"><div class="k">أقوى ميل<small>أول زاوية غير أفقية/رأسية</small></div><div class="v">${r.angle.tilt?r.angle.tilt.deg+"° · "+r.angle.tilt.share+"٪":"مفيش ميل واضح"}</div></div>
+  </div>
+  <div class="card">
+    <span class="lbl">كتل النص <span class="kind r">تقدير</span></span>
+    ${r.bands.map((b,i)=>`<div class="row"><div class="k">كتلة ${i+1}<small>${b.d>0.7?"مساحة مصمتة (خلفية/باند)":"نص"} · ارتفاع الحبر مش حجم الخط</small></div><div class="v">${b.hpx}px · ${b.hpct}٪</div></div>`).join("")||'<p class="note">مفيش كتل نص واضحة.</p>'}
+    <p class="note">المتصفح مش بيقرأ نص من صورة، فده ارتفاع كتلة الحبر. النسب بين الكتل تقريبية، وحجم الخط الحقيقي أكبر من الرقم ده بحسب المسافات الداخلية.</p>
+  </div>
+  <div class="card">
+    <span class="lbl">تقييم آلي</span>
+    ${check.map(c=>`<div class="row"><div class="k">${c[0]}<small>${c[2]}</small></div><div class="v">${badge(c[1])}</div></div>`).join("")}
+  </div>
+  <div class="card">
+    <span class="lbl">اختبار الصورة الصغيرة</span>
+    <div style="display:flex;gap:10px;align-items:flex-end;margin-top:6px">
+      <div style="text-align:center"><canvas id="th100" width="100" height="100" style="border-radius:8px;border:1px solid var(--line)"></canvas><div class="note">100×100</div></div>
+      <div style="text-align:center"><canvas id="th25" style="border-radius:8px;border:1px solid var(--line);filter:blur(1.5px)"></canvas><div class="note">25٪ + ضباب</div></div>
+    </div>
+    <p class="note">لو الاسم مش مقروء في الـ100، التصميم مش جاهز للثمنيل.</p>
+  </div>`;
+  const t=document.getElementById("th100"), t2=document.getElementById("th25");
+  const g=t.getContext("2d"); g.drawImage(window.__scanImg,0,0,100,100);
+  const w25=Math.round(window.__scanImg.width*0.25), h25=Math.round(window.__scanImg.height*0.25);
+  t2.width=Math.min(180,w25); t2.height=Math.round(t2.width*window.__scanImg.height/window.__scanImg.width);
+  t2.getContext("2d").drawImage(window.__scanImg,0,0,t2.width,t2.height);
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
@@ -567,6 +706,11 @@ curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
 renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); renderFund(); genPrompt(true);
+const fI=document.getElementById("fImg");
+if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);renderScan(r);}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
+ im.onerror=()=>{document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">الملف مش صورة مقروءة.</p></div>';};
+ im.src=u;};
 showTab(_hp[0]||get(S.tab,"spec"));
 window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
