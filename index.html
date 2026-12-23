@@ -75,7 +75,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(42,0,12,.97);border-t
 .mis:last-child{border:0}
 footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 
-.nav button{font-size:9.5px}
+.nav button{font-size:9px}
 .nav button b{font-size:14px}
 .tool{background:#3B0111;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
 .tool select,.tool input{background:#2A000C}
@@ -116,10 +116,13 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <select id="size"></select>
   </div>
   <div class="card">
+    <span class="lbl">عدد الأشخاص</span>
+    <div class="chips" id="people"></div>
     <span class="lbl">وضع التايبوجرافي</span>
     <div class="chips" id="modes"></div>
   </div>
   <div class="card" id="modeInfo"></div>
+  <div class="card" id="peopleInfo"></div>
   <div class="card" id="specOut"></div>
   <div class="card">
     <span class="lbl">معاينة السكيل</span>
@@ -143,6 +146,11 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <h2><span class="n">القسم ٦</span>الأساسيات الأربعة</h2>
   <p class="lead">هيراركي، مسافات، ألوان، تكوين — بالأرقام وبأدوات بتحسب معاك. جنب كل رقم <span class="kind m">مقاس</span> يعني معيار تقيسه، أو <span class="kind r">قاعدة</span> يعني اجتهاد متكرر عند المصممين.</p>
   <div id="fund"></div>
+</section>
+<section id="s-cats">
+  <h2><span class="n">القسم ٧</span>الأقسام السبعة</h2>
+  <p class="lead">كل قسم بأنواعه ومقاساته وقواعده. اختار القسم، وشوف النوع اللي بتعمله.</p>
+  <div id="cats"></div>
 </section>
 <section id="s-check">
   <h2><span class="n">القسم ٣</span>المحلل والتحقق</h2>
@@ -233,6 +241,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 
 <nav><div class="nav">
   <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
+  <button data-t="cats"><b>▥</b>الأقسام</button>
   <button data-t="lib"><b>▤</b>المكتبة</button>
   <button data-t="fund"><b>▦</b>الأساسيات</button>
   <button data-t="check"><b>⌾</b>المحلل</button>
@@ -389,7 +398,7 @@ function compute(){
   const margin=Math.round(w*m.margin), gut=m.unit*2;
   const col=Math.round((w-margin*2-gut*11)/12);
   const minChars=Math.round(m.chars[0]*body*0.52), maxChars=Math.round(m.chars[1]*body*0.52);
-  renderModeInfo();
+  renderModeInfo(); renderPeopleInfo();
   const rows=[
     ["عنوان","head",head+"px","عنوان = "+Math.round(m.head*100)+"%","leading "+lh+"px"],
     ["مساند","sub",sub+"px","مساند = "+Math.round(m.sub*100)+"%","leading "+ls+"px"],
@@ -592,7 +601,7 @@ function scanImage(img){
   const d=cx.getImageData(0,0,cw,ch).data, total=cw*ch;
   const hx=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase();
   const map=new Map();
-  const add=(r,g,b)=>{const k=((r>>4)<<8)|((g>>4)<<4)|(b>>4);let o=map.get(k);if(!o){o={n:0,r:0,g:0,b:0};map.set(k,o);}o.n++;o.r+=r;o.g+=g;o.b+=b;};
+  const add=(r,g,b)=>{const k=((r>>3)<<10)|((g>>3)<<5)|(b>>3);let o=map.get(k);if(!o){o={n:0,r:0,g:0,b:0};map.set(k,o);}o.n++;o.r+=r;o.g+=g;o.b+=b;};
   for(let i=0;i<cw;i++)for(const j of [0,1,ch-2,ch-1]){const k=(j*cw+i)*4;add(d[k],d[k+1],d[k+2]);}
   for(let j=0;j<ch;j++)for(const i of [0,1,cw-2,cw-1]){const k=(j*cw+i)*4;add(d[k],d[k+1],d[k+2]);}
   let bg=null;for(const o of map.values())if(!bg||o.n>bg.n)bg=o;
@@ -649,7 +658,7 @@ function scanImage(img){
   // contrast
   const L=c=>{const f=[c.r,c.g,c.b].map(v=>v/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return .2126*f[0]+.7152*f[1]+.0722*f[2];};
   const rat=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
-  const pal=colors.slice(0,6).map(c=>({hex:hx([c.r,c.g,c.b]),area:pct(c.n/total),ratio:+rat(c,{r:bgc[0],g:bgc[1],b:bgc[2]}).toFixed(2)}));
+  const pal=colors.slice(0,10).map(c=>({hex:hx([c.r,c.g,c.b]),area:pct(c.n/total),ratio:+rat(c,{r:bgc[0],g:bgc[1],b:bgc[2]}).toFixed(2)}));
   const idc=[{r:59,g:1,b:17},{r:200,g:145,b:62},{r:253,g:254,b:254}];
   const idHit=idc.filter(t=>colors.slice(0,12).some(c=>Math.hypot(c.r-t.r,c.g-t.g,c.b-t.b)<26)).length;
   return {w:img.width,h:img.height,sc,cw,ch,bg:hx(bgc),margins,empty,pal,axes:axes.slice(0,3),
@@ -728,44 +737,72 @@ function cropTo(img,x,y,w,h,maxw){
   return c;
 }
 function findRegions(img,rep){
-  const sc=rep.sc, cw=rep.cw, ch=rep.ch;
+  const cw=rep.cw, ch=rep.ch;
   const c=document.createElement("canvas"); c.width=cw;c.height=ch;
   const cx=c.getContext("2d"); cx.drawImage(img,0,0,cw,ch);
   const d=cx.getImageData(0,0,cw,ch).data;
   const out=[]; const seen=new Uint8Array(cw*ch);
-  const cols=rep.pal.slice(1,4).map(p=>[parseInt(p.hex.substr(1,2),16),parseInt(p.hex.substr(3,2),16),parseInt(p.hex.substr(5,2),16),p.hex]);
+  const bgh=rep.pal[0].hex, bgv=[parseInt(bgh.substr(1,2),16),parseInt(bgh.substr(3,2),16),parseInt(bgh.substr(5,2),16)];
+  const cols=rep.pal.slice(1,9).map(p=>[parseInt(p.hex.substr(1,2),16),parseInt(p.hex.substr(3,2),16),parseInt(p.hex.substr(5,2),16),p.hex]).filter(c=>Math.hypot(c[0]-bgv[0],c[1]-bgv[1],c[2]-bgv[2])>40);
+  const MIN=cw*ch*0.0004;
   for(const col of cols){
     const mask=new Uint8Array(cw*ch);
     for(let k=0,i=0;k<cw*ch;k++,i+=4){
       const dr=d[i]-col[0],dg=d[i+1]-col[1],db=d[i+2]-col[2];
-      if(dr*dr+dg*dg+db*db<900) mask[k]=1;
+      if(dr*dr+dg*dg+db*db<1100) mask[k]=1;
     }
     const stack=[];
     for(let k=0;k<cw*ch;k++){
       if(!mask[k]||seen[k])continue;
       stack.length=0; stack.push(k); seen[k]=1;
-      let n=0,minx=cw,maxx=0,miny=ch,maxy=0;
+      let n=0,minx=cw,maxx=0,miny=ch,maxy=0,sx=0,sy=0,sxx=0,syy=0,sxy=0;
       while(stack.length){
-        const q=stack.pop(), x=q%cw, y=(q-x)/cw; n++;
+        const q=stack.pop(), x=q%cw, y=(q-x)/cw; n++; sx+=x; sy+=y; sxx+=x*x; syy+=y*y; sxy+=x*y;
         if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y;
         const nb=[q-1,q+1,q-cw,q+cw];
         for(const p2 of nb){ if(p2<0||p2>=cw*ch)continue; const px=p2%cw;
           if(Math.abs(px-x)>1)continue;
           if(mask[p2]&&!seen[p2]){seen[p2]=1;stack.push(p2);} }
       }
-      if(n>cw*ch*0.0025){
-        out.push({x:minx,y:miny,w:maxx-minx+1,h:maxy-miny+1,hex:col[3],area:+(100*n/(cw*ch)).toFixed(1)});
-      }
+      if(n<MIN)continue;
+      const fillR=n/((maxx-minx+1)*(maxy-miny+1)), areaP=100*n/(cw*ch);
+      const big=maxx-minx+1>=30||maxy-miny+1>=30;
+      if(!(areaP>=0.35 || (fillR>0.75&&big&&areaP>=0.08))) continue;
+      const mx=sx/n,my=sy/n;
+      const vxx=sxx/n-mx*mx, vyy=syy/n-my*my, vxy=sxy/n-mx*my;
+      const ang=0.5*Math.atan2(2*vxy,vxx-vyy);
+      let deg=ang*180/Math.PI; if(deg>90)deg-=180; if(deg<-90)deg+=180;
+      const bw=maxx-minx+1, bh=maxy-miny+1;
+      const co=Math.abs(Math.cos(ang)), si=Math.abs(Math.sin(ang));
+      const ow=Math.round(bw*co+bh*si), oh=Math.round(bh*co+bw*si);
+      out.push({x:minx,y:miny,w:bw,h:bh,hex:col[3],area:+(100*n/(cw*ch)).toFixed(1),
+        angle:Math.abs(deg)>4?+deg.toFixed(1):0, ow, oh, fill:+(n/(bw*bh)).toFixed(2), cx:mx, cy:my});
     }
   }
   out.sort((a,b)=>b.area-a.area);
   const keep=[];
   for(const r of out){
-    const dup=keep.some(k=>Math.abs(k.x-r.x)<6&&Math.abs(k.y-r.y)<6&&Math.abs(k.w-r.w)<8&&Math.abs(k.h-r.h)<8);
+    const dup=keep.some(k=>{
+      const ix=Math.max(0,Math.min(k.x+k.w,r.x+r.w)-Math.max(k.x,r.x));
+      const iy=Math.max(0,Math.min(k.y+k.h,r.y+r.h)-Math.max(k.y,r.y));
+      const inter=ix*iy, uni=k.w*k.h+r.w*r.h-inter;
+      return uni>0 && inter/uni>0.55;
+    });
     if(!dup)keep.push(r);
-    if(keep.length>=8)break;
+    if(keep.length>=12)break;
   }
   return keep;
+}
+function cropRot(img,cx,cy,w,h,deg,maxw){
+  const c=document.createElement("canvas");
+  const sc=Math.min(1,maxw/Math.max(1,w,h));
+  c.width=Math.max(1,Math.round(w*sc)); c.height=Math.max(1,Math.round(h*sc));
+  const g=c.getContext("2d");
+  g.translate(c.width/2,c.height/2);
+  g.rotate(-deg*Math.PI/180);
+  g.scale(sc,sc);
+  g.drawImage(img,-cx,-cy);
+  return c;
 }
 function renderElems(){
   const img=SCAN.img, rep=SCAN.rep;
@@ -775,13 +812,17 @@ function renderElems(){
   if(!SCAN.regions.length){$("#elemList").innerHTML='<p class="note">مفيش مناطق واضحة اتقصّت — ممكن التصميم متدرج أو صورة واحدة.</p>';return;}
   $("#elemList").innerHTML=SCAN.regions.map((r,i)=>{
     const x=Math.round(r.x/sc), y=Math.round(r.y/sc), w=Math.round(r.w/sc), h=Math.round(r.h/sc);
-    const cc=cropTo(img,x,y,w,h,220), url=cc.toDataURL("image/jpeg",0.8);
+    const angled=Math.abs(r.angle)>4;
+    const cc=angled?cropRot(img,r.cx/sc,r.cy/sc,Math.round(r.ow/sc),Math.round(r.oh/sc),r.angle,220)
+                   :cropTo(img,x,y,w,h,220);
+    const url=cc.toDataURL("image/jpeg",0.8);
+    const kind=angled?"شكل مائل":(r.fill>0.75?"مساحة مصمتة":"شكل");
     const q=encodeURIComponent(((SCAN.text||"").split("\n")[0]||"")+" "+r.hex);
     return `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
       <img src="${url}" style="width:64px;height:64px;object-fit:contain;background:#2A000C;border-radius:8px;border:1px solid var(--line)">
       <div style="flex:1">
         <div style="font-size:12.5px">عنصر ${i+1} · <span dir="ltr">${r.hex}</span></div>
-        <div class="note" style="margin:2px 0 4px">${w}×${h}px · ${r.area}٪ من التصميم</div>
+        <div class="note" style="margin:2px 0 4px">${kind}${angled?" · "+r.angle+"°":""} · ${angled?Math.round(r.ow/sc)+"×"+Math.round(r.oh/sc):w+"×"+h}px · ${r.area}٪</div>
         <a href="${url}" download="element-${i+1}.jpg" style="font-size:11.5px;color:var(--gold2)">حمّل القص</a>
         <span style="color:#5A3A46"> · </span>
         <a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--gold2)">دوّر على الأصل</a>
@@ -853,6 +894,87 @@ function runOCR(){
   });
 }
 
+/* ===== 13) الشخصيات والأقسام السبعة ===== */
+const PEOPLE={
+ 1:{n:"شخص واحد",rules:["الشخص بياخد 55–70٪ من ارتفاع الكادر، والباقي مساحة للنص","العينين في التلت العلوي (33٪) — مش في النص","النص تحت أو فوق، مش على الوش","الفراغ حوالين الرأس ≥ 6٪ من العرض"]},
+ 2:{n:"اتنين",rules:["نفس الحجم، أو واحد 60٪ والتاني 40٪ — مش 50/50 بحت لأن مفيش بطل","خط العينين واحد: عين الاتنين على نفس الخط الأفقي","الفراغ بينهم 2–4٪ من العرض","اسم كل واحد تحت محوره هو","رافعة واحدة تفرق بينهم: القرب من الكادر أو التغميق"]},
+ 3:{n:"تلاتة",rules:["اللي في النص 100٪ والاتنين 80–85٪","رأس الوسط أعلى 5–8٪ من رأس الجناحين","الفراغ بين الوسط والجناح = نص الفراغ بين الجناح والكادر","الوسط بس اللي ياخد لون الهوية","الأسماء كلها على خط واحد تحت"]},
+ 4:{n:"أربعة",rules:["صف واحد بمقاس 70–75٪ من (العرض المتاح ÷ 4)","الرؤوس على خط واحد — لو اختلفت يبقى 2+2 مجموعتين مش صف","الفراغ بين المجموعتين = 2× الفراغ بين الفردين","عنوان واحد فوقهم، مش عنوان لكل واحد"]},
+ 5:{n:"٥ أو أكثر",rules:["شبكة صفين (3 فوق و2 تحت أو العكس) بدل صف طويل","المقاس واحد للكل — الاختلاف في الترتيب مش في الحجم","العنوان فوق الشبكة كلها، والأسماء فوتر بقاعدة واحدة","حد أقصى 8 — فوق كده بيبقى صف أسماء مش أشخاص"]}
+};
+let curPeople=1;
+const CATS=[
+ {t:"رياضي",s:"بوستات الكورة والنتائج والتشكيلات",types:[
+  {n:"بوستر ماتش",size:"1080×1350",head:"200%",m:"6%",r:["النتيجة أكبر من أسماء الفريقين","شعار واحد لكل نادي بنفس الارتفاع بالظبط","صف الرعاة بقاعدة واحدة: نفس الطول والمسافة"]},
+  {n:"نتيجة / سكور",size:"1080×1080",head:"240%",m:"5%",r:["الأرقام إنجليزي دايمًا","الفائز بس ياخد لون الهوية، الخاسر أبيض باهت","النتيجة في نص الكادر بالظبط"]},
+  {n:"تشكيلة",size:"1080×1350",head:"150%",m:"6%",r:["11 اسم في 3 صفوف، الأرقام على محور واحد","المركز واحد لكل اللاعبين","الملعب خلفية باهتة مش بطل"]},
+  {n:"إحصائية لاعب",size:"1080×1350",head:"180%",m:"6%",r:["رقم واحد بطل = 40٪ من العرض","3 أرقام مساندة كحد أقصى","صورة اللاعب في نص الكادر والنص حوالينها"]},
+  {n:"صفقة انتقال",size:"1080×1080",head:"170%",m:"6%",r:["شعارين بنفس الحجم بالظبط","اسم اللاعب هو العنوان، والنادي مساند","خلفية واحدة بس — ممنوع لونين متضادين"]}]},
+ {t:"دراسي",s:"ملازم، إنفوجرافيك درس، جداول مراجعة",types:[
+  {n:"ملزمة / سؤال",size:"A4 2480×3508",head:"190%",m:"8%",r:["سطر 60–75 حرف للقراءة الطويلة","الترقيم على محور واحد يمين","سؤال واحد في الصفحة، والإجابة في صفحة تانية"]},
+  {n:"إنفوجرافيك درس",size:"1080×1350",head:"180%",m:"7%",r:["3–5 أقسام كحد أقصى","أيقونة واحدة لكل قسم بنفس الحجم","لون واحد للتسلسل (1، 2، 3)"]},
+  {n:"جدول مراجعة",size:"A4",head:"150%",m:"8%",r:["12 عمود كحد أقصى","رأس الجدول ثابت وصفوف متبادلة بلون خفيف","خط الجدول 1px مش 2px"]},
+  {n:"غلاف ملزمة",size:"A4",head:"200%",m:"10%",r:["العنوان 200٪، والمادة والصف والمدرسة بحجم التفاصيل","لوجو المدرسة 10٪ من العرض","خلفية بسيطة — الطالب بيشوفها كل يوم"]}]},
+ {t:"براندات",s:"هوية، بروفايل، منيو، عرض سعر",types:[
+  {n:"إعلان هوية",size:"1080×1350",head:"190%",m:"8%",r:["اللوجو 12٪ من العرض ومساحة حماية X من الأربع جهات","لون الهوية + محايد بس","سطر واحد بيقول البراند بيعمل إيه"]},
+  {n:"صورة بروفايل",size:"1080×1080",head:"—",m:"12%",r:["اللوجو في المركز وبيبان على 32px","الخلفية لون هوية واحد","ممنوع نص طويل — بيضيع في الدايرة"]},
+  {n:"منيو / عرض سعر",size:"A4",head:"170%",m:"8%",r:["السعر بالإنجليزي وبأكبر وزن","خط فاصل واحد بين الأقسام","3 مستويات بس: قسم، صنف، سعر"]},
+  {n:"غلاف براند",size:"1080×1350",head:"180%",m:"8%",r:["صورة واحدة + لوجو + سطر","التدرّج على الصورة مش على الخلفية","اللوجو في نفس المكان في كل بوستات البراند"]}]},
+ {t:"ثمنيل يوتيوب",s:"وجه، مقارنة، رقم، قبل/بعد",types:[
+  {n:"وجه + نص",size:"1280×720",head:"220%",m:"4%",r:["الوجه 40٪ من العرض وبينظر ناحية النص","3–4 كلمات كحد أقصى","تباين عالي: نص أبيض على صورة غامقة أو العكس"]},
+  {n:"مقارنة",size:"1280×720",head:"200%",m:"4%",r:["نصين متساويين في الحجم، خط فاصل في النص","سهم واحد لكل ناحية","لونين متضادين للطرفين"]},
+  {n:"رقم صادم",size:"1280×720",head:"—",m:"4%",r:["الرقم 35٪ من العرض وبأثقل وزن","سطر واحد تحته بحجم 25٪ من الرقم","خلفية هادية جدًا عشان الرقم يشتغل"]},
+  {n:"قبل / بعد",size:"1280×720",head:"180%",m:"4%",r:["نفس الكادر ونفس الإضاءة في النصين","خط فاصل رفيع 2px","كلمة قبل وكلمة بعد بنفس الحجم"]}]},
+ {t:"أغلفة",s:"كتب، مجلات، ألبومات",types:[
+  {n:"غلاف كتاب",size:"1600×2400 (6×9)",head:"200%",m:"10%",r:["العنوان 200٪، والمؤلف 60٪ من العنوان","الهوامش 10٪ — الكتاب بيتقص في المطبعة","النص كله فوق التلت السفلي"]},
+  {n:"غلاف مجلة",size:"A4 2480×3508",head:"230%",m:"6%",r:["العنوان في أعلى 30٪","الصورة full bleed لحد الحافة","باركود في الركن السفلي 4٪ من العرض"]},
+  {n:"غلاف ألبوم",size:"1500×1500",head:"190%",m:"8%",r:["اسم الألبوم 12٪ من العرض","لونين كحد أقصى","بيبان في 300px — اختبره"]}]},
+ {t:"إعلانات",s:"عروض، إطلاق، مواسم — لكل الدول",types:[
+  {n:"عرض / تخفيض",size:"1080×1350",head:"200%",m:"6%",r:["نسبة الخصم 30٪ من العرض","العملة حسب البلد (جنيه، ريال، درهم، دولار)","شروط العرض بحجم 12px كحد أدنى"]},
+  {n:"إطلاق منتج",size:"1080×1080",head:"190%",m:"7%",r:["المنتج 50٪ من الكادر","خلفية واحدة بلون البراند","سطر واحد للوعد + زر"]},
+  {n:"موسمي (رمضان/كريسماس)",size:"1080×1350",head:"190%",m:"7%",r:["عنصر موسمي واحد بس","لون موسمي + لون البراند","ممنوع زخرفة على النص"]},
+  {n:"قواعد لكل الدول",size:"—",head:"—",m:"—",r:["RTL للعربي والعبري والفارسي، وLTR للاتيني","الأرقام: عربي شرقي (٠١٢) في مصر والخليج، لاتيني في المغرب وتونس","التاريخ: يوم/شهر/سنة في مصر والخليج، شهر/يوم/سنة في أمريكا","ألوان محلية: أخضر في الخليج، أحمر في مصر، ذهبي للفخامة"]}]},
+ {t:"سوشيال ميديا",s:"اقتباس، كاروسيل، ستوري، كوفر ريلز",types:[
+  {n:"بوست اقتباس",size:"1080×1080",head:"190%",m:"10%",r:["محاذاة وسط مسموحة هنا بس","المصدر بحجم التفاصيل","خلفية هادية — الاقتباس هو البطل"]},
+  {n:"كاروسيل",size:"1080×1350",head:"180%",m:"7%",r:["6–10 شرائح كحد أقصى","مؤشر تقدم في نفس المكان كل شريحة","عنوان ثابت في أول شريحة بس"]},
+  {n:"ستوري",size:"1080×1920",head:"200%",m:"8%",r:["منطقة آمنة: 250px فوق وتحت","النص في النص العلوي","زر واحد بس"]},
+  {n:"كوفر ريلز",size:"1080×1920",head:"190%",m:"8%",r:["النص في أعلى 40٪ — الشبكة بتغطي الباقي","3 كلمات كحد أقصى","الوجه في النص مش في الحافة"]}]}
+];
+function renderPeople(){
+  const keys=Object.keys(PEOPLE);
+  $("#people").innerHTML=keys.map(k=>`<button class="chip${+k===curPeople?" on":""}" data-p="${k}">${PEOPLE[k].n}</button>`).join("");
+  $$("#people .chip").forEach(b=>b.onclick=()=>{curPeople=+b.dataset.p;set("dastour.people",String(curPeople));renderPeople();compute();});
+}
+function renderPeopleInfo(){
+  const p=PEOPLE[curPeople], size=$("#size").value, d=dims(size), w=d.w, h=d.h;
+  const m=MODES[curMode], margin=Math.round(w*m.margin);
+  const usable=w-2*margin;
+  const pw=Math.round(usable/curPeople*0.92), gap=Math.round(usable*0.02);
+  const rows=curPeople>=5?2:1;
+  const W=300,H=170, pos=[];
+  if(curPeople===1)pos.push([W/2,H*0.62,1]);
+  else if(curPeople===2){pos.push([W*0.33,H*0.62,1],[W*0.67,H*0.62,1]);}
+  else if(curPeople===3){pos.push([W*0.5,H*0.56,1],[W*0.22,H*0.63,0.85],[W*0.78,H*0.63,0.85]);}
+  else if(curPeople===4){for(let i=0;i<4;i++)pos.push([W*(0.16+i*0.226),H*0.63,0.75]);}
+  else{for(let i=0;i<5;i++)pos.push([W*(0.18+(i%3)*0.32),H*(i<3?0.46:0.76),0.55]);}
+  const svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#2A000C;border-radius:10px;border:1px solid var(--line);margin-bottom:6px">
+   ${pos.map(([x,y,s])=>`<circle cx="${x}" cy="${y-24*s}" r="${11*s}" fill="${s===1?"#C8913E":"#8A6A5A"}"/><rect x="${x-14*s}" y="${y-10*s}" width="${28*s}" height="${34*s}" rx="${7*s}" fill="${s===1?"#C8913E":"#8A6A5A"}" opacity="${s===1?1:.8}"/>`).join("")}
+   <line x1="0" y1="${H*0.92}" x2="${W}" y2="${H*0.92}" stroke="#C8913E" stroke-opacity=".35" stroke-dasharray="4 4"/></svg>`;
+  $("#peopleInfo").innerHTML=`<span class="lbl">توزيع ${p.n}</span>${svg}
+   <div class="row"><div class="k">عرض الشخص الواحد<small>من المساحة المتاحة</small></div><div class="v">${pw}px</div></div>
+   <div class="row"><div class="k">الفراغ بينهم<small>2٪ من العرض</small></div><div class="v">${gap}px</div></div>
+   <div class="row"><div class="k">الصفوف<small>${curPeople>=5?"شبكة صفين":"صف واحد"}</small></div><div class="v">${rows}</div></div>
+   ${p.rules.map(r=>`<div class="row"><div class="k">${r}</div></div>`).join("")}`;
+}
+function renderCats(){
+  $("#cats").innerHTML=CATS.map((c,i)=>`<div class="acc${i===0?" open":""}"><button data-c="${i}">${c.t}<i>${c.types.length} أنواع</i></button><div class="body">
+   <p class="note" style="margin:6px 0">${c.s}</p>
+   ${c.types.map(t=>`<div class="rule"><p><b style="color:#E3B978">${t.n}</b> · <span dir="ltr" style="font-size:11px">${t.size}</span> · عنوان ${t.head} · هامش ${t.m}</p>
+     ${t.r.map(r=>`<div class="mis">• ${r}</div>`).join("")}</div>`).join("")}
+   </div></div>`).join("");
+  $$("#cats .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
@@ -864,7 +986,7 @@ $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-renderTypes(); renderSizes(); renderModes(); compute(); renderChk(); renderFund(); renderLib(); genPrompt(true);
+renderTypes(); renderSizes(); renderModes(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true);
 const fI=document.getElementById("fImg");
 if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
  im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);SCAN.img=im;SCAN.rep=r;SCAN.text="";renderScan(r);renderElems();renderFonts();}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
