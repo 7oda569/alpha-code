@@ -243,6 +243,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 <section id="s-yt">
   <h2><span class="n">القسم ١٠</span>تعلّم من يوتيوب</h2>
   <p class="lead">٧ خطوات شفتها بتتكرر في فيديوهات تصميم حقيقية، وكل خطوة مربوطة برقم قاعدتها في الدستور — مش نصايح جانبها.</p>
+  <div class="card" id="ytChan"></div>
   <div class="card" id="ytBody"></div>
   <div class="card">
     <span class="lbl">التباين — بيتحسب مش بيتقدر</span>
@@ -395,7 +396,20 @@ const LIB=[
 ["النص يدخل جوه الصورة ويخرج من الكادر، مش يقف على الحافة","in-frame","فك البوسترات"],
 ["ريم لايت بدل الظل الأسود: بيطلع الشخصية من الخلفية من غير ما توسّخها","rim light","فك البوسترات"],
 ["شعار واحد لكل نادي، وصف رعاة بقاعدة واحدة (نفس الطول والمسافة)","1 crest","فك البوسترات"],
-["ممنوع فلير بلا مصدر ضوء في الكادر","no fake","فك البوسترات"]]}
+["ممنوع فلير بلا مصدر ضوء في الكادر","no fake","فك البوسترات"]]},
+{t:"محمد قيم — يوتيوب",r:[
+["الثمنيل الشخص: الشخص على الشمال والنص على اليمين، فمسار العين من الوش للنص في اتجاه القراءة","شمال/يمين","محمد قيم · <a href='https://www.youtube.com/watch?v=eZtfuwVwdv4' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٦ — الثمنيل للمدرسين ↗</a>"],
+["حدود نص الثمنيل: كلمة رئيسية وكلمة أصغر تحتها، والاستروك بلون غامق مش أسود صريح، ١٨px على السمارت أوبجكت","18px","<span class='kind r'>إعداد بيشتغل</span> محمد قيم · <a href='https://www.youtube.com/watch?v=eZtfuwVwdv4' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٦ — الثمنيل للمدرسين ↗</a>"],
+["تمديد العنوان العربي بالكشيدة (Ctrl+Shift+J في فوتوشوب) بدل تباعد الحروف، عشان الحروف تفضل موصولة","كشيدة","محمد قيم · <a href='https://www.youtube.com/watch?v=-p6uoYkRxLo' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٣ — تصاميم الأحداث السياسية ↗</a>"],
+["أزواج ألوان بتشد العين: سيان مع أحمر، وأزرق مع أورنج","زوجين","محمد قيم · <a href='https://www.youtube.com/watch?v=696PptjSNyM' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٥ — الثمنيل للمدرسين ↗</a>"],
+["تفكيك المرجع: قسّمه نصين وحلّل كل نص لوحده، وبعدين ٤ أرباع","2+4","محمد قيم · <a href='https://www.youtube.com/watch?v=Z74P_9seSQQ' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٢ — شهادة تقدير A4 ↗</a>"],
+["هوية التصميم: نفس اللونين يتكرروا في الخلفية والهدوم والورقة واللوجو، وأي لون برة الهوية يتغير بـHue/Saturation + Clipping Mask","2 colors","محمد قيم · <a href='https://www.youtube.com/watch?v=Z74P_9seSQQ' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٢ — شهادة تقدير A4 ↗</a>"],
+["قالب برومبت صورة شخص بـ٨ بنود: الوضعية، المسافة، المكان في الكادر، زاوية الجسم، اتجاه النظر، حركة اليد، التعبير، لون الخلفية","8 بنود","محمد قيم · <a href='https://www.youtube.com/watch?v=y6fh_y6gXrI' target='_blank' rel='noopener' style='color:var(--gold2)'>كورس قيم ٢ — تصاميم المجال التعليمي ↗</a>"],
+["قاعدة رفض: لو الوش مضلّم أو التعبير مبالغ، أعد التوليد مش تصلحه في فوتوشوب، والوش لازم يكون فيه جزء منوّر","regen","محمد قيم · <a href='https://www.youtube.com/watch?v=-p6uoYkRxLo' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٣ — تصاميم الأحداث السياسية ↗</a>"],
+["مقاسات: تصميمات المدرسين ٢٠٠٠×٢٥٠٠، الثمنيل 16:9، شهادة A4 عرضي، واشتغل RGB وحوّل CMYK + Flatten قبل التسليم","2000×2500","محمد قيم · <a href='https://www.youtube.com/watch?v=Z74P_9seSQQ' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٢ — شهادة تقدير A4 ↗</a>"],
+["ريتاتش كامرا رو: تكستشر +١٠، كلاريتي، شاربن، نويز ريدكشن، فينيت، وإرجاع تفاصيل البشرة ببراش ماسك فلو ٢٢٪","+10 / 22%","<span class='kind r'>إعداد بيشتغل</span> محمد قيم · <a href='https://www.youtube.com/watch?v=eZtfuwVwdv4' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٦ — الثمنيل للمدرسين ↗</a>"],
+["تنضيف حواف القص: Filter > Other > Minimum ٣ بكسل","3px","<span class='kind r'>إعداد بيشتغل</span> محمد قيم · <a href='https://www.youtube.com/watch?v=-p6uoYkRxLo' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٣ — تصاميم الأحداث السياسية ↗</a>"]
+]}
 ];
 
 /* ===== 3) قائمة التحقق والغلطات ===== */
@@ -499,8 +513,8 @@ function compute(){
 }
 
 /* ===== 5) المكتبة ===== */
-$("#lib").innerHTML=LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length} قاعدة</i></button><div class="body">`+
-  g.r.map(r=>`<div class="rule"><p>${r[0]} <span class="num">${r[1]}</span></p><span class="src">${r[2]}</span></div>`).join("")+`</div></div>`).join("");
+$("#lib").innerHTML=(()=>{let n=0;return LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length} قاعدة</i></button><div class="body">`+
+  g.r.map(r=>{n++;return `<div class="rule"><p><span class="num">${n}</span> ${r[0]} <span class="num">${r[1]}</span></p><span class="src">${r[2]}</span></div>`}).join("")+`</div></div>`).join("")})();
 $$("#lib .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
 
 /* ===== 6) قائمة التحقق ===== */
@@ -1262,6 +1276,14 @@ const YT=[
   why:"الأول بيقفل بـ Final mockup. التاني بيقفل بـ Preparing for Print. الرابع بيقفل بالـprocess الكامل.",
   rules:[[39,"تسليم: CMYK مش RGB، bleed، 300dpi، خطوط outlined"],[37,"اختبار 100×100 بكسل قبل التسليم"]]}
 ];
+const YTSRC=[["eZtfuwVwdv4","المحاضرة ٦ — الثمنيل للمدرسين"],["-p6uoYkRxLo","المحاضرة ٣ — تصاميم الأحداث السياسية"],["696PptjSNyM","المحاضرة ٥ — الثمنيل للمدرسين"],["Z74P_9seSQQ","المحاضرة ٢ — شهادة تقدير A4"],["y6fh_y6gXrI","كورس قيم ٢ — تصاميم المجال التعليمي"]];
+const QAYEM_FROM=67, QAYEM_TO=77;
+function renderChan(){const box=$("#ytChan");if(!box)return;
+  box.innerHTML=`<span class="lbl">القنوات اللي بتتفرج عليها</span>
+  <div class="row"><div class="k">محمد قيم<small>كورس احتراف الصور المصغرة · تصميمات المدرسين · شهادات التقدير</small></div>
+    <div class="v"><a href="https://www.youtube.com/@MohamedQayem-Gr" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">القناة ↗</a></div></div>
+  ${YTSRC.map(v=>`<div class="row"><div class="k" style="font-size:12px">${v[1]}</div><div class="v"><a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">فيديو ↗</a></div></div>`).join("")}
+  <p class="note">${QAYEM_TO-QAYEM_FROM+1} قاعدة من القناة دخلت المكتبة كأرقام ${QAYEM_FROM}–${QAYEM_TO}، وكل قاعدة مكتوب جنبها لينك الفيديو اللي جت منه. الأرقام اللي جاية من الفيديوهات (18px، فلو ٢٢٪، ٣px) إعدادات بتشتغل عنده، مش معايير ملزمة.</p>`;}
 const CTX=[["#3B0111","نبيتي"],["#FDFEFE","أوف وايت"],["#C8913E","ذهبي"],["#2A000C","خلفية غامقة"],["#F3E7D8","أبيض دافي"]];
 function lum(h){const c=h.replace("#","");const v=[0,2,4].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4));return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
 function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
@@ -1306,7 +1328,7 @@ function renderPk(){
   $$("#pkBody [data-pk]").forEach(b=>b.onclick=()=>{const x=getPk();x.splice(+b.dataset.pk,1);setPk(x);renderPk();});
 }
 function initYT(){
-  renderYT(); renderCtr(); renderPk();
+  renderYT();renderChan(); renderCtr(); renderPk();
   const a=$("#cA"), b=$("#cB");
   if(a&&b){a.oninput=renderCtr; b.oninput=renderCtr;}
 }
