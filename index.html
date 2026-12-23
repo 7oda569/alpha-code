@@ -1011,7 +1011,9 @@ const ELIST=[
 ];
 function elStatus(key,rep,regs){
   const bands=rep.bands||[], pal=rep.pal||[];
-  const wide=regs.find(r=>r.w/Math.max(1,r.h)>4&&r.fill>0.6);
+  const wide=regs.find(r=>r.w/Math.max(1,r.h)>=2.5&&r.fill>=0.3);
+  const sq=regs.find(r=>{const a=r.w/Math.max(1,r.h);return a>0.75&&a<1.35&&r.fill>=0.6&&r.w<rep.cw*0.3});
+  const strip=regs.find(r=>{const a=r.w/Math.max(1,r.h);return (a<0.4||a>2.5)&&r.fill>=0.45&&Math.min(r.w,r.h)<rep.cw*0.3});
   const ang=regs.find(r=>Math.abs(r.angle)>4);
   const solid=regs.find(r=>r.fill>0.75);
   const big=bands.find(b=>b.hpct>=4);
@@ -1025,6 +1027,9 @@ function elStatus(key,rep,regs){
     case "shape": return ang?["ok","شكل مائل "+Math.round(ang.angle)+"°"]:(solid?["ok","مساحة مصمتة اتقصّت"]:["no","مفيش شكل منفصل"]);
     case "grad": return pal.filter(p=>p.area>=2).length>=6?["ok","ألوان كتير متدرجة على الصورة ("+pal.filter(p=>p.area>=2).length+")"]:["unk","الجلو والظل مش بيتقاسوا بالكود — بص بعينك"];
     case "num": return bands.some(b=>b.hpct>=2&&b.hpct<=8&&b.d>0.5)?["ok","كتلة أرقام كثيفة"]:["unk","مش بقدر أفرّق رقم صغير من نص"];
+    case "logo": return sq?["unk","فيه مربع "+Math.round(sq.w)+"×"+Math.round(sq.h)+" مسيطر — ممكن لوجو أو QR، أكد بعينك"]:["unk","مش بقدر أحدد اللوجو لوحده — بص بعينك"];
+    case "qr": return sq?["unk","المربع "+Math.round(sq.w)+"×"+Math.round(sq.h)+" ممكن يكون QR — اقراه بعينك أو بموبايلك"]:["unk","مفيش مربع واضح — لو فيه QR أكده بعينك"];
+    case "icons": return strip?["unk","فيه شريط "+Math.round(Math.min(strip.w,strip.h))+"px — ممكن صف أيقونات، أكد بعينك"]:["unk","مش بقدر أفصل الأيقونات الصغيرة — بص بعينك"];
     default: return ["unk","مش من النوع اللي بيتقاس بالكود — راجعه بعينك"];
   }
 }
