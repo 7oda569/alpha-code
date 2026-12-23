@@ -171,6 +171,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <div id="elemList"><p class="note">ارفع صورة الأول، وبعدها العناصر هتتقص لوحدها.</p></div>
   </div>
   <div class="card" id="elemChk"></div>
+  <div class="card" id="partsCard"></div>
   <div class="card" id="fontCard">
     <span class="lbl">الخط — أقرب مطابقة</span>
     <div id="fontList"><p class="note">بعد قراءة النص، هتشوفه مكتوب بكل خط وتختار الأقرب.</p></div>
@@ -835,7 +836,7 @@ function renderElems(){
   if(!img||!rep)return;
   SCAN.regions=findRegions(img,rep);
   const sc=rep.sc;
-  if(!SCAN.regions.length){$("#elemList").innerHTML='<p class="note">مفيش مناطق واضحة اتقصّت — ممكن التصميم متدرج أو صورة واحدة.</p>';renderElemChk();return;}
+  if(!SCAN.regions.length){$("#elemList").innerHTML='<p class="note">مفيش مناطق واضحة اتقصّت — ممكن التصميم متدرج أو صورة واحدة.</p>';renderElemChk();renderParts();return;}
   $("#elemList").innerHTML=SCAN.regions.map((r,i)=>{
     const x=Math.round(r.x/sc), y=Math.round(r.y/sc), w=Math.round(r.w/sc), h=Math.round(r.h/sc);
     const angled=Math.abs(r.angle)>4;
@@ -854,7 +855,7 @@ function renderElems(){
         <a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--gold2)">دوّر على الأصل</a>
       </div></div>`;
   }).join("")+`<p class="note">القص بنفس دقة الصورة، فالعنصر الصغير هيفضل صغير — واللينك بيوصلك للأصل.</p>`;
-  renderElemChk();
+  renderElemChk(); renderParts();
 }
 function renderFonts(){
   const sample=((SCAN.text||$("#ocrOut").value||"التايبوجرافي مش خط حلو").split("\n").filter(Boolean)[0]||"التايبوجرافي مش خط حلو").slice(0,40);
@@ -1055,6 +1056,64 @@ function renderElemChk(){
   $$("#elemChk [data-x]").forEach(b=>b.onclick=()=>{SCAN.extra.splice(+b.dataset.x,1);renderElemChk();});
 }
 
+/* ===== 16) لقاء الأجزاء الصغيرة: لوجو / QR / أيقونات ===== */
+function findParts(img,rep){
+  const MAX=420, sc=Math.min(1,MAX/Math.max(img.width,img.height));
+  const w=Math.max(8,Math.round(img.width*sc)), h=Math.max(8,Math.round(img.height*sc));
+  const c=document.createElement("canvas"); c.width=w; c.height=h;
+  const cx=c.getContext("2d"); cx.drawImage(img,0,0,w,h);
+  const d=cx.getImageData(0,0,w,h).data;
+  const bg=rep.bg||"#000000";
+  const br=parseInt(bg.slice(1,3),16), bgc=parseInt(bg.slice(3,5),16), bb=parseInt(bg.slice(5,7),16);
+  const ink=new Uint8Array(w*h);
+  for(let i=0,p=0;i<w*h;i++,p+=4){
+    const dr=d[p]-br, dg=d[p+1]-bgc, db=d[p+2]-bb;
+    if(dr*dr+dg*dg+db*db>3600) ink[i]=1;
+  }
+  const seen=new Uint8Array(w*h), out=[], minA=Math.max(12,Math.round(w*h*0.0004)), maxA=Math.round(w*h*0.06);
+  const stack=new Int32Array(w*h);
+  for(let s=0;s<w*h;s++){
+    if(!ink[s]||seen[s])continue;
+    let sp=0; stack[sp++]=s; seen[s]=1;
+    let x0=w,x1=0,y0=h,y1=0,n=0;
+    while(sp){
+      const p=stack[--sp]; n++;
+      const px=p%w, py=(p-px)/w;
+      if(px<x0)x0=px; if(px>x1)x1=px; if(py<y0)y0=py; if(py>y1)y1=py;
+      if(px>0&&ink[p-1]&&!seen[p-1]){seen[p-1]=1;stack[sp++]=p-1;}
+      if(px<w-1&&ink[p+1]&&!seen[p+1]){seen[p+1]=1;stack[sp++]=p+1;}
+      if(py>0&&ink[p-w]&&!seen[p-w]){seen[p-w]=1;stack[sp++]=p-w;}
+      if(py<h-1&&ink[p+w]&&!seen[p+w]){seen[p+w]=1;stack[sp++]=p+w;}
+    }
+    if(n<minA||n>maxA)continue;
+    const bw=x1-x0+1, bh=y1-y0+1, fill=n/(bw*bh), asp=bw/bh;
+    if(fill<0.35)continue;
+    out.push({x:x0/sc,y:y0/sc,w:bw/sc,h:bh/sc,bw,bh,fill,asp,area:n/(w*h)});
+    if(out.length>60)break;
+  }
+  out.sort((a,b)=>b.area-a.area);
+  return out.slice(0,24);
+}
+function renderParts(){
+  const box=$("#partsCard"); if(!box)return;
+  const img=SCAN.img, rep=SCAN.rep;
+  if(!img||!rep){box.innerHTML='<span class="lbl">الأجزاء الصغيرة</span><p class="note">ارفع صورة الأول.</p>';return;}
+  let parts=[];
+  try{parts=findParts(img,rep);}catch(e){box.innerHTML='<span class="lbl">الأجزاء الصغيرة</span><p class="note">مقدرتش أفصل الأجزاء: '+e.message+'</p>';return;}
+  const sc=rep.sc||1;
+  const sq=parts.filter(p=>p.asp>0.75&&p.asp<1.35&&p.fill>=0.55&&p.bw>=10&&p.bw<=rep.cw*0.35);
+  const wide=parts.filter(p=>p.asp>=2.5||p.asp<=0.4).slice(0,6);
+  const mk=p=>{const cc=cropTo(img,Math.round(p.x),Math.round(p.y),Math.round(p.w),Math.round(p.h),110);
+    return `<div style="display:inline-block;width:96px;margin:0 6px 10px 0;vertical-align:top">
+      <img src="${cc.toDataURL("image/jpeg",0.8)}" style="width:96px;height:auto;border-radius:8px;border:1px solid var(--line);display:block">
+      <div style="font-size:10px;color:var(--m);direction:ltr;text-align:left">${Math.round(p.w)}×${Math.round(p.h)} · ${Math.round(p.fill*100)}٪</div></div>`;};
+  box.innerHTML=`<span class="lbl">الأجزاء الصغيرة — مقصوصة لوحدها</span>
+   <div class="row"><div class="k">أجزاء منفصلة اتلقت</div><div class="v">\u2066${parts.length}\u2069</div></div>
+   <div class="row"><div class="k">مرشّحين لوجو / QR (مربعات)</div><div class="v">\u2066${sq.length}\u2069</div></div>
+   ${sq.length?sq.slice(0,8).map(mk).join(""):'<p class="note">مفيش مربع منفصل واضح. اللوجو أو الـQR ممكن يكون ملزوق في الصورة أو على خلفية مش مفصولة — بص بعينك.</p>'}
+   ${wide.length?'<span class="lbl" style="margin-top:10px">أشرطة وأعمدة</span>'+wide.map(mk).join(""):""}
+   <p class="note">القص بيتم على أجزاء ليها حدود واضحة مع الخلفية. أي حاجة شفافة أو على صورة مش هتتقص — واللي مش بيتقص بيبان هنا بالعينة اللي جنبه، مش بيتشال من القايمة.</p>`;
+}
 /* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
 const ACC=[["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"],["أبيض دافي","#F3E7D8"],["نبيتي فاتح","#4A0016"]];
 const IDT=[]; CATS.forEach(c=>c.types.forEach(t=>IDT.push(Object.assign({cat:c.t},t))));
