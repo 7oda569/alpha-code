@@ -240,6 +240,25 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <p class="lead">مراجع حقيقية لكل قسم، متفككة بقواعد الدستور. كل مرجع بلينك مصدره — دي دراسة مش شغلنا.</p>
   <div id="sets"></div>
 </section>
+<section id="s-yt">
+  <h2><span class="n">القسم ١٠</span>تعلّم من يوتيوب</h2>
+  <p class="lead">٧ خطوات شفتها بتتكرر في فيديوهات تصميم حقيقية، وكل خطوة مربوطة برقم قاعدتها في الدستور — مش نصايح جانبها.</p>
+  <div class="card" id="ytBody"></div>
+  <div class="card">
+    <span class="lbl">التباين — بيتحسب مش بيتقدر</span>
+    <div class="chips" style="gap:8px">
+      <input id="cA" type="color" value="#C8913E" style="width:56px;height:44px;padding:2px;border-radius:10px;background:#3B0111;border:1px solid var(--line)">
+      <input id="cB" type="color" value="#3B0111" style="width:56px;height:44px;padding:2px;border-radius:10px;background:#3B0111;border:1px solid var(--line)">
+    </div>
+    <div id="ctrBody"></div>
+    <p class="note">التباين مقاس (WCAG AA: 4.5:1 للنص العادي و3:1 للكبير). الأرقام بتتحدث وانت بتغير اللون.</p>
+  </div>
+  <div class="card">
+    <span class="lbl">التغذية البصرية — بنك ألوان</span>
+    <p class="note" style="margin-top:0">القاعدة: متختارش لون من ذوقك في اللحظة. حلّل مرجع حقيقي، اسحب منه ٥ ألوان، احفظهم هنا، وقارن تباينهم بهويتك قبل ما تستخدمهم.</p>
+    <div id="pkBody"></div>
+  </div>
+</section>
 <section id="s-prompt">
   <h2><span class="n">القسم ٥</span>مولّد البرومبت</h2>
   <p class="lead">برومبت صورة إنجليزي جاهز، واقعي مش كرتوني، ومن غير نص جوه الصورة.</p>
@@ -284,6 +303,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="check"><b>⌾</b>المحلل</button>
   <button data-t="id"><b>◆</b>هويتي</button>
   <button data-t="sets"><b>▩</b>المجاميع</button>
+  <button data-t="yt"><b>▶</b>من يوتيوب</button>
   <button data-t="learn"><b>◎</b>التعلّم</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
@@ -1218,6 +1238,78 @@ function renderSets(){
     <p class="note">اللي مش مقاس: الجلو والووتر مارك والتفاصيل الدقيقة — الأداة بتقول «محتاج عينك» بدل ما تخترع رقم.</p></div>`;
   $$("#sets .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
 }
+/* ===== 19) تعلّم من يوتيوب + التباين + التغذية البصرية ===== */
+const YT=[
+ {n:"١) البريف قبل أي حاجة",src:[["Design A Poster With Me — REAL Client","https://www.youtube.com/watch?v=mnXVypyKodM"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"],["Complete Graphic Design Course","https://www.youtube.com/watch?v=4NGywqnnl5Y"]],
+  why:"التلاتة بيبدأوا بالبريف قبل ما يفتحوا البرنامج. في التاني البريف والفيدباك بياخدوا ٦ فصول من ١٤.",
+  rules:[[54,"جملة واحدة: لمين؟ بيوعد بإيه؟ وبيختلف إزاي؟"],[58,"الخطوة الأولى تشخيص مش تصميم"]]},
+ {n:"٢) المراجع والمودبورد",src:[["Design A Poster With Me — REAL Client","https://www.youtube.com/watch?v=mnXVypyKodM"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"]],
+  why:"في الأول فيه فصل Moodboard لوحده قبل Start Designing. في التاني Brief expansion و Colour Palettes قبل التصميم.",
+  rules:[[48,"اسحب ٥ ألوان من صورة واحدة: مسيطر، ثانوي، لمسة، محايد غامق، محايد فاتح"],[51,"اسحب من الظل والمتون مش من الهايلايت"]]},
+ {n:"٣) الشبكة والتايبوجرافي قبل الرسم",src:[["My poster process","https://www.youtube.com/watch?v=2F-LuntBkEk"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"],["Complete Graphic Design Course","https://www.youtube.com/watch?v=4NGywqnnl5Y"]],
+  why:"في الأول الفصل التاني اسمه Adding grid and typography — قبل الرسم خالص. وفي الرابع فيه ٣ عمليات لاي أوت منفصلة.",
+  rules:[[22,"اختار الشبكة الأول"],[23,"كل الأحجام مضاعفات تباعد النص"],[24,"هامش 5٪–8٪ من العرض"],[8,"محاذاة على محور واحد"]]},
+ {n:"٤) العنصر الرئيسي",src:[["My poster process","https://www.youtube.com/watch?v=2F-LuntBkEk"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"]],
+  why:"الأول: Creating the illustration. التاني: Adding The Key Element. الاتنين عنصر واحد بيشيل التصميم.",
+  rules:[[61,"تلات طبقات عمق: خلفية، متوسط، قدام"],[62,"الدائرة كأداة تركيز"],[44,"مسار واحد مقصود للعين"]]},
+ {n:"٥) الألوان والتنكستشر والبلند",src:[["My poster process","https://www.youtube.com/watch?v=2F-LuntBkEk"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"]],
+  why:"الأول: Applying textures and colors. التاني: Colour Palettes ثم Lighting Effects ثم Blend Modes.",
+  rules:[[49,"توزيع 60/30/10"],[50,"نزّل التشبع 10٪–20٪ قبل الاستخدام"],[53,"سيب لون محايد للتنفس"],[32,"التشبع بيتظبط مش بيتفتح على الآخر"]]},
+ {n:"٦) مسودات وتغذية راجعة وتعديل",src:[["Design A Poster With Me — REAL Client","https://www.youtube.com/watch?v=mnXVypyKodM"],["Complete Graphic Design Course","https://www.youtube.com/watch?v=4NGywqnnl5Y"]],
+  why:"الأول فيه ٣ جولات: Client's Response ← Developing ← Feedback ← Making Changes. مفيش نسخة واحدة وخلاص.",
+  rules:[[47,"اختبارين: صغّر لـ25٪ وشوف عينك بتبدأ فين، وبعدين بلور 3px"],[26,"الهرمية بتتظبط بالحجم والتغميق والقرب"],[45,"٣–٤ نقاط توقف كحد أقصى"]]},
+ {n:"٧) التسليم والموك أب",src:[["My poster process","https://www.youtube.com/watch?v=2F-LuntBkEk"],["Design A Poster With Me — REAL Client","https://www.youtube.com/watch?v=mnXVypyKodM"],["Complete Graphic Design Course","https://www.youtube.com/watch?v=4NGywqnnl5Y"]],
+  why:"الأول بيقفل بـ Final mockup. التاني بيقفل بـ Preparing for Print. الرابع بيقفل بالـprocess الكامل.",
+  rules:[[39,"تسليم: CMYK مش RGB، bleed، 300dpi، خطوط outlined"],[37,"اختبار 100×100 بكسل قبل التسليم"]]}
+];
+const CTX=[["#3B0111","نبيتي"],["#FDFEFE","أوف وايت"],["#C8913E","ذهبي"],["#2A000C","خلفية غامقة"],["#F3E7D8","أبيض دافي"]];
+function lum(h){const c=h.replace("#","");const v=[0,2,4].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4));return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
+function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+const PK2="dastour.palettes";
+function getPk(){try{return JSON.parse(localStorage.getItem(PK2)||"[]")}catch(e){return[]}}
+function setPk(a){try{localStorage.setItem(PK2,JSON.stringify(a.slice(0,20)))}catch(e){}}
+function renderYT(){
+  const box=$("#ytBody"); if(!box)return;
+  box.innerHTML=YT.map((s,i)=>`<div class="acc${i===0?" open":""}"><button data-y="${i}">${s.n}<i>${s.rules.length} قاعدة</i></button><div class="body">
+    <p class="note" style="margin-top:0">من الفيديوهات: ${s.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener" style="color:var(--gold2)">${x[0]}</a>`).join(" · ")}</p>
+    <p class="note">ليه الخطوة دي: ${s.why}</p>
+    ${s.rules.map(r=>`<div class="rule"><p>قاعدة ${r[0]}: ${r[1]} <span class="kind m">من المكتبة</span></p></div>`).join("")}
+  </div></div>`).join("");
+  $$("#ytBody .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+}
+function renderCtr(){
+  const box=$("#ctrBody"); if(!box)return;
+  const a=($("#cA")&&$("#cA").value)||"#C8913E", b=($("#cB")&&$("#cB").value)||"#3B0111";
+  const r=ratio(a,b);
+  const verdict=r>=4.5?'<span class="kind m">يعدي AA للنص العادي</span>':(r>=3?'<span class="kind r">يعدي للنص الكبير بس</span>':'<span class="kind r">راسب</span>');
+  box.innerHTML=`<div class="row"><div class="k">النسبة<small>WCAG: 4.5:1 للنص العادي · 3:1 للكبير</small></div><div class="v">${r.toFixed(2)}:1</div></div>
+   <div class="row"><div class="k">الحكم</div><div class="v">${verdict}</div></div>
+   <div class="row"><div class="k">ألوان هويتك مع الخلفية الغامقة</div><div class="v" style="font-size:12px;white-space:normal;text-align:left">${CTX.slice(1,3).map(c=>c[1]+" "+ratio(c[0],"#2A000C").toFixed(2)+":1").join(" · ")}</div></div>`;
+}
+function renderPk(){
+  const box=$("#pkBody"); if(!box)return;
+  const a=getPk();
+  box.innerHTML=`<button class="btn ghost" id="pkSave">احفظ ألوان آخر صورة حللتها</button>`+
+   (a.length?a.map((p,i)=>`<div class="card" style="margin:10px 0 0;padding:9px">
+     <div style="display:flex;gap:6px;margin-bottom:6px">${p.colors.map(c=>`<div style="flex:1;height:34px;border-radius:7px;background:${c.hex};border:1px solid rgba(255,255,255,.12)"></div>`).join("")}</div>
+     <div class="note" style="margin:0">${p.date} · ${p.colors.map(c=>c.hex).join(" · ")}</div>
+     <div class="note">قصاد نبيتي: ${p.colors.slice(0,4).map(c=>ratio(c.hex,"#3B0111").toFixed(1)).join(" · ")} · قصاد أوف وايت: ${p.colors.slice(0,4).map(c=>ratio(c.hex,"#FDFEFE").toFixed(1)).join(" · ")}</div>
+     <button class="chip" data-pk="${i}" style="font-size:10.5px;padding:2px 8px;margin-top:4px">امسح</button></div>`).join(""):'<p class="note">لسه محفظتش باليت. حلّل صورة في «المحلل» وبعدين احفظ ألوانها هنا — دي التغذية البصرية: بنك ألوان من صور حقيقية، مش من ذوق اللحظة.</p>');
+  const s=$("#pkSave");
+  if(s)s.onclick=()=>{
+    const rep=SCAN&&SCAN.rep;
+    if(!rep||!rep.pal||!rep.pal.length){alert("ارفع صورة في المحلل الأول");return;}
+    const colors=rep.pal.slice(0,5).map(p=>({hex:p.hex,area:p.area}));
+    const d=new Date(); const date=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    setPk(getPk().concat({colors:colors,date:date})); renderPk();
+  };
+  $$("#pkBody [data-pk]").forEach(b=>b.onclick=()=>{const x=getPk();x.splice(+b.dataset.pk,1);setPk(x);renderPk();});
+}
+function initYT(){
+  renderYT(); renderCtr(); renderPk();
+  const a=$("#cA"), b=$("#cB");
+  if(a&&b){a.oninput=renderCtr; b.oninput=renderCtr;}
+}
 /* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
 const ACC=[["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"],["أبيض دافي","#F3E7D8"],["نبيتي فاتح","#4A0016"]];
 const IDT=[]; CATS.forEach(c=>c.types.forEach(t=>IDT.push(Object.assign({cat:c.t},t))));
@@ -1348,7 +1440,7 @@ if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createO
 const oB=document.getElementById("ocrBtn"); if(oB)oB.onclick=runOCR;
 const sB=document.getElementById("saveBtn"); if(sB)sB.onclick=saveToLib;
 showTab(_hp[0]||get(S.tab,"spec"));
-initLearn(); renderSets();
+initLearn(); initYT(); renderSets();
 window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
 </body>
