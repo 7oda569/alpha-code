@@ -233,6 +233,11 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   </div>
 </section>
 
+<section id="s-sets">
+  <h2><span class="n">القسم ٩</span>المجاميع</h2>
+  <p class="lead">مراجع حقيقية لكل قسم، متفككة بقواعد الدستور. كل مرجع بلينك مصدره — دي دراسة مش شغلنا.</p>
+  <div id="sets"></div>
+</section>
 <section id="s-prompt">
   <h2><span class="n">القسم ٥</span>مولّد البرومبت</h2>
   <p class="lead">برومبت صورة إنجليزي جاهز، واقعي مش كرتوني، ومن غير نص جوه الصورة.</p>
@@ -276,6 +281,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="fund"><b>▦</b>الأساسيات</button>
   <button data-t="check"><b>⌾</b>المحلل</button>
   <button data-t="id"><b>◆</b>هويتي</button>
+  <button data-t="sets"><b>▩</b>المجاميع</button>
   <button data-t="learn"><b>◎</b>التعلّم</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
@@ -1170,6 +1176,56 @@ function renderNet(){
   $$("#netBody [data-r]").forEach(b=>b.onclick=()=>{const x=getRefs();x.splice(+b.dataset.r,1);setRefs(x);renderNet();});
 }
 
+/* ===== 18) المجاميع — مراجع حقيقية متفككة ===== */
+const SETS=[
+ {cat:"رياضي",n:6,note:"٦ مراجع حقيقية من Dribbble، كل واحد بلينك مصدره. المرجع للدراسة مش شغلنا.",items:[
+  {t:"Elite Football Poster — Before / After",src:"https://dribbble.com/shots/27744847-Elite-Football-Poster-Design-Before-After",
+   img:"https://cdn.dribbble.com/userupload/49072121/file/still-62526fad2c041ead45cf7aad420459c1.png?resize=400x",
+   size:"1684×1261", facts:[["الخلفية","#140404 · 40.1٪ من الشوت"],["أقوى تباين","#FCFCFC على الخلفية = 19.5:1"],["المساحة الفاضية","61٪"],["أجزاء منفصلة","11 جزء · مربعات 42×35 و34×34"],["الزاوية السائدة","0° (5.7٪ من الحدود)"]],
+   obs:[["قبل/بعد جنب بعض: صورة خام صغيرة يمين، والبوستر المصمم جنبها","قاعدة"],["الاسم RONALDO رأسي على جنب الكادر، والرقم 7 كبير ورا اللاعب","قاعدة"],["أحمر واحد بس + أسود، والأبيض للنص","قاعدة"],["الوش في النص العلوي والنص تحت — مش على الوش","قاعدة"]]},
+  {t:"Wall Decor — Modrić poster mockup",src:"https://dribbble.com/shots/26881783-Luka-Modri-Poster-Design-Modern-Football-Wall-Decor",
+   img:"https://cdn.dribbble.com/userupload/46054966/file/a57cfb5ab51e8e5aea7a3aca5e267680.png?resize=400x",
+   size:"800×600", facts:[["الخلفية","#DCDCDC · 48٪ من الشوت"],["أقوى تباين","#444444 = 7.1:1"],["المساحة الفاضية","56٪"],["أجزاء منفصلة","12 جزء"],["الزاوية السائدة","90° بتمثل 19.5٪ — خطوط رأسية قوية"]],
+   obs:[["مشهد موك أب: كرتين جنب بعض على خلفية رمادية","مقاس"],["البوستر نفسه أبيض وأسود، والأكسنت أصفر على الاسم بس (LUKA)","قاعدة"],["العنوان بره البوستر بخطين وزن مختلفين (WALL / DECOR)","قاعدة"],["الخط الرأسي 90° هو اللي بيمسك الكادر — 19.5٪ من الحدود","مقاس"]]},
+  {t:"Match Day — Bruno Fernandes",src:"https://dribbble.com/shots/26728524-Matchday-Football-Sports-Poster-Design",
+   img:"https://cdn.dribbble.com/userupload/45563576/file/bd95bc9a638c5ebb8ae73715055491c4.jpg?resize=400x",
+   size:"1684×1261", facts:[["الخلفية","#140404 · غامق مسيطر"],["أقوى تباين","19.5:1 للأبيض"],["المساحة الفاضية","61٪"],["أجزاء منفصلة","11 جزء"],["الشوت","بوستر رأسي جوه مشهد ملعب مموّه"]],
+   obs:[["كارت رأسي 9:16 جوه خلفية ملعب مموّهة — الخلفية مش جزء التصميم","قاعدة"],["أعلى الكارت: سطر MATCH DAY صغير فوق العنوان الكبير","قاعدة"],["شارتين مربعين صغيرين تحت (الدوري + النادي) — الأداة لقتهم 42×35","مقاس"],["الأحمر هو لون الهوية، والأبيض للنص بس","قاعدة"]]},
+  {t:"Raphinha — FC Barcelona",src:"https://dribbble.com/shots/26948241-Raphinha-Brazilian-Football-Player-Poster-Design",
+   img:"https://cdn.dribbble.com/userupload/46269944/file/1ca9ffe7bf9a1b9e47558d7c52a12680.jpg?resize=400x",
+   size:"6667×5000", facts:[["الخلفية","#3C1414 · أحمر غامق"],["أضعف لون أساسي","1.26:1 — نص بيه مش هيبان"],["المساحة الفاضية","48.3٪"],["أجزاء منفصلة","12 جزء"],["الزاوية السائدة","90°"]],
+   obs:[["بوستر غامق على غامق: لو حطيت نص بلون من نفس العيلة هيضيع — القياس 1.26:1","مقاس"],["الاسم تحت الكادر بخط صغير + اسم النادي تحته","قاعدة"],["لاعب واحد بطل الكادر، والخلفية نار/بوكيه","قاعدة"],["أيقونة النادي أعلى الكارت صغيرة جداً — محتاجة عينك","محتاج عينك"]]},
+  {t:"Harry Kane — Bayern",src:"https://dribbble.com/shots/27827779-Harry-Kane-Football-Poster-Design",
+   img:"https://cdn.dribbble.com/userupload/49387504/file/29954a1ed10a58a33be846c2eeec5522.jpg?resize=400x",
+   size:"1600×2000", facts:[["الخلفية","#040404 · 3.2٪ فقط مسيطر (تدرّج أحمر)"],["أقوى تباين","#FCFCFC = 20:1"],["المساحة الفاضية","30.5٪"],["أجزاء منفصلة","9 أجزاء · مربعات 46×47 و57×53"],["الزاوية السائدة","7°"]],
+   obs:[["وش كبير فوق يمين + جسم كامل تحت شمال = هيراركي باثنين مش واحد","قاعدة"],["شارتين مربعين صغيرين على الشمال (بايرن + إنجلترا) — 46×47 و57×53","مقاس"],["الاسم HARRY بوزن ثقيل وKane بخط سكريبت — تباين في الشكل مش في الحجم بس","قاعدة"],["أحمر متدرّج على أرضية ملعب، والنص أبيض بتباين 20:1","مقاس"]]},
+  {t:"Morocco 2022 — 4 players",src:"https://dribbble.com/shots/22663086-Morocco-Football-2022-Poster-Design",
+   img:"https://cdn.dribbble.com/userupload/10339970/file/original-ea63e83327a2c22cd65b303620c6dce1.png?resize=400x",
+   size:"1200×1448", facts:[["الخلفية","#FC2454 أحمر = 32.3٪ من الصورة"],["أقوى تباين","#743C4C = 8.2:1"],["المساحة الفاضية","5.1٪ — كادر مليان"],["أجزاء منفصلة","0 جزء منفصل (كله ملزوق في بعضه)"],["الزاوية السائدة","90° بتمثل 11.8٪"]],
+   obs:[["٤ لاعبين موزعين على الكادر: واحد كبير فوق و٣ تحت — ده توزيع ٤","قاعدة"],["كلمة MOROCCO ضخمة ورا اللاعبين كطبقة خلفية، و2022 رأسي","قاعدة"],["إطار بنقشة متكررة حوالين الكادر — الأداة ما لقتوش كجزء منفصل لأن ملزوق بالحرف","محتاج عينك"],["أحمر وأخضر بس، من غير أي لون تالت","قاعدة"]]}]}
+];
+function renderSets(){
+  const box=$("#sets"); if(!box)return;
+  box.innerHTML=SETS.map(s=>`<div class="card">
+    <span class="lbl">${s.cat} — ${s.n} مراجع</span>
+    <p class="note" style="margin-top:0">${s.note}</p>
+    ${s.items.map((it,i)=>`<div class="acc${i===0?" open":""}"><button data-s="${i}">${it.t}<i>${it.size}</i></button>
+      <div class="body">
+        <a href="${it.src}" target="_blank" rel="noopener"><img src="${it.img}" alt="" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin:4px 0 8px"></a>
+        <div style="font-size:11px;color:var(--m);word-break:break-all"><a href="${it.src}" target="_blank" rel="noopener" style="color:var(--gold2)">المصدر على Dribbble</a></div>
+        ${it.facts.map(f=>`<div class="row"><div class="k">${f[0]}</div><div class="v" style="font-size:12px;white-space:normal;max-width:58%;text-align:left">${f[1]}</div></div>`).join("")}
+        <span class="lbl" style="margin-top:10px">التفكيك</span>
+        ${it.obs.map(o=>`<div class="rule"><p>${o[0]} <span class="kind ${o[1]==="مقاس"?"m":"r"}">${o[1]}</span></p></div>`).join("")}
+      </div></div>`).join("")}
+  </div>`).join("")+`<div class="card"><span class="lbl">اللي بيتكرر في القسم كله</span>
+    <div class="rule"><p>خلفية غامقة أو حمراء هي الأساس: ٣ من ٦ خلفيتهم قريبة من الأسود (#140404، #040404) وواحد أحمر غامق (#3C1414) <span class="kind m">مقاس</span></p></div>
+    <div class="rule"><p>النص أبيض على غامق بتباين عالي: ١٩.٥:١ و٢٠:١ و٩.٥:١ — أعلى بكتير من حد 4.5:1 <span class="kind m">مقاس</span></p></div>
+    <div class="rule"><p>لون أكسنت واحد بس في كل مرجع: أحمر أو أخضر أو أصفر — مفيش مرجع بلونين متضادين <span class="kind r">قاعدة</span></p></div>
+    <div class="rule"><p>الاسم دايمًا تحت، فوقه اللاعب — ٤ من ٦ بنفس الترتيب <span class="kind r">قاعدة</span></p></div>
+    <div class="rule"><p>شارات مربعة صغيرة (نادي/منتخب) في ٣ مراجع، ومقاسها بين 42×35 و57×53px <span class="kind m">مقاس</span></p></div>
+    <p class="note">اللي مش مقاس: الجلو والووتر مارك والتفاصيل الدقيقة — الأداة بتقول «محتاج عينك» بدل ما تخترع رقم.</p></div>`;
+  $$("#sets .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+}
 /* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
 const ACC=[["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"],["أبيض دافي","#F3E7D8"],["نبيتي فاتح","#4A0016"]];
 const IDT=[]; CATS.forEach(c=>c.types.forEach(t=>IDT.push(Object.assign({cat:c.t},t))));
@@ -1300,7 +1356,7 @@ if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createO
 const oB=document.getElementById("ocrBtn"); if(oB)oB.onclick=runOCR;
 const sB=document.getElementById("saveBtn"); if(sB)sB.onclick=saveToLib;
 showTab(_hp[0]||get(S.tab,"spec"));
-initLearn();
+initLearn(); renderSets();
 window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
 </body>
