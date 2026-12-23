@@ -1118,19 +1118,39 @@ function renderParts(){
    ${wide.length?'<span class="lbl" style="margin-top:10px">أشرطة وأعمدة</span>'+wide.map(mk).join(""):""}
    <p class="note">القص بيتم على أجزاء ليها حدود واضحة مع الخلفية. أي حاجة شفافة أو على صورة مش هتتقص — واللي مش بيتقص بيبان هنا بالعينة اللي جنبه، مش بيتشال من القايمة.</p>`;
 }
-/* ===== 17) مراجع من النت ===== */
+/* ===== 17) مراجع من النت — بحث من مصادر متعددة لكل قسم ===== */
 const NKEY="dastour.refs";
-const NETCATS=[["رياضي","football poster"],["دراسي","education infographic"],["براندات","brand identity"],["ثمنيل يوتيوب","youtube thumbnail"],["أغلفة","book cover"],["إعلانات","sale poster"],["سوشيال ميديا","social media design"]];
+const NETCATS=[
+ ["رياضي","football poster design"],
+ ["دراسي","education infographic design"],
+ ["براندات","brand identity design"],
+ ["ثمنيل يوتيوب","youtube thumbnail design"],
+ ["أغلفة","book cover design"],
+ ["إعلانات","sale poster design"],
+ ["سوشيال ميديا","social media post design"]
+];
+const enc=t=>encodeURIComponent(t);
+const SRC=[
+ ["Dribbble",t=>"https://dribbble.com/search/"+enc(t.replace(/ /g,"-"))],
+ ["Behance",t=>"https://www.behance.net/search/projects/"+enc(t)],
+ ["Pinterest",t=>"https://www.pinterest.com/search/pins/?q="+enc(t)],
+ ["YouTube",t=>"https://www.youtube.com/results?search_query="+enc(t.replace(/ /g,"+"))],
+ ["Unsplash",t=>"https://unsplash.com/s/photos/"+enc(t.replace(/ /g,"-"))],
+ ["Fonts In Use",t=>"https://fontsinuse.com/search?terms="+enc(t)],
+ ["صور جوجل",t=>"https://www.google.com/search?tbm=isch&q="+enc(t)]
+];
 function getRefs(){try{return JSON.parse(localStorage.getItem(NKEY)||"[]")}catch(e){return[]}}
 function setRefs(a){try{localStorage.setItem(NKEY,JSON.stringify(a.slice(0,80)))}catch(e){}}
 function renderNet(){
   const box=$("#netBody"); if(!box)return;
   const a=getRefs();
-  box.innerHTML=`<span class="lbl">تشوف منها لكل قسم</span>`+
-    NETCATS.map(c=>`<div class="row"><div class="k">${c[0]}</div><div class="v" style="font-size:12px"><a href="https://dribbble.com/search/${encodeURIComponent(c[1].replace(/ /g,"-"))}" target="_blank" rel="noopener" style="color:var(--gold2)">Dribbble</a></div></div>`).join("")+
-    `<div class="row"><div class="k">الخطوط المستخدمة في تصاميم حقيقية</div><div class="v" style="font-size:12px"><a href="https://fontsinuse.com/search?terms=poster" target="_blank" rel="noopener" style="color:var(--gold2)">Fonts In Use</a></div></div>
-     <div class="row"><div class="k">صور فوتوغرافية مجانية</div><div class="v" style="font-size:12px"><a href="https://unsplash.com/s/photos/football" target="_blank" rel="noopener" style="color:var(--gold2)">Unsplash</a></div></div>
-     <span class="lbl" style="margin-top:14px">مراجع بتحفظها أنت</span>
+  box.innerHTML=`<span class="lbl">كل قسم على ${SRC.length} مصادر — دوس على القسم</span>`+
+    NETCATS.map((c,i)=>`<div class="acc${i===0?" open":""}"><button data-n="${i}">${c[0]}<i>${SRC.length} مصادر</i></button><div class="body">
+      ${SRC.map(s=>`<div class="row"><div class="k" style="font-size:12.5px">${s[0]}</div><div class="v" style="font-size:12px"><a href="${s[1](c[1])}" target="_blank" rel="noopener" style="color:var(--gold2)">افتح</a></div></div>`).join("")}
+      <p class="note">كلمات البحث: <span dir="ltr">${c[1]}</span></p>
+      <p class="note">Are.na: البحث بالكلمة من اللينك مش مضمون عندي (صفحة البحث بترجّع نتائج عامة)، فبدل ما أحط لينك مش متأكد منه: <a href="https://www.are.na/search" target="_blank" rel="noopener" style="color:var(--gold2)">افتح are.na/search</a> واكتب <span dir="ltr">${c[1]}</span>.</p>
+    </div></div>`).join("")+
+    `<span class="lbl" style="margin-top:14px">مراجع بتحفظها أنت</span>
      <input id="rfUrl" placeholder="لينك المرجع (https://...)">
      <input id="rfNote" placeholder="بتعجبك فيه إيه؟ (اختياري)">
      <select id="rfCat">${NETCATS.map(c=>`<option>${c[0]}</option>`).join("")}</select>
@@ -1139,6 +1159,7 @@ function renderNet(){
        <span class="src">${r.c}${r.n?" · "+r.n:""}</span>
        <button class="chip" data-r="${i}" style="font-size:10.5px;padding:2px 8px;margin-top:4px">امسح</button></p></div>`).join(""):'<p class="note">لسه محفظتش مراجع. أي لينك تحفظه هنا بيفضل على جهازك، وتقدر تفتحه في أي وقت.</p>'}
      <p class="note">عشان تتعلم من مرجع بالقياس: خد سكرين شوت منه وارفعه في «المحلل» — هيطلعلك ألوانه وهوامشه وعناصره وقص الأجزاء الصغيرة.</p>`;
+  $$("#netBody .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
   const add=$("#rfAdd");
   if(add)add.onclick=()=>{
     let u=$("#rfUrl").value.trim(); if(!u)return;
@@ -1148,6 +1169,7 @@ function renderNet(){
   };
   $$("#netBody [data-r]").forEach(b=>b.onclick=()=>{const x=getRefs();x.splice(+b.dataset.r,1);setRefs(x);renderNet();});
 }
+
 /* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
 const ACC=[["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"],["أبيض دافي","#F3E7D8"],["نبيتي فاتح","#4A0016"]];
 const IDT=[]; CATS.forEach(c=>c.types.forEach(t=>IDT.push(Object.assign({cat:c.t},t))));
