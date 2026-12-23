@@ -97,6 +97,11 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 .tool input[type=color]{height:46px;padding:3px;border-radius:10px;background:#2A000C;cursor:pointer;-webkit-appearance:none;appearance:none}
 .tool input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 .tool input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.nav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;min-width:54px;padding:6px 5px;white-space:nowrap}
+.brief{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-family:Cairo,sans-serif;font-size:12.3px;line-height:1.95;text-align:right;direction:rtl;margin:9px 0 0;color:var(--w);background:#3B0111;border:1px solid var(--line);border-radius:11px;padding:11px}
+#genNeed{font-size:10.5px;color:var(--m);margin-top:6px;display:block}
 </style>
 </head>
 <body>
@@ -293,11 +298,36 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   </div>
 </section>
 
+<section id="s-gen">
+  <h2><span class="n">القسم ١١</span>مولّد التصميم</h2>
+  <p class="lead">بتختار القسم والمرجع والمقاس، فيطلع بريف كامل بأرقام مقاسة من تفكيك المرجع نفسه: شبكة وهوامش، سكيل خط بتباعد مقيس من الخط، ألوان بتباين محسوب، والعناصر عنصر عنصر — وبعده خطوات فوتوشوب مرقّمة. اللي مش مقاس مكتوب «محتاج عينك».</p>
+  <div class="card">
+    <span class="lbl">القسم</span>
+    <select id="genCat"></select>
+    <span class="lbl">المرجع من المجاميع</span>
+    <select id="genRef"></select>
+    <span class="lbl">المقاس</span>
+    <select id="genSize"></select>
+    <span class="lbl">الهوية</span>
+    <div class="chips" id="genId"></div>
+    <span class="lbl">الخط</span>
+    <div class="chips" id="genFont"></div>
+    <span class="lbl">وضع التايبوجرافي</span>
+    <div class="chips" id="genMode"></div>
+  </div>
+  <div class="card">
+    <span class="lbl">البريف</span>
+    <button class="btn" id="genCopy">انسخ البريف كله</button>
+    <span id="genNeed"></span>
+    <pre class="brief" id="genOut"></pre>
+  </div>
+</section>
 <footer>الدستور · نسخة ١ · كل رقم مربوط بقاعدة</footer>
 </div>
 
 <nav><div class="nav">
   <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
+  <button data-t="gen"><b>✧</b>مولّد</button>
   <button data-t="cats"><b>▥</b>الأقسام</button>
   <button data-t="lib"><b>▤</b>المكتبة</button>
   <button data-t="fund"><b>▦</b>الأساسيات</button>
@@ -1442,18 +1472,135 @@ function renderRef(){
     `<p class="note">المراجع دي بتفتح بره التطبيق. التعلّم من صورة بيتم في «المحلل»: بترفع المرجع وبيطلعلك ألوانه وهوامشه وعناصره.</p>`;
 }
 
+
+/* ===== ١١) مولّد التصميم: بريف كامل من تفكيك المرجع ===== */
+const GS={cat:"dastour.gen.cat",ref:"dastour.gen.ref",size:"dastour.gen.size",id:"dastour.gen.id"};
+const GEN_TYPE={"رياضي":"poster","دراسي":"poster","براندات":"pack","ثمنيل يوتيوب":"thumb","أغلفة":"poster","إعلانات":"poster","سوشيال ميديا":"social"};
+const GEN_SIZES=["1080×1350","1080×1080","1080×1920","1638×2048","2000×2500","2480×3508","1280×720"];
+const GEN_ID=[["mine","هويتي"],["ref","ألوان المرجع"],["both","الاتنين"]];
+let genCat=get(GS.cat,"رياضي"), genRef=get(GS.ref,""), genSize=get(GS.size,"1080×1350"), genId=get(GS.id,"mine");
+const L=t=>"\u2066"+t+"\u2069";
+
+function genItems(){const g=SETS.find(x=>x.cat===genCat)||SETS[0];return g.items||[]}
+function genItem(){const a=genItems();return a.find(x=>x.t===genRef)||a[0]||{}}
+function hexesOf(it){const out=[];(it.facts||[]).forEach(f=>{const m=String(f[1]).match(/#[0-9A-Fa-f]{6}/g)||[];m.forEach(h=>{const u=h.toUpperCase();if(!out.some(x=>x.hex===u))out.push({hex:u,label:f[0]})})});return out}
+function bgOf(it){const f=(it.facts||[]).find(x=>/الخلفية/.test(String(x[0])));const m=f?String(f[1]).match(/#[0-9A-Fa-f]{6}/):null;return m?m[0].toUpperCase():null}
+function genVerdict(r){return r>=4.5?"✓ يعدي AA":(r>=3?"△ للنص الكبير بس":"✗ راسب")}
+
+function renderGen(){
+  const cat=$("#genCat"); if(!cat)return;
+  cat.innerHTML=SETS.map(g=>`<option${g.cat===genCat?" selected":""}>${g.cat}</option>`).join("");
+  cat.onchange=()=>{genCat=cat.value;genRef="";set(GS.cat,genCat);renderGen();};
+  const its=genItems(); if(!its.some(x=>x.t===genRef))genRef=(its[0]||{}).t||"";
+  const rf=$("#genRef");
+  rf.innerHTML=its.map(it=>`<option${it.t===genRef?" selected":""}>${it.t}</option>`).join("");
+  rf.onchange=()=>{genRef=rf.value;const it=genItem();if(it.size&&/\d+×\d+/.test(it.size)){genSize=it.size;set(GS.size,genSize)}set(GS.ref,genRef);renderGen();};
+  const sz=$("#genSize");
+  const refSz=((genItem().size||"").match(/\d+×\d+/)||[])[0];
+  if(!get(GS.size,"")&&refSz)genSize=refSz;
+  const szOpts=(refSz?[[refSz,"مقاس المرجع "+refSz]]:[]).concat(GEN_SIZES.map(x=>[x,x]));
+  sz.innerHTML=szOpts.map(o=>`<option value="${o[0]}"${o[0]===genSize?" selected":""}>${L(o[1])}</option>`).join("");
+  sz.onchange=()=>{genSize=sz.value;set(GS.size,genSize);genOut();};
+  const id=$("#genId");
+  id.innerHTML=GEN_ID.map(k=>`<button class="chip${k[0]===genId?" on":""}" data-gid="${k[0]}">${k[1]}</button>`).join("");
+  $$("#genId .chip").forEach(b=>b.onclick=()=>{genId=b.dataset.gid;set(GS.id,genId);renderGen();});
+  const fs=$("#genFont");
+  fs.innerHTML=Object.keys(FONTLEAD).map(k=>`<button class="chip${k===curFont?" on":""}" data-gf="${k}">${k}</button>`).join("");
+  $$("#genFont .chip").forEach(b=>b.onclick=()=>{curFont=b.dataset.gf;set(S.font,curFont);renderFontSel();renderGen();compute();});
+  const md=$("#genMode");
+  md.innerHTML=Object.keys(MODES).map(k=>`<button class="chip${k===curMode?" on":""}" data-gm="${k}">${MODES[k].name}</button>`).join("");
+  $$("#genMode .chip").forEach(b=>b.onclick=()=>{curMode=b.dataset.gm;set(S.mode,curMode);renderModes();renderGen();compute();});
+  genOut();
+}
+
+function genOut(){
+  const box=$("#genOut"); if(!box)return;
+  const it=genItem(), d=dims(genSize), w=d.w, h=d.h;
+  const t=TYPES[GEN_TYPE[genCat]||"poster"]||TYPES.poster;
+  const m=MODES[curMode]||MODES.editorial, fl=FONTLEAD[curFont]||FONTLEAD.Cairo;
+  const body=Math.min(90,Math.max(15,Math.round(w*t.factor)));
+  const head=Math.round(body*m.head), sub=Math.round(body*m.sub), det=Math.round(body*0.78);
+  const lh=Math.round(head*m.lead[0]), ls=Math.round(sub*m.lead[1]), lb=Math.round(body*fl.min), ld=Math.round(det*1.55);
+  const margin=Math.round(w*m.margin), gut=m.unit*2, col=Math.round((w-margin*2-gut*11)/12);
+  const m5=Math.round(w*.05), m8=Math.round(w*.08);
+  const bg=bgOf(it), refH=hexesOf(it), obs=it.obs||[];
+  const out=[];
+  out.push("بريف التصميم — "+genCat+" · "+(it.t||"—"));
+  out.push("المرجع: "+(it.src||"—")+(it.size?" · مقاس المرجع الأصلي "+L(it.size):""));
+  out.push("المقاس المطلوب: "+L(genSize)+" · النوع: "+t.name+" · الوضع: "+m.name+" · الخط: "+curFont);
+  out.push("");
+  out.push("١) الشبكة والهوامش — مقاس");
+  out.push("   هامش خارجي "+Math.round(m.margin*100)+"% = "+L(margin+"px")+" من الأربع جهات (النطاق 5%–8% = "+L(m5+"–"+m8+"px")+")");
+  out.push("   12 عمود · جوتَر "+L(gut+"px")+" · عرض العمود "+L(col+"px"));
+  out.push("   شبكة السطور: كل سطر "+L(lb+"px")+" (تباعد "+curFont+" "+fl.min+")");
+  out.push("");
+  out.push("٢) سكيل الخط — مقاس");
+  out.push("   عنوان "+L(head+"px")+" · leading "+L(lh+"px"));
+  out.push("   مساند "+L(sub+"px")+" · leading "+L(ls+"px"));
+  out.push("   نص أساسي "+L(body+"px")+" · leading "+L(lb+"px"));
+  out.push("   تفاصيل "+L(det+"px")+" · leading "+L(ld+"px"));
+  out.push("   اسم خط المرجع: محتاج عينك — مفيش قياس للخط من صورة");
+  out.push("");
+  out.push("٣) الألوان والتباين — مقاس");
+  if(bg)out.push("   خلفية المرجع: "+L(bg));
+  else out.push("   خلفية المرجع: محتاج عينك — مفيش لون خلفية مقاس في بيانات المرجع. الحساب اللي تحت على الأساس "+L("#2A000C")+" (خلفية هويتك الغامقة)");
+  const base=bg||"#2A000C";
+  if(genId!=="mine"){
+    if(!refH.length)out.push("   ألوان المرجع: محتاج عينك — مفيش أكواد ألوان في بياناته");
+    refH.forEach(c=>{const r=ratio(c.hex,base);out.push("   "+L(c.hex)+" ("+c.label+") على "+L(base)+" = "+L(r.toFixed(2)+":1")+" "+genVerdict(r))});
+  }
+  if(genId!=="ref"){
+    out.push("   ألوان هويتك على الأساس "+L(base)+":");
+    COLORS.forEach(c=>{const r=ratio(c[1],base);out.push("   "+L(c[1])+" "+c[0]+" = "+L(r.toFixed(2)+":1")+" "+genVerdict(r))});
+  }
+  out.push("");
+  out.push("٤) قياسات المرجع الأصلي — مقاس");
+  if(!(it.facts||[]).length)out.push("   محتاج عينك — مفيش قياسات محفوظة للمرجع ده");
+  (it.facts||[]).forEach(f=>out.push("   "+f[0]+": "+String(f[1])));
+  out.push("");
+  out.push("٥) العناصر — من تفكيك المرجع (عنصر عنصر)");
+  if(!obs.length)out.push("   محتاج عينك — المرجع ده مش متفكك لعناصر في المجاميع");
+  obs.forEach((o,i)=>out.push("   "+(i+1)+". "+o[0]+"  ["+o[1]+"]"));
+  out.push("");
+  out.push("٦) خطوات فوتوشوب");
+  const steps=[];
+  steps.push("ملف جديد "+L(w+"×"+h+"px")+" · RGB · 72ppi للشاشة / 300ppi للطبع");
+  steps.push("View > New Guide Layout: هوامش "+L(margin+"px")+" من الأربع · 12 عمود بجوتَر "+L(gut+"px")+" (قاعدة 24)");
+  steps.push("طبقة Solid Color "+L(bg||"#2A000C")+" كخلفية"+(bg?"":" — محتاج عينك"));
+  steps.push("Character: "+curFont+" · عنوان "+L(head+"px")+"/"+L(lh+"px")+" · مساند "+L(sub+"px")+"/"+L(ls+"px")+" · نص "+L(body+"px")+"/"+L(lb+"px")+" · Arabic ON · Tracking 0 (قواعد 10 و11)");
+  obs.forEach((o,i)=>steps.push("طبقة "+(i+1)+": "+o[0]+(o[1]==="محتاج عينك"?" — محتاج عينك":"")+" ["+o[1]+"]"));
+  steps.push("تصدير: PNG للشاشة · وللطبع CMYK + 300dpi + Flatten (قاعدة 39)");
+  steps.forEach((s,i)=>out.push("   "+(i+1)+") "+s));
+  const txt=out.join("\n");
+  box.textContent=txt;
+  const need=(txt.match(/محتاج عينك/g)||[]).length;
+  const btn=$("#genCopy");
+  if(btn)btn.onclick=()=>{
+    const done=()=>toast("اتنسخ البريف");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+    else fallbackCopy(txt,done);
+  };
+  const cnt=$("#genNeed"); if(cnt)cnt.textContent=need?need+" حاجة محتاجة عينك":"كل حاجة مقاسة";
+}
+function fallbackCopy(txt,cb){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();cb();
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
   $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  set(S.tab,t); window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
+  set(S.tab,t); if(t==="gen")renderGen();
+  const nb=$$(".nav button").find(b=>b.dataset.t===t); if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",inline:"center"});
+  window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
 }
 $$(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true);
+curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true); renderGen();
 const fI=document.getElementById("fImg");
 if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
  im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);SCAN.img=im;SCAN.rep=r;SCAN.text="";renderScan(r);renderElems();renderFonts();}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
