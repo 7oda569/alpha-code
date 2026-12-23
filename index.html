@@ -1498,8 +1498,8 @@ function renderGen(){
   const sz=$("#genSize");
   const refSz=((genItem().size||"").match(/\d+×\d+/)||[])[0];
   if(!get(GS.size,"")&&refSz)genSize=refSz;
-  const szOpts=(refSz?[[refSz,"مقاس المرجع "+refSz]]:[]).concat(GEN_SIZES.map(x=>[x,x]));
-  sz.innerHTML=szOpts.map(o=>`<option value="${o[0]}"${o[0]===genSize?" selected":""}>${L(o[1])}</option>`).join("");
+  const szOpts=(refSz?[[refSz,"مقاس المرجع "+L(refSz)]]:[]).concat(GEN_SIZES.map(x=>[x,L(x)]));
+  sz.innerHTML=szOpts.map(o=>`<option value="${o[0]}"${o[0]===genSize?" selected":""}>${o[1]}</option>`).join("");
   sz.onchange=()=>{genSize=sz.value;set(GS.size,genSize);genOut();};
   const id=$("#genId");
   id.innerHTML=GEN_ID.map(k=>`<button class="chip${k[0]===genId?" on":""}" data-gid="${k[0]}">${k[1]}</button>`).join("");
