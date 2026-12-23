@@ -227,6 +227,10 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <span class="lbl">المرجع وحركة الراس والكاميرا</span>
     <div id="refBody"></div>
   </div>
+  <div class="card">
+    <span class="lbl">مراجع من النت</span>
+    <div id="netBody"></div>
+  </div>
 </section>
 
 <section id="s-prompt">
@@ -1114,6 +1118,36 @@ function renderParts(){
    ${wide.length?'<span class="lbl" style="margin-top:10px">أشرطة وأعمدة</span>'+wide.map(mk).join(""):""}
    <p class="note">القص بيتم على أجزاء ليها حدود واضحة مع الخلفية. أي حاجة شفافة أو على صورة مش هتتقص — واللي مش بيتقص بيبان هنا بالعينة اللي جنبه، مش بيتشال من القايمة.</p>`;
 }
+/* ===== 17) مراجع من النت ===== */
+const NKEY="dastour.refs";
+const NETCATS=[["رياضي","football poster"],["دراسي","education infographic"],["براندات","brand identity"],["ثمنيل يوتيوب","youtube thumbnail"],["أغلفة","book cover"],["إعلانات","sale poster"],["سوشيال ميديا","social media design"]];
+function getRefs(){try{return JSON.parse(localStorage.getItem(NKEY)||"[]")}catch(e){return[]}}
+function setRefs(a){try{localStorage.setItem(NKEY,JSON.stringify(a.slice(0,80)))}catch(e){}}
+function renderNet(){
+  const box=$("#netBody"); if(!box)return;
+  const a=getRefs();
+  box.innerHTML=`<span class="lbl">تشوف منها لكل قسم</span>`+
+    NETCATS.map(c=>`<div class="row"><div class="k">${c[0]}</div><div class="v" style="font-size:12px"><a href="https://dribbble.com/search/${encodeURIComponent(c[1].replace(/ /g,"-"))}" target="_blank" rel="noopener" style="color:var(--gold2)">Dribbble</a></div></div>`).join("")+
+    `<div class="row"><div class="k">الخطوط المستخدمة في تصاميم حقيقية</div><div class="v" style="font-size:12px"><a href="https://fontsinuse.com/search?terms=poster" target="_blank" rel="noopener" style="color:var(--gold2)">Fonts In Use</a></div></div>
+     <div class="row"><div class="k">صور فوتوغرافية مجانية</div><div class="v" style="font-size:12px"><a href="https://unsplash.com/s/photos/football" target="_blank" rel="noopener" style="color:var(--gold2)">Unsplash</a></div></div>
+     <span class="lbl" style="margin-top:14px">مراجع بتحفظها أنت</span>
+     <input id="rfUrl" placeholder="لينك المرجع (https://...)">
+     <input id="rfNote" placeholder="بتعجبك فيه إيه؟ (اختياري)">
+     <select id="rfCat">${NETCATS.map(c=>`<option>${c[0]}</option>`).join("")}</select>
+     <button class="btn ghost" id="rfAdd">احفظ المرجع</button>
+     ${a.length?a.map((r,i)=>`<div class="rule"><p><a href="${r.u}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:12px;word-break:break-all">${r.u.replace(/^https?:\/\//,"").slice(0,60)}</a>
+       <span class="src">${r.c}${r.n?" · "+r.n:""}</span>
+       <button class="chip" data-r="${i}" style="font-size:10.5px;padding:2px 8px;margin-top:4px">امسح</button></p></div>`).join(""):'<p class="note">لسه محفظتش مراجع. أي لينك تحفظه هنا بيفضل على جهازك، وتقدر تفتحه في أي وقت.</p>'}
+     <p class="note">عشان تتعلم من مرجع بالقياس: خد سكرين شوت منه وارفعه في «المحلل» — هيطلعلك ألوانه وهوامشه وعناصره وقص الأجزاء الصغيرة.</p>`;
+  const add=$("#rfAdd");
+  if(add)add.onclick=()=>{
+    let u=$("#rfUrl").value.trim(); if(!u)return;
+    if(!/^https?:\/\//i.test(u))u="https://"+u;
+    setRefs(getRefs().concat({u,c:$("#rfCat").value,n:$("#rfNote").value.trim()}));
+    renderNet();
+  };
+  $$("#netBody [data-r]").forEach(b=>b.onclick=()=>{const x=getRefs();x.splice(+b.dataset.r,1);setRefs(x);renderNet();});
+}
 /* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
 const ACC=[["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"],["أبيض دافي","#F3E7D8"],["نبيتي فاتح","#4A0016"]];
 const IDT=[]; CATS.forEach(c=>c.types.forEach(t=>IDT.push(Object.assign({cat:c.t},t))));
@@ -1194,7 +1228,7 @@ function renderLg(){
   $$("#lgList [data-del]").forEach(b=>b.onclick=()=>{setLg(getLg().filter(y=>String(y.id)!==b.dataset.del));renderLg();});
 }
 function initLearn(){
-  renderIdSel(); renderIdCard(); renderLg(); renderRef();
+  renderIdSel(); renderIdCard(); renderLg(); renderRef(); renderNet();
   const add=$("#lgAdd");
   if(add)add.onclick=()=>{
     const w=$("#lgWhat").value.trim(); if(!w){alert("اكتب البند الأول");return;}
