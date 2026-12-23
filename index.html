@@ -203,6 +203,30 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   </div>
 </section>
 
+<section id="s-learn">
+  <h2><span class="n">القسم ٨</span>هوية البوست والتعلّم</h2>
+  <p class="lead">تختار نوع البوست فيطلعلك هويته كاملة: نسبة الألوان بالبكسل، الخط، الهامش، واللوجو — ومعاه سجل بتعلّم منه ومراجعة مجدولة.</p>
+  <div class="card">
+    <span class="lbl">نوع البوست</span>
+    <select id="idType"></select>
+    <span class="lbl">لون الأكسنت (١٠٪)</span>
+    <div class="chips" id="idAcc"></div>
+  </div>
+  <div class="card" id="idCard"></div>
+  <div class="card">
+    <span class="lbl">سجل التعلّم</span>
+    <div id="lgSum"></div>
+    <input id="lgWhat" placeholder="اتعلمت إيه؟ (مثال: العنوان في الثمنيل لازم يبقى ٣ كلمات)">
+    <input id="lgSrc" placeholder="منين؟ (مرجع / تصحيح من محمود / تجربة)">
+    <button class="btn" id="lgAdd">ضيف للسجل</button>
+    <div id="lgList" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <span class="lbl">المرجع وحركة الراس والكاميرا</span>
+    <div id="refBody"></div>
+  </div>
+</section>
+
 <section id="s-prompt">
   <h2><span class="n">القسم ٥</span>مولّد البرومبت</h2>
   <p class="lead">برومبت صورة إنجليزي جاهز، واقعي مش كرتوني، ومن غير نص جوه الصورة.</p>
@@ -246,6 +270,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="fund"><b>▦</b>الأساسيات</button>
   <button data-t="check"><b>⌾</b>المحلل</button>
   <button data-t="id"><b>◆</b>هويتي</button>
+  <button data-t="learn"><b>◎</b>التعلّم</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
 <div id="toast">تم النسخ</div>
@@ -975,6 +1000,116 @@ function renderCats(){
   $$("#cats .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
 }
 
+/* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
+const ACC=[["ذهبي","#C8913E"],["أوف وايت","#FDFEFE"],["أبيض دافي","#F3E7D8"],["نبيتي فاتح","#4A0016"]];
+const IDT=[]; CATS.forEach(c=>c.types.forEach(t=>IDT.push(Object.assign({cat:c.t},t))));
+let curIdT=0, curAcc=0;
+function idSize(s){const m=String(s||"").match(/(\d{3,5})\s*[×x]\s*(\d{3,5})/);if(m)return{w:+m[1],h:+m[2]};if(/A4/i.test(s))return{w:2480,h:3508};return{w:1080,h:1350}}
+function numOf(s){const m=String(s||"").match(/(\d+(?:\.\d+)?)/);return m?+m[1]:0}
+function renderIdSel(){
+  const sel=$("#idType"); if(!sel)return;
+  sel.innerHTML=IDT.map((t,i)=>`<option value="${i}"${i===curIdT?" selected":""}>${t.cat} — ${t.n}</option>`).join("");
+  sel.onchange=()=>{curIdT=+sel.value;renderIdCard();};
+  $("#idAcc").innerHTML=ACC.map((a,i)=>`<button class="chip${i===curAcc?" on":""}" data-a="${i}">${a[0]}</button>`).join("");
+  $$("#idAcc .chip").forEach(b=>b.onclick=()=>{curAcc=+b.dataset.a;renderIdSel();renderIdCard();});
+}
+function renderIdCard(){
+  const box=$("#idCard"); if(!box)return;
+  const t=IDT[curIdT], d=idSize(t.size), w=d.w, h=d.h;
+  const mp=numOf(t.m)||6, mx=Math.round(w*mp/100), cw=w-mx*2, ch=h-mx*2, area=cw*ch;
+  const body=Math.min(90,Math.max(15,Math.round(w*0.030)));
+  const hp=numOf(t.head), head=hp?Math.round(body*hp/100):null;
+  let logo=10; t.r.forEach(r=>{const m=r.match(/اللوجو\s*(\d+)/);if(m)logo=+m[1];});
+  const lg=Math.round(w*logo/100), prot=Math.round(lg*0.5);
+  const split=[["نبيتي #3B0111 — خلفية",60],["أوف وايت #FDFEFE — نص ومساحة",30],[ACC[curAcc][0]+" "+ACC[curAcc][1]+" — أكسنت",10]];
+  const sq=n=>Math.round(Math.sqrt(area*n/100));
+  const rows=[
+    ["الهامش",mx+"px","على الأربع جهات · "+mp+"٪ من العرض"],
+    ["مساحة الشغل",cw+"×"+ch,"بعد الهامش"],
+    ["عنوان",head?head+"px":"—",hp?("عنوان "+hp+"٪ من النص الأساسي"):"مفيش عنوان — التصميم صورة/رقم"],
+    ["نص أساسي",body+"px","من عرض "+w+"px"],
+    ["اللوجو",lg+"px","حماية حواليه "+prot+"px (0.5×اللوجو)"]
+  ];
+  box.innerHTML=`<span class="lbl">${t.cat} — ${t.n} <span class="kind m">مقاس</span></span>
+   <div class="row"><div class="k">الكادر</div><div class="v">\u2066${w}×${h}\u2069</div></div>`+
+   rows.map(r=>`<div class="row"><div class="k">${r[0]}<small>${r[2]}</small></div><div class="v">${r[1]}</div></div>`).join("")+
+   `<span class="lbl" style="margin-top:14px">نسبة الألوان 60 / 30 / 10 <span class="kind m">مقاس</span></span>`+
+   split.map(s=>`<div class="row"><div class="k">${s[0]}<small>${s[1]}٪ من مساحة الشغل · مربع ${sq(s[1])}px لو حطيته مربع</small></div><div class="v">${Math.round(area*s[1]/100).toLocaleString("en-US")}px²</div></div>`).join("")+
+   `<span class="lbl" style="margin-top:14px">قواعد البوست <span class="kind r">قاعدة</span></span>`+
+   t.r.map(r=>`<div class="rule"><p>${r}</p></div>`).join("")+
+   `<button class="btn ghost" id="idCopy" style="margin-top:10px">انسخ بطاقة الهوية</button>
+    <p class="note">الأرقام كلها متحسبة من مقاس الكادر ونِسَب النوع. الألوان بنسبة 60/30/10 قاعدة تصميم مش قياس من صورة.</p>`;
+  const cp=$("#idCopy");
+  if(cp)cp.onclick=()=>{
+    const txt=["هوية البوست: "+t.cat+" — "+t.n+" ("+w+"×"+h+")",
+      "هامش "+mx+"px · مساحة شغل "+cw+"×"+ch,
+      "عنوان "+(head?head+"px ("+hp+"٪)":"—")+" · نص "+body+"px · لوجو "+lg+"px + حماية "+prot+"px",
+      "ألوان 60/30/10: نبيتي 60٪ · أوف وايت 30٪ · "+ACC[curAcc][0]+" 10٪"].concat(t.r.map(r=>"• "+r)).join("\n");
+    copyTxt(txt);
+  };
+}
+function copyTxt(t){
+  const done=()=>{try{toast("اتنسخ")}catch(e){}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});
+  else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
+}
+/* سجل التعلّم */
+const LK2="dastour.learn", DAY=864e5;
+function getLg(){try{return JSON.parse(localStorage.getItem(LK2)||"[]")}catch(e){return[]}}
+function setLg(a){try{localStorage.setItem(LK2,JSON.stringify(a.slice(0,60)))}catch(e){}}
+function fdate(ts){const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function renderLg(){
+  const sum=$("#lgSum"), list=$("#lgList"); if(!sum||!list)return;
+  const a=getLg(), now=Date.now();
+  const open=a.filter(x=>!x.done);
+  const due=open.filter(x=>now>=x.ts+7*DAY);
+  const next=open.map(x=>x.ts+7*DAY).sort((p,q)=>p-q)[0];
+  sum.innerHTML=`<div class="row"><div class="k">بنود في السجل</div><div class="v">\u2066${a.length}\u2069</div></div>
+   <div class="row"><div class="k">مستحق للمراجعة دلوقتي</div><div class="v">\u2066${due.length}\u2069</div></div>
+   <div class="row"><div class="k">أقرب مراجعة جاية</div><div class="v">${next?fdate(next):"—"}</div></div>`;
+  if(!a.length){list.innerHTML='<p class="note">لسه فاضي — أول بند تكتبه هيتجدول للمراجعة بعد ٧ أيام لوحده.</p>';return;}
+  list.innerHTML=a.map(x=>{
+    const dl=Math.round((x.ts+7*DAY-now)/DAY);
+    const st=x.done?'<span class="kind m">ات راجع</span>':(dl<=0?'<span class="kind r">مستحق</span>':'<span class="kind r">بعد '+dl+' يوم</span>');
+    return `<div class="card" style="margin:0 0 8px;padding:10px"><div class="k" style="font-size:13px">${x.what} ${st}<small style="display:block;font-size:10.5px;color:var(--m)">${x.src?"من: "+x.src+" · ":""}${fdate(x.ts)}</small></div>
+     <div style="display:flex;gap:6px;margin-top:8px">
+      <button class="chip" data-done="${x.id}" style="font-size:11.5px;padding:5px 10px">${x.done?"رجّعه":"تمت المراجعة"}</button>
+      <button class="chip" data-del="${x.id}" style="font-size:11.5px;padding:5px 10px">امسح</button></div></div>`;
+  }).join("");
+  $$("#lgList [data-done]").forEach(b=>b.onclick=()=>{const a2=getLg();const e=a2.find(y=>String(y.id)===b.dataset.done);if(e){e.done=!e.done;if(!e.done)e.ts=Date.now();setLg(a2);renderLg();}});
+  $$("#lgList [data-del]").forEach(b=>b.onclick=()=>{setLg(getLg().filter(y=>String(y.id)!==b.dataset.del));renderLg();});
+}
+function initLearn(){
+  renderIdSel(); renderIdCard(); renderLg(); renderRef();
+  const add=$("#lgAdd");
+  if(add)add.onclick=()=>{
+    const w=$("#lgWhat").value.trim(); if(!w){alert("اكتب البند الأول");return;}
+    const a=getLg(); a.unshift({id:Date.now(),ts:Date.now(),what:w,src:$("#lgSrc").value.trim(),done:false});
+    setLg(a); $("#lgWhat").value=""; $("#lgSrc").value=""; renderLg();
+  };
+}
+/* المرجع وحركة الراس/الكاميرا */
+function renderRef(){
+  const box=$("#refBody"); if(!box)return;
+  const cam=[
+    ["الكادر","9:16 = 1080×1920 للريلز والستوري، 16:9 = 1920×1080 لليوتيوب","مقاس"],
+    ["مساحة الرأس (headroom)","8–10٪ من ارتفاع الكادر فوق الشعر","قاعدة"],
+    ["خط العينين","على التلت العلوي: 33٪ من فوق","قاعدة"],
+    ["مساحة النظر","التلتين اللي قدام الوش فاضيين — الوش بينظر ناحية النص","قاعدة"],
+    ["الوش في الثمنيل","40–50٪ من عرض الكادر، والعينين على نفس خط العنوان","مقاس"],
+    ["ارتفاع الكاميرا","على مستوى العين = ثقة · 15–20° من فوق = سلطة · من تحت = هيبة","قاعدة"],
+    ["حركة الراس","لفة 10–15° بس بين اللقطتين — أكتر بتلخبط","قاعدة"],
+    ["حركة الكاميرا","دخول بطيء 5–8٪ من حجم الكادر في 3 ثواني · بان بسرعة ثابتة","قاعدة"],
+    ["القطع","اقطع على الحركة مش قبلها، وكل لقطة ≥ 1.5 ثانية","قاعدة"]
+  ];
+  const refs=[["Behance","https://www.behance.net/"],["Pinterest","https://www.pinterest.com/"],["Are.na","https://www.are.na/"],["Dribbble","https://dribbble.com/"],["Fonts In Use","https://fontsinuse.com/"]];
+  box.innerHTML=`<span class="lbl">الكادر والكاميرا</span>`+
+    cam.map(c=>`<div class="row"><div class="k">${c[0]}<small>${c[2]==="مقاس"?"معيار تقيسه":"اجتهاد متكرر عند المصورين"}</small></div><div class="v" style="white-space:normal;font-size:12.5px;max-width:60%;text-align:left">${c[1]}</div></div>`).join("")+
+    `<span class="lbl" style="margin-top:14px">مراجع تشوف منها</span>`+
+    refs.map(r=>`<div class="row"><div class="k">${r[0]}</div><div class="v" style="font-size:12px"><a href="${r[1]}" target="_blank" rel="noopener" style="color:var(--gold2)">افتح</a></div></div>`).join("")+
+    `<p class="note">المراجع دي بتفتح بره التطبيق. التعلّم من صورة بيتم في «المحلل»: بترفع المرجع وبيطلعلك ألوانه وهوامشه وعناصره.</p>`;
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
@@ -995,6 +1130,7 @@ if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createO
 const oB=document.getElementById("ocrBtn"); if(oB)oB.onclick=runOCR;
 const sB=document.getElementById("saveBtn"); if(sB)sB.onclick=saveToLib;
 showTab(_hp[0]||get(S.tab,"spec"));
+initLearn();
 window.addEventListener("hashchange",()=>{const q=(location.hash||"").replace("#","").split("/").filter(Boolean);if(q[1]&&MODES[q[1]]){curMode=q[1];renderModes();compute();}showTab(q[0]||"spec");});
 </script>
 </body>
