@@ -120,6 +120,8 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <div class="chips" id="people"></div>
     <span class="lbl">وضع التايبوجرافي</span>
     <div class="chips" id="modes"></div>
+    <span class="lbl">الخط (تباعد الأسطر بيتبعه)</span>
+    <div class="chips" id="fontSel"></div>
   </div>
   <div class="card" id="modeInfo"></div>
   <div class="card" id="peopleInfo"></div>
@@ -401,9 +403,16 @@ const MODES={
  classic:{name:"عربي كلاسيكي",head:1.90,sub:1.35,lead:[1.50,1.70,1.95],margin:.08,unit:8,chars:[40,65],w:[700,400,400],fam:"Amiri",fonts:"Amiri للعنوان + Cairo للنص",suit:"ديني، تراثي، مناسبات، دعوات",
   rules:["تباعد الأسطر أعلى من أي وضع تاني: 1.95 للنص","تباعد العنوان 1.50 عشان التشكيل يتنفس","ممنوع tracking وممنوع كابيتال نهائيًا","هامش 8٪ وسطر 40–65 حرف"]}
 };
+const FONTLEAD={
+ Cairo:{min:1.60,max:1.70,label:"Cairo 1.6–1.7"},
+ "Noto Kufi":{min:1.60,max:1.60,label:"Noto Kufi 1.6"},
+ Amiri:{min:1.75,max:1.85,label:"Amiri 1.75 · 1.85 مع التشكيل"},
+ Almarai:{min:1.45,max:1.45,label:"Almarai 1.45"},
+ Tajawal:{min:1.50,max:1.50,label:"Tajawal 1.5"}
+};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let curType="poster", curMode="editorial";
-const S={type:"dastour.type",size:"dastour.size",mode:"dastour.mode",tab:"dastour.tab",chk:"dastour.check"};
+let curType="poster", curMode="editorial", curFont="Cairo";
+const S={type:"dastour.type",size:"dastour.size",mode:"dastour.mode",font:"dastour.font",tab:"dastour.tab",chk:"dastour.check"};
 const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
@@ -415,6 +424,11 @@ function renderTypes(){
 function renderModes(){
   $("#modes").innerHTML=Object.keys(MODES).map(k=>`<button class="chip${k===curMode?" on":""}" data-m="${k}">${MODES[k].name}</button>`).join("");
   $$("#modes .chip").forEach(b=>b.onclick=()=>{curMode=b.dataset.m;set(S.mode,curMode);renderModes();compute();});
+}
+function renderFontSel(){
+  const el=$("#fontSel"); if(!el)return;
+  el.innerHTML=Object.keys(FONTLEAD).map(k=>`<button class="chip${k===curFont?" on":""}" data-f="${k}">${k}</button>`).join("");
+  $$("#fontSel .chip").forEach(b=>b.onclick=()=>{curFont=b.dataset.f;set(S.font,curFont);renderFontSel();compute();});
 }
 function renderModeInfo(){
   const m=MODES[curMode];
@@ -431,7 +445,8 @@ function compute(){
   const t=TYPES[curType], m=MODES[curMode], size=$("#size").value, d=dims(size), w=d.w;
   const body=Math.min(90,Math.max(15,Math.round(w*t.factor)));
   const head=Math.round(body*m.head), sub=Math.round(body*m.sub), det=Math.round(body*0.78);
-  const lh=Math.round(head*m.lead[0]), ls=Math.round(sub*m.lead[1]), lb=Math.round(body*m.lead[2]), ld=Math.round(det*1.55);
+  const fl=FONTLEAD[curFont]||FONTLEAD.Cairo;
+  const lh=Math.round(head*m.lead[0]), ls=Math.round(sub*m.lead[1]), lb=Math.round(body*fl.min), ld=Math.round(det*1.55);
   const margin=Math.round(w*m.margin), gut=m.unit*2;
   const col=Math.round((w-margin*2-gut*11)/12);
   const minChars=Math.round(m.chars[0]*body*0.52), maxChars=Math.round(m.chars[1]*body*0.52);
@@ -439,12 +454,15 @@ function compute(){
   const rows=[
     ["عنوان","head",head+"px","عنوان = "+Math.round(m.head*100)+"%","leading "+lh+"px"],
     ["مساند","sub",sub+"px","مساند = "+Math.round(m.sub*100)+"%","leading "+ls+"px"],
-    ["نص أساسي","body",body+"px","تباعد "+Math.round(m.lead[2]*100)+"%","leading "+lb+"px"],
+    ["نص أساسي","body",body+"px","تباعد "+fl.label,"leading "+lb+"px"],
     ["تفاصيل","detail",det+"px","≈78% من النص","leading "+ld+"px"]
   ];
   $("#specOut").innerHTML=`<span class="lbl">سكيل الخطوط · \u2066${size}\u2069</span>`+
     rows.map(r=>`<div class="row"><div class="k">${r[0]}<small>${r[3]} · ${r[4]}</small></div><div class="v">${r[2]}</div></div>`).join("")+
-    `<span class="lbl" style="margin-top:14px">المسافات والشبكة</span>
+    `<span class="lbl" style="margin-top:14px">تباعد الأسطر — بيتبع الخط</span>
+     <div class="row"><div class="k">الخط المختار<small>${fl.label}</small></div><div class="v">${curFont}</div></div>
+     <div class="row"><div class="k">تباعد النص الأساسي<small>${Math.round(fl.min*100)}٪ من حجم النص${fl.max!==fl.min?" · "+Math.round(fl.max*100)+"٪ مع التشكيل":""}</small></div><div class="v">${lb}px</div></div>
+    <span class="lbl" style="margin-top:14px">المسافات والشبكة</span>
      <div class="row"><div class="k">وحدة المسافة<small>كل مسافة مضاعف للوحدة</small></div><div class="v">${m.unit}px</div></div>
      <div class="row"><div class="k">الفراغ بين الأعمدة<small>2 × الوحدة</small></div><div class="v">${gut}px</div></div>
      <div class="row"><div class="k">الهامش الخارجي<small>${Math.round(m.margin*100)}% من العرض</small></div><div class="v">${margin}px</div></div>
@@ -455,7 +473,7 @@ function compute(){
      <div class="row"><div class="k">النص الكبير (عنوان/مساند)<small>WCAG AA</small></div><div class="v">3:1</div></div>`;
   const k=Math.min(1,300/w), f=x=>Math.max(11,Math.round(x*k*1.35));
   $("#pvH").style.fontSize=f(head)+"px"; $("#pvS").style.fontSize=f(sub)+"px"; $("#pvB").style.fontSize=f(body)+"px";
-  $("#pvH").style.lineHeight=m.lead[0]; $("#pvS").style.lineHeight=m.lead[1]; $("#pvB").style.lineHeight=m.lead[2];
+  $("#pvH").style.lineHeight=m.lead[0]; $("#pvS").style.lineHeight=m.lead[1]; $("#pvB").style.lineHeight=fl.min;
   $("#pvH").style.fontWeight=m.w[0]; $("#pvS").style.fontWeight=m.w[1]; $("#pvB").style.fontWeight=m.w[2];
   $("#pvH").style.fontFamily=m.fam+",Cairo,sans-serif";
 }
@@ -1368,7 +1386,7 @@ $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-renderTypes(); renderSizes(); renderModes(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true);
+curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true);
 const fI=document.getElementById("fImg");
 if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
  im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);SCAN.img=im;SCAN.rep=r;SCAN.text="";renderScan(r);renderElems();renderFonts();}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
