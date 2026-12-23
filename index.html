@@ -1224,7 +1224,7 @@ function renderSets(){
     ${s.items.map((it,i)=>`<div class="acc${i===0?" open":""}"><button data-s="${i}">${it.t}<i>\u2066${it.size}\u2069</i></button>
       <div class="body">
         <a href="${it.src}" target="_blank" rel="noopener"><img src="${it.img}" alt="" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin:4px 0 8px"></a>
-        <div style="font-size:11px;color:var(--m);word-break:break-all"><a href="${it.src}" target="_blank" rel="noopener" style="color:var(--gold2)">المصدر على Dribbble</a></div>
+        <div style="font-size:11px;color:var(--m);word-break:break-all">${/^https?:/.test(it.src)?`<a href="${it.src}" target="_blank" rel="noopener" style="color:var(--gold2)">المصدر على Dribbble</a>`:`<span style="color:var(--gold2)">${it.src}</span>`}</div>
         ${it.facts.map(f=>`<div class="row"><div class="k">${f[0]}</div><div class="v" style="font-size:12px;white-space:normal;max-width:58%;text-align:left">${f[1]}</div></div>`).join("")}
         <span class="lbl" style="margin-top:10px">التفكيك</span>
         ${it.obs.map(o=>`<div class="rule"><p>${o[0]} <span class="kind ${o[1]==="مقاس"?"m":"r"}">${o[1]}</span></p></div>`).join("")}
