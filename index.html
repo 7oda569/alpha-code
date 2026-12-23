@@ -1573,14 +1573,14 @@ function genOut(){
   steps.forEach((s,i)=>out.push("   "+(i+1)+") "+s));
   const txt=out.join("\n");
   box.textContent=txt;
-  const need=(txt.match(/محتاج عينك/g)||[]).length;
+  const need=(bg?0:1)+1+obs.filter(o=>o[1]==="محتاج عينك").length+((it.facts||[]).length?0:1);
   const btn=$("#genCopy");
   if(btn)btn.onclick=()=>{
     const done=()=>toast("اتنسخ البريف");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
     else fallbackCopy(txt,done);
   };
-  const cnt=$("#genNeed"); if(cnt)cnt.textContent=need?need+" حاجة محتاجة عينك":"كل حاجة مقاسة";
+  const cnt=$("#genNeed"); if(cnt)cnt.textContent=need?need+" نقطة محتاجة عينك":"كل حاجة مقاسة";
 }
 function fallbackCopy(txt,cb){
   const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
