@@ -170,6 +170,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <span class="lbl">العناصر المستخدمة</span>
     <div id="elemList"><p class="note">ارفع صورة الأول، وبعدها العناصر هتتقص لوحدها.</p></div>
   </div>
+  <div class="card" id="elemChk"></div>
   <div class="card" id="fontCard">
     <span class="lbl">الخط — أقرب مطابقة</span>
     <div id="fontList"><p class="note">بعد قراءة النص، هتشوفه مكتوب بكل خط وتختار الأقرب.</p></div>
@@ -834,7 +835,7 @@ function renderElems(){
   if(!img||!rep)return;
   SCAN.regions=findRegions(img,rep);
   const sc=rep.sc;
-  if(!SCAN.regions.length){$("#elemList").innerHTML='<p class="note">مفيش مناطق واضحة اتقصّت — ممكن التصميم متدرج أو صورة واحدة.</p>';return;}
+  if(!SCAN.regions.length){$("#elemList").innerHTML='<p class="note">مفيش مناطق واضحة اتقصّت — ممكن التصميم متدرج أو صورة واحدة.</p>';renderElemChk();return;}
   $("#elemList").innerHTML=SCAN.regions.map((r,i)=>{
     const x=Math.round(r.x/sc), y=Math.round(r.y/sc), w=Math.round(r.w/sc), h=Math.round(r.h/sc);
     const angled=Math.abs(r.angle)>4;
@@ -853,6 +854,7 @@ function renderElems(){
         <a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--gold2)">دوّر على الأصل</a>
       </div></div>`;
   }).join("")+`<p class="note">القص بنفس دقة الصورة، فالعنصر الصغير هيفضل صغير — واللينك بيوصلك للأصل.</p>`;
+  renderElemChk();
 }
 function renderFonts(){
   const sample=((SCAN.text||$("#ocrOut").value||"التايبوجرافي مش خط حلو").split("\n").filter(Boolean)[0]||"التايبوجرافي مش خط حلو").slice(0,40);
@@ -998,6 +1000,54 @@ function renderCats(){
      ${t.r.map(r=>`<div class="mis">• ${r}</div>`).join("")}</div>`).join("")}
    </div></div>`).join("");
   $$("#cats .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+}
+
+/* ===== 15) تشيك ليست تفكيك العناصر — عنصر عنصر ===== */
+const ELIST=[
+ ["خلفية مصمتة","bg"],["صورة / فوتو","photo"],["عنوان كبير","head"],["كتل نص","text"],
+ ["خط فاصل","line"],["شريط / باند","band"],["شكل هندسي","shape"],["تدرّج أو جلو","grad"],
+ ["لوجو","logo"],["أيقونات","icons"],["بادج / شعار صغير","badge"],["QR","qr"],
+ ["ووتر مارك","wm"],["إطار","frame"],["أرقام صغيرة","num"],["نقطة أو تفاصيل دقيقة","dot"]
+];
+function elStatus(key,rep,regs){
+  const bands=rep.bands||[], pal=rep.pal||[];
+  const wide=regs.find(r=>r.w/Math.max(1,r.h)>4&&r.fill>0.6);
+  const ang=regs.find(r=>Math.abs(r.angle)>4);
+  const solid=regs.find(r=>r.fill>0.75);
+  const big=bands.find(b=>b.hpct>=4);
+  const thin=bands.find(b=>b.hpct<=1.2&&b.d>0.25);
+  switch(key){
+    case "bg": return pal[0]&&pal[0].area>=35?["ok","أكبر لون "+pal[0].hex+" = "+pal[0].area+"٪ من الصورة"]:["no","مفيش لون واحد مسيطر (أقل من 35٪)"];
+    case "head": return big?["ok","أكبر كتلة نص "+big.hpct+"٪ من الارتفاع"]:["no","مفيش كتلة نص كبيرة"];
+    case "text": return bands.length>=2?["ok",bands.length+" كتلة نص ظاهرة"]:["no","كتلة واحدة أو مفيش"];
+    case "line": return thin?["ok","خط بارتفاع "+thin.hpct+"٪ من الصورة"]:["unk","مش لاقي خط واضح — ممكن يكون رفيع أوي أو مش موجود"];
+    case "band": return wide?["ok","شريط عرضه "+Math.round(wide.w/Math.max(1,wide.h))+"× ارتفاعه"]:["no","مفيش شريط عريض منفصل"];
+    case "shape": return ang?["ok","شكل مائل "+Math.round(ang.angle)+"°"]:(solid?["ok","مساحة مصمتة اتقصّت"]:["no","مفيش شكل منفصل"]);
+    case "grad": return pal.filter(p=>p.area>=2).length>=6?["ok","ألوان كتير متدرجة على الصورة ("+pal.filter(p=>p.area>=2).length+")"]:["unk","الجلو والظل مش بيتقاسوا بالكود — بص بعينك"];
+    case "num": return bands.some(b=>b.hpct>=2&&b.hpct<=8&&b.d>0.5)?["ok","كتلة أرقام كثيفة"]:["unk","مش بقدر أفرّق رقم صغير من نص"];
+    default: return ["unk","مش من النوع اللي بيتقاس بالكود — راجعه بعينك"];
+  }
+}
+function renderElemChk(){
+  const box=$("#elemChk"); if(!box)return;
+  const rep=SCAN.rep, regs=SCAN.regions||[];
+  if(!SCAN.img||!rep){box.innerHTML='<span class="lbl">تفكيك العناصر — عنصر عنصر</span><p class="note">ارفع صورة الأول.</p>';return;}
+  const rows=ELIST.map(e=>{const st=elStatus(e[1],rep,regs);return {n:e[0],st:st[0],d:st[1]};});
+  const extra=SCAN.extra||[];
+  const ok=rows.filter(r=>r.st==="ok").length, no=rows.filter(r=>r.st==="no").length, unk=rows.filter(r=>r.st==="unk").length;
+  const bad=st=>st==="ok"?'<span class="kind m">موجود</span>':st==="no"?'<span style="font-size:9.5px;background:rgba(255,255,255,.08);color:var(--m);border-radius:5px;padding:0 5px;font-weight:700">مش شايفه</span>':'<span class="kind r">محتاج عينك</span>';
+  box.innerHTML=`<span class="lbl">تفكيك العناصر — عنصر عنصر</span>
+   <div class="row"><div class="k">عناصر اتأكدت منها بالقياس</div><div class="v">\u2066${ok}\u2069</div></div>
+   <div class="row"><div class="k">عناصر مش ظاهرة</div><div class="v">\u2066${no}\u2069</div></div>
+   <div class="row"><div class="k">محتاجة عينك (الكود مش بيشوفها)</div><div class="v">\u2066${unk}\u2069</div></div>
+   ${rows.map(r=>`<div class="rule"><p>${r.n} ${bad(r.st)}<span class="src">${r.d}</span></p></div>`).join("")}
+   ${extra.length?`<span class="lbl" style="margin-top:12px">عناصر شفتها أنت وضفتها</span>`+extra.map((x,i)=>`<div class="rule"><p>${x} <span class="kind m">بعينك</span> <button class="chip" data-x="${i}" style="font-size:10.5px;padding:2px 8px;margin-inline-start:6px">امسح</button></p></div>`).join(""):""}
+   <input id="elAdd" placeholder="فيه حاجة في الصورة ومش مذكورة؟ اكتبها هنا">
+   <button class="btn ghost" id="elAddBtn">ضيف عنصر شفته بعينك</button>
+   <p class="note">القاعدة: أي حاجة في الصورة ومش مكتوبة في السطور اللي فوق، التفكيك يبقى ناقص. السطور اللي مكتوب عليها «محتاج عينك» معناها إن الكود مش قادر يشوفها لوحده — مش إنها مش موجودة.</p>`;
+  const ab=$("#elAddBtn");
+  if(ab)ab.onclick=()=>{const v=$("#elAdd").value.trim();if(!v)return;SCAN.extra=(SCAN.extra||[]).concat(v);renderElemChk();};
+  $$("#elemChk [data-x]").forEach(b=>b.onclick=()=>{SCAN.extra.splice(+b.dataset.x,1);renderElemChk();});
 }
 
 /* ===== 14) هوية البوست + سجل التعلّم + المرجع ===== */
