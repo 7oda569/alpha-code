@@ -342,6 +342,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <div class="card">
     <span class="lbl">البريف</span>
     <button class="btn" id="genCopy">انسخ البريف كله</button>
+    <button class="btn ghost" id="genPdf" style="margin-top:8px">صدّر البريف PDF</button>
     <span id="genNeed"></span>
     <pre class="brief" id="genOut"></pre>
   </div>
@@ -1337,6 +1338,7 @@ function renderSets(){
         ${it.facts.map(f=>`<div class="row"><div class="k">${f[0]}</div><div class="v" style="font-size:12px;white-space:normal;max-width:58%;text-align:left">${f[1]}</div></div>`).join("")}
         <span class="lbl" style="margin-top:10px">التفكيك</span>
         ${it.obs.map(o=>`<div class="rule"><p>${o[0]} <span class="kind ${o[1]==="مقاس"?"m":"r"}">${o[1]}</span></p></div>`).join("")}
+        <button class="btn ghost" data-pdf="${s.cat}|${i}" style="margin-top:8px">شيت PDF للمرجع ده</button>
       </div></div>`).join("")}
   </div>`).join("")+`<div class="card"><span class="lbl">اللي بيتكرر في القسم كله</span>
     <div class="rule"><p>خلفية غامقة أو حمراء هي الأساس: ٣ من ٦ خلفيتهم قريبة من الأسود (#140404، #040404) وواحد أحمر غامق (#3C1414) <span class="kind m">مقاس</span></p></div>
@@ -1346,6 +1348,7 @@ function renderSets(){
     <div class="rule"><p>شارات مربعة صغيرة (نادي/منتخب) في ٣ مراجع، ومقاسها بين 42×35 و57×53px <span class="kind m">مقاس</span></p></div>
     <p class="note">اللي مش مقاس: الجلو والووتر مارك والتفاصيل الدقيقة — الأداة بتقول «محتاج عينك» بدل ما تخترع رقم.</p></div>`;
   $$("#sets .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+  $$("#sets [data-pdf]").forEach(b=>b.onclick=()=>{const pr=b.dataset.pdf.split("|");sheetFromRef(pr[0],+pr[1]);});
 }
 /* ===== 19) تعلّم من يوتيوب + التباين + التغذية البصرية ===== */
 const YT=[
@@ -1646,6 +1649,7 @@ function genOut(){
     else fallbackCopy(txt,done);
   };
   const cnt=$("#genNeed"); if(cnt)cnt.textContent=need?need+" نقطة محتاجة عينك":"كل حاجة مقاسة";
+  const pb=$("#genPdf"); if(pb)pb.onclick=()=>sheetFromBrief();
 }
 function fallbackCopy(txt,cb){
   const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
@@ -1930,6 +1934,128 @@ function srchRender(){
     (total>30?'<p class="note">معروض أول ٣٠ — ضيّق البحث.</p>':"")+
     `<span class="lbl" style="margin-top:12px">مراجع (${totalF})</span>`+
     (F.length?F.map(x=>`<div class="row"><div class="k" style="font-size:12px">${x.t}<small>${x.cat}${x.facts?" · "+x.facts.slice(0,90):""}</small></div><div class="v"><a href="${/^https?:/.test(x.src)?x.src:"#"}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">${/^https?:/.test(x.src)?"افتح ↗":"محلي"}</a></div></div>`).join(""):'<p class="note">مفيش مرجع بالكلمة دي.</p>');
+}
+
+
+/* ===== ١٥) تصدير شيت PDF ===== */
+function pdfBuild(jpeg, w, h){
+  const enc=new TextEncoder();
+  const parts=[]; let pos=0;
+  const add=x=>{const b=(typeof x==="string")?enc.encode(x):x;parts.push(b);pos+=b.length;};
+  const offsets={};
+  add("%PDF-1.4\n");
+  const obj=(n,body)=>{offsets[n]=pos;add(n+" 0 obj\n"+body+"\nendobj\n");};
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+  offsets[4]=pos;
+  add("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+w+" /Height "+h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpeg.length+" >>\nstream\n");
+  add(jpeg);
+  add("\nendstream\nendobj\n");
+  const content="q 595 0 0 842 0 0 cm /Im0 Do Q";
+  obj(5,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+  const xref=pos;
+  let x="xref\n0 6\n0000000000 65535 f \n";
+  for(let i=1;i<=5;i++){x+=("0000000000"+offsets[i]).slice(-10)+" 00000 n \n";}
+  add(x+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+  const total=parts.reduce((a,b)=>a+b.length,0);
+  const out=new Uint8Array(total); let o=0;
+  parts.forEach(b=>{out.set(b,o);o+=b.length;});
+  return out;
+}
+function sheetPDF(opt){
+  const W=1240,H=1754;
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const c=cv.getContext("2d");
+  c.fillStyle="#FDFEFE"; c.fillRect(0,0,W,H);
+  c.fillStyle="#3B0111"; c.fillRect(0,0,W,150);
+  c.fillStyle="#C8913E"; c.font="bold 46px Cairo, sans-serif"; c.textAlign="right";
+  c.fillText("الدستور — شيت تصميم", W-60, 78);
+  c.fillStyle="#E3B978"; c.font="24px Cairo, sans-serif";
+  c.fillText(String(opt.title||"").slice(0,60), W-60, 120);
+  let y=190;
+  if(opt.img){
+    try{
+      const maxW=W-120, maxH=760;
+      const ar=opt.img.naturalWidth/opt.img.naturalHeight;
+      let iw=maxW, ih=iw/ar;
+      if(ih>maxH){ih=maxH;iw=ih*ar;}
+      c.drawImage(opt.img, W-60-iw, y, iw, ih);
+      y+=ih+30;
+    }catch(e){}
+  }
+  c.textAlign="right"; c.fillStyle="#3B0111"; c.font="bold 26px Cairo, sans-serif";
+  c.fillText("المواصفات", W-60, y+10); y+=34;
+  c.font="20px Cairo, sans-serif";
+  (opt.rows||[]).forEach(r=>{
+    if(y>H-260)return;
+    c.fillStyle="#7A5A5F"; c.textAlign="right"; c.fillText(String(r[0]), W-60, y);
+    c.fillStyle="#3B0111"; c.textAlign="left"; c.fillText(String(r[1]).slice(0,60), 60, y);
+    y+=32;
+  });
+  if((opt.colors||[]).length){
+    y+=10; c.textAlign="right"; c.fillStyle="#3B0111"; c.font="bold 26px Cairo, sans-serif";
+    c.fillText("الألوان", W-60, y); y+=24;
+    let x=W-60;
+    opt.colors.slice(0,6).forEach(col=>{
+      x-=170;
+      c.fillStyle=col; c.fillRect(x,y,150,90);
+      c.strokeStyle="#DDD"; c.strokeRect(x,y,150,90);
+      c.fillStyle="#3B0111"; c.font="18px monospace"; c.textAlign="center"; c.fillText(col, x+75, y+120);
+      c.textAlign="right";
+    });
+    y+=150;
+  }
+  if((opt.lines||[]).length){
+    c.fillStyle="#3B0111"; c.font="bold 26px Cairo, sans-serif"; c.textAlign="right";
+    c.fillText("التفكيك", W-60, y); y+=34;
+    c.font="18px Cairo, sans-serif"; c.fillStyle="#4A0016";
+    opt.lines.slice(0,8).forEach((t,i)=>{
+      if(y>H-90)return;
+      const s=String(t); const words=s.split(" "); let line=""; const maxW=W-140;
+      words.forEach(wd=>{const test=line?line+" "+wd:wd; if(c.measureText(test).width>maxW){c.fillText(line,W-60,y);y+=26;line=wd;}else line=test;});
+      if(line){c.fillText(line,W-60,y);y+=26;}
+      y+=4;
+    });
+  }
+  c.fillStyle="#C8913E"; c.font="18px Cairo, sans-serif"; c.textAlign="center";
+  c.fillText("الدستور · كل رقم مربوط بقاعدة · "+new Date().toLocaleDateString("ar-EG"), W/2, H-40);
+  const url=cv.toDataURL("image/jpeg",0.9);
+  const bin=atob(url.split(",")[1]);
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const pdf=pdfBuild(bytes,W,H);
+  const blob=new Blob([pdf],{type:"application/pdf"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="dastour-sheet-"+Date.now()+".pdf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("اتصدّر الشيت PDF");
+}
+function sheetFromRef(catName, idx){
+  const g=SETS.find(x=>x.cat===catName); if(!g)return;
+  const it=g.items[idx]; if(!it)return;
+  const go=(img)=>{
+    sheetPDF({title:catName+" · "+it.t, img:img,
+      rows:(it.facts||[]).map(f=>[f[0],f[1]]).concat([["المصدر",it.src||"—"],["المقاس",it.size||"—"]]),
+      colors:(it.facts||[]).map(f=>String(f[1]).match(/#[0-9A-Fa-f]{6}/g)||[]).flat().slice(0,6).map(x=>x.toUpperCase()),
+      lines:(it.obs||[]).map(o=>o[0])});
+  };
+  const im=new Image(); im.crossOrigin="anonymous";
+  im.onload=()=>go(im); im.onerror=()=>go(null);
+  im.src=it.img;
+}
+function sheetFromBrief(){
+  const txt=$("#genOut").textContent.split("\n");
+  const it=genItem();
+  const go=(img)=>sheetPDF({title:genCat+" · "+(it.t||"بريف"), img:img,
+    rows:[["المقاس",genSize],["الخط",curFont],["الوضع",(MODES[curMode]||{}).name||""]],
+    colors:((it.facts||[]).map(f=>String(f[1]).match(/#[0-9A-Fa-f]{6}/g)||[]).flat()).slice(0,6).map(x=>x.toUpperCase()),
+    lines:txt.filter(l=>l.trim()).slice(0,14)});
+  const im=new Image(); im.crossOrigin="anonymous";
+  im.onload=()=>go(im); im.onerror=()=>go(null);
+  im.src=it.img||"";
 }
 
 /* ===== 9) التابات والتشغيل ===== */
