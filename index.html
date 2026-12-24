@@ -153,6 +153,18 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 <section id="s-fund">
   <h2><span class="n">القسم ٦</span>الأساسيات الأربعة</h2>
   <p class="lead">هيراركي، مسافات، ألوان، تكوين — بالأرقام وبأدوات بتحسب معاك. جنب كل رقم <span class="kind m">مقاس</span> يعني معيار تقيسه، أو <span class="kind r">قاعدة</span> يعني اجتهاد متكرر عند المصممين.</p>
+  <div class="card" id="dstCard">
+    <span class="lbl">حاسبة المسافة — من المسافة للمقاس</span>
+    <span class="lbl" style="font-weight:400;color:var(--m);font-size:11px">المسافة اللي هيتشاف منها التصميم (متر)</span>
+    <input id="dstDist" type="number" min="0.2" step="0.1" value="3">
+    <span class="lbl" style="font-weight:400;color:var(--m);font-size:11px">الفورمة</span>
+    <select id="dstFmt"></select>
+    <div class="two" style="display:flex;gap:8px">
+      <input id="dstW" type="number" placeholder="العرض مم" style="flex:1">
+      <input id="dstH" type="number" placeholder="الارتفاع مم" style="flex:1">
+    </div>
+    <div id="dstOut"></div>
+  </div>
   <div id="fund"></div>
 </section>
 <section id="s-cats">
@@ -1823,11 +1835,46 @@ function ckRun(){
   box.appendChild(tail);
 }
 
+
+/* ===== ١٣) حاسبة المسافة: من المسافة للمقاس ===== */
+const DIST=[["لوحة إعلانية كبيرة",6000,3000],["لوحة إعلانية صغيرة",3000,1500],["بانر معرض",2000,800],["بوستر A2",420,594],["بوستر A3",297,420],["فلاير A5",148,210],["كارت شخصي",85,55],["شاشة تليفزيون 55\"",1218,685],["موبايل",68,150]];
+function distInit(){
+  const el=$("#dstDist"); if(!el||el.dataset.wired)return; el.dataset.wired="1";
+  const fmt=$("#dstFmt");
+  fmt.innerHTML=DIST.map((f,i)=>`<option value="${i}">${f[0]} — ${f[1]}×${f[2]} مم</option>`).join("");
+  const calc=()=>distCalc();
+  el.oninput=calc; fmt.onchange=calc;
+  const w=$("#dstW"), h=$("#dstH");
+  w.oninput=calc; h.oninput=calc;
+  fmt.onchange=()=>{const f=DIST[+fmt.value]; w.value=f[1]; h.value=f[2]; calc();};
+  const f0=DIST[3]; w.value=f0[1]; h.value=f0[2];
+  calc();
+}
+function distCalc(){
+  const box=$("#dstOut"); if(!box)return;
+  const d=parseFloat($("#dstDist").value)||1;
+  const wmm=parseFloat($("#dstW").value)||0, hmm=parseFloat($("#dstH").value)||0;
+  const ppi=175/d;
+  const letterMm=8.3*d;
+  const fontPt=letterMm/0.7*2.8346;
+  const pxW=Math.round(wmm/25.4*ppi), pxH=Math.round(hmm/25.4*ppi);
+  const rows=[
+    ["المسافة",d+" متر"],
+    ["الـppi المطلوب",ppi.toFixed(1)+" ppi · 175 ÷ "+d],
+    ["ارتفاع الحرف اللي يتقري",letterMm.toFixed(1)+" مم · 8.3 × "+d],
+    ["حجم الخط المقابل",fontPt.toFixed(0)+" نقطة (ارتفاع الحرف ≈ 70٪ من حجم الخط)"],
+    ["البكسل المطلوب للفورمة",pxW+"×"+pxH+" px"],
+    ["أقل دقة مقبولة للفورمة",Math.round(wmm/25.4*(175/(d*1.5)))+"×"+Math.round(hmm/25.4*(175/(d*1.5)))+" px (لو المسافة أقرب بـ1.5×)"]
+  ];
+  box.innerHTML=rows.map(r=>`<div class="row"><div class="k">${r[0]}</div><div class="v" style="font-size:12px;white-space:normal;max-width:60%;text-align:left">${r[1]}</div></div>`).join("")+
+   `<p class="note">القاعدة: العين بتحل تفصيلة بحجم قوس دقيقة واحدة، فكل ما المسافة تزيد الـppi المطلوب يقل. الأرقام دي حساب مش توصية مصنع — لو المطبعة قالت رقم مختلف، اتباع المطبعة.</p>`;
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
   $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit();
+  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit();
   const nb=$$(".nav button").find(b=>b.dataset.t===t); if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
 }
@@ -1836,7 +1883,7 @@ $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true); renderGen(); ckInit();
+curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true); renderGen(); ckInit(); distInit();
 const fI=document.getElementById("fImg");
 if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
  im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);SCAN.img=im;SCAN.rep=r;SCAN.text="";renderScan(r);renderElems();renderFonts();}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
