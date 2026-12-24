@@ -499,7 +499,12 @@ const LIB=[
 ["لون الشفايف: جروب طبقات بيغيّر لون الشفايف بس — بيحددها بـColor Range ثم Hue/Saturation، والأوباسيتي ١٠٠٪. الخطوات: Color Range ← Layer Via Copy ← Make Group 4","100%","تفكيك بلاجن · مصدر غير رسمي"],
 ["تباين الشفايف: جروب ٥ بيزود التباين جوه الشفايف بس، بنفس طريقة التحديد. مفيش أي قيمة رقمية متسجلة في الملف — القيم «مش واضحة» والبليند كمان مش متسجل","Group 5","تفكيك بلاجن · مصدر غير رسمي"],
 ["الحدة على مرتين: حدة دقيقة بـUnsharp Mask على أنصاف أقطار 0.2 و0.4 و0.6 و1.0px وبليند linearDodge — دي بتزود الوضوح من غير هالة. وحدة تانية أوسع بـ2 و8px وأوباسيتي ٥٠٪ و٨٠٪ و١٠٠٪. القاعدة: الحدة الرقمية على ٤ مستويات صغيرة أحسن من مرة واحدة كبيرة","0.2–1.0px","تفكيك بلاجن · مصدر غير رسمي"],
-["تون سينمائي: نسخة طبقة، جروب BASE، وتحويل الطبقة لـSmart Object، وبعدها Convert to... وأوباسيتي من ٠٪ لـ١٠٠٪ — يعني التون بيتظبط بالسلايدر مش برقم ثابت. قيم التحويل نفسها «مش واضحة» من الملف","0–100%","تفكيك بلاجن · مصدر غير رسمي"]
+["تون سينمائي: نسخة طبقة، جروب BASE، وتحويل الطبقة لـSmart Object، وبعدها Convert to... وأوباسيتي من ٠٪ لـ١٠٠٪ — يعني التون بيتظبط بالسلايدر مش برقم ثابت. قيم التحويل نفسها «مش واضحة» من الملف","0–100%","تفكيك بلاجن · مصدر غير رسمي"],
+["تون أزرق: طبقة Curves + طبقة Hue/Saturation، والأوباسيتي ٧٤٪ و١٠٠٪ (وفيه طبقة على ٠٪ = مخفية). الترتيب: Curves الأول بيبني التباين، وHue/Sat بعده بيحرّك اللون — مش العكس، عشان مايحصلش تشويش في الألوان","74%","تفكيك بلاجن · مصدر غير رسمي"],
+["تون فينتاج: طبقة Curves واحدة بس من غير أي Hue/Sat — يعني الفينتاج هنا من منحنى الإضاءة نفسه (رفع الأسود وتوطية الأبيض)، مش من صبغة لون","1 Curves","تفكيك بلاجن · مصدر غير رسمي"],
+["فينتاج باهت: Curves + Hue/Saturation + Color Balance — التلاتة مع بعض عشان اللون يبان باهت مش مصبوغ. مفيش قيم رقمية متسجلة في الملف (مش واضحة)","3 layers","تفكيك بلاجن · مصدر غير رسمي"],
+["تون غامق: Curves + Hue/Saturation بأوباسيتي ٢٠٪ — يعني تأثير خفيف جدًا. القاعدة: التون الغامق بيتعمل بطبقة إضاءة على أوباسيتي واطي، مش بصبغة سوداء","20%","تفكيك بلاجن · مصدر غير رسمي"],
+["تون برتقالي/براون: Curves + Hue/Saturation على نفس النمط. أما تون البراون التاني في الملف فمفيش فيه طبقات تعديل مقروءة خالص — «مش واضحة»، متعتمدش عليه","Curves + Hue/Sat","تفكيك بلاجن · مصدر غير رسمي"]
 ]}
 ];
 
@@ -1908,7 +1913,7 @@ function srchRender(){
     rules.push({n:n,sec:g.t,text:String(r[0]),code:String(r[1]),src:src,unoff:unoff});
   }));
   const refs=[];
-  SETS.forEach(g=>g.items.forEach(it=>refs.push({cat:g.cat,t:it.t,src:it.src,img:it.img,facts:(it.facts||[]).map(f=>f[0]+": "+f[1]).join(" · "),obs:(it.obs||[]).map(o=>o[0]).join(" · ")})));
+  SETS.forEach(g=>g.items.forEach(it=>refs.push({cat:g.cat,t:it.t,src:it.src,img:it.img,note:g.note||"",size:it.size||"",facts:(it.facts||[]).map(f=>f[0]+": "+f[1]).join(" · "),obs:(it.obs||[]).map(o=>o[0]).join(" · ")})));
   const isNum=/^\d{1,3}$/.test(q);
   const okRule=r=>{
     if(SRCH.sec&&r.sec!==SRCH.sec)return false;
@@ -1922,7 +1927,7 @@ function srchRender(){
     if(SRCH.sec&&x.cat!==SRCH.sec)return false;
     if(isNum)return false;
     if(!q)return SRCH.sec?true:false;
-    return (x.t+" "+x.facts+" "+x.obs+" "+x.cat).toLowerCase().includes(q);
+    return (x.t+" "+x.facts+" "+x.obs+" "+x.cat+" "+x.note+" "+x.size).toLowerCase().includes(q);
   };
   const R=rules.filter(okRule).slice(0,30);
   const F=refs.filter(okRef).slice(0,12);
@@ -1933,7 +1938,8 @@ function srchRender(){
     (R.length?R.map(r=>`<div class="rule"><p><span class="num">${r.n}</span> ${r.text} <span class="num">${r.code}</span></p><span class="src">${r.sec} · ${r.src}${r.unoff?' <span class="kind u">مصدر غير رسمي</span>':''}</span></div>`).join(""):'<p class="note">مفيش قاعدة بالكلمة دي.</p>')+
     (total>30?'<p class="note">معروض أول ٣٠ — ضيّق البحث.</p>':"")+
     `<span class="lbl" style="margin-top:12px">مراجع (${totalF})</span>`+
-    (F.length?F.map(x=>`<div class="row"><div class="k" style="font-size:12px">${x.t}<small>${x.cat}${x.facts?" · "+x.facts.slice(0,90):""}</small></div><div class="v"><a href="${/^https?:/.test(x.src)?x.src:"#"}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">${/^https?:/.test(x.src)?"افتح ↗":"محلي"}</a></div></div>`).join(""):'<p class="note">مفيش مرجع بالكلمة دي.</p>');
+    (F.length?F.map(x=>`<div class="row"><div class="k" style="font-size:12px">${x.t}<small>${x.cat}${x.facts?" · "+x.facts.slice(0,90):""}</small></div><div class="v"><a href="${/^https?:/.test(x.src)?x.src:"#"}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">${/^https?:/.test(x.src)?"افتح ↗":"محلي"}</a></div></div>`).join(""):'<p class="note">مفيش مرجع فيه الكلمة دي — البحث بيدور في العنوان والقياسات والتفكيك كله.</p>'+
+      ((!F.length&&R.length)?`<span class="lbl" style="margin-top:8px">مراجع من نفس الأقسام</span>`+[...new Set(R.map(r=>r.sec))].slice(0,3).map(sec=>{const g=SETS.find(x=>x.cat===sec);if(!g)return"";return g.items.slice(0,2).map(it=>`<div class="row"><div class="k" style="font-size:12px">${it.t}<small>${g.cat}</small></div><div class="v"><a href="${/^https?:/.test(it.src)?it.src:"#"}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">${/^https?:/.test(it.src)?"افتح ↗":"محلي"}</a></div></div>`).join("")}).join(""):""));
 }
 
 
