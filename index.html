@@ -457,7 +457,13 @@ const LIB=[
 ["نظام صوت: 5 كلمات بتستخدمها و5 ممنوعة، عشان النبرة تفضل واحدة","5+5","HubSpot"],
 ["دليل استخدام قصير 10 لـ 15 صفحة بيقول اتعمل إيه وممنوع إيه؛ الدليل الطويل محدش بيقراه","10–15pg","Frontify"],
 ["الخطوة الأولى تشخيص مش تصميم: جرد كل نقاط التلامس وقيم الاتساق قبل أي حكم","audit","Frontify"],
-["تدقيق كل 6 شهور، وقياس واحد: هل الناس بتعرفك من غير ما تشوف اسمك؟","6 mo","Frontify"]]},
+["تدقيق كل 6 شهور، وقياس واحد: هل الناس بتعرفك من غير ما تشوف اسمك؟","6 mo","Frontify"],
+
+["ΔE — عتبات فرق اللون: 1.0 أقل فرق العين تلاحظه، و2.3 هي العتبة المعدّلة (CIE76). وΔE في CIELAB هو المقاس المستخدم لتحديد سماحية ألوان CMYK المصمتة في الطباعة","ΔE 1.0 / 2.3","Color difference (CIE)"],
+["ألوان هويتك مقاسة بـCIEDE2000: النبيتي #3B0111 مقابل #4A0016 = ΔE 3.42 (مش هرمية — لون واحد تقريبًا) · الأوف وايت #FDFEFE مقابل #FFFFFF = 0.56 (نفس اللون) · الذهبي #C8913E مقابل #D4A85C = 6.81 (فرق واضح). يعني «نبيتي غامق» مش درجة تانية، هو نفس اللون","3.42 / 0.56 / 6.81","حساب CIEDE2000"],
+["سماحية لون البراند: ΔE ≤ 2 مقبول، وأكتر من 5 يبقى لون تاني — فمطبعة رجّعت فرق أكبر من 2 تترفض. وخد بالك: عتبة 2 شائعة مش إلزامية، وبعض المطابع بتقبل 3 — اتفق على الرقم في أمر الشغل قبل الطباعة","≤2 مقبول","حساب + عتبات CIE"],
+["الأصول المميزة: البراند بيتبني على 3–5 أصول (اسم، لوجو، لون، رمز أو شخصية، تاجلاين)، والاختبار إن الأصل يتعرف عليه من غير اللوجو. دي مدرسة Ehrenberg-Bass مش قانون — فيه براندات ناجحة بأصل واحد قوي","3–5 أصول","Ehrenberg-Bass · Romaniuk"],
+["دليل الهوية ورقة مواصفات مش مود بورد: مساحة حماية، أقل مقاس، قيم اللون بأربع صيغ (HEX/RGB/CMYK/Pantone)، الخطوط، وموضع اللوجو. اللي مش مكتوب في الورقة دي مش هيتم","5 بنود","NHS Identity Guidelines"]]},
 {t:"فكّ البوستر",r:[
 ["تباين الأبيض النقي قصاد الأسود المقفول، مش رمادي على رمادي","100%","ملاحظات تطبيق"],
 ["تلات طبقات عمق: خلفية، عنصر متوسط، وعنصر قدام. من غيرها التصميم بيبقى ملزوق","3 layers","ملاحظات تطبيق"],
@@ -616,7 +622,7 @@ function compute(){
 }
 
 /* ===== 5) المكتبة ===== */
-const UNOFF=["The Futur","Satori","Gareth David","Film Riot","Learn Color Grading","AAA Presets","Film Supply","LearnFree","Creative Bloq","Vox","Confetti","Jukebox","GraphiqVibe","StudioBinder","Ateneo","Adobe Color","freeCodeCamp","Pat Kay","HubSpot","Frontify","تقرير التايبوجرافي","تقرير حركة العين","ملاحظات تطبيق","قياس من ملف الخط","التطبيق","تفكيك بلاجن","دروس يوتيوب","محمد قيم","إعداد بيشتغل محمد قيم"];
+const UNOFF=["The Futur","Satori","Gareth David","Film Riot","Learn Color Grading","AAA Presets","Film Supply","LearnFree","Creative Bloq","Vox","Confetti","Jukebox","GraphiqVibe","StudioBinder","Ateneo","Adobe Color","freeCodeCamp","Pat Kay","HubSpot","Frontify","تقرير التايبوجرافي","تقرير حركة العين","ملاحظات تطبيق","قياس من ملف الخط","التطبيق","تفكيك بلاجن","دروس يوتيوب","حساب","محمد قيم","إعداد بيشتغل محمد قيم"];
 $("#lib").innerHTML=(()=>{let n=0;return LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length?g.r.length+" قاعدة":"فاضية"}</i></button><div class="body">`+
   (g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+
   ((g.srcs&&g.srcs.length)?`<span class="lbl" style="margin-top:8px">مصادر رسمية</span>`+g.srcs.map(x=>`<div class="row"><div class="k" style="font-size:11.5px">${x[0]}</div><div class="v"><a href="${x[1]}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">افتح ↗</a></div></div>`).join(""):"")+
@@ -1375,7 +1381,7 @@ const YT=[
   rules:[[22,"اختار الشبكة الأول"],[23,"كل الأحجام مضاعفات تباعد النص"],[24,"هامش 5٪–8٪ من العرض"],[8,"محاذاة على محور واحد"]]},
  {n:"٤) العنصر الرئيسي",src:[["My poster process","https://www.youtube.com/watch?v=2F-LuntBkEk"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"]],
   why:"الأول: Creating the illustration. التاني: Adding The Key Element. الاتنين عنصر واحد بيشيل التصميم.",
-  rules:[[62,"تلات طبقات عمق: خلفية، متوسط، قدام"],[63,"الدائرة كأداة تركيز"],[45,"مسار واحد مقصود للعين"]]},
+  rules:[[67,"تلات طبقات عمق: خلفية، متوسط، قدام"],[68,"الدائرة كأداة تركيز"],[45,"مسار واحد مقصود للعين"]]},
  {n:"٥) الألوان والتنكستشر والبلند",src:[["My poster process","https://www.youtube.com/watch?v=2F-LuntBkEk"],["The ONLY Graphic Design Process","https://www.youtube.com/watch?v=qpBiB_hyna4"]],
   why:"الأول: Applying textures and colors. التاني: Colour Palettes ثم Lighting Effects ثم Blend Modes.",
   rules:[[50,"توزيع 60/30/10"],[51,"نزّل التشبع 10٪–20٪ قبل الاستخدام"],[54,"سيب لون محايد للتنفس"],[32,"التشبع بيتظبط مش بيتفتح على الآخر"]]},
