@@ -2018,7 +2018,7 @@ function sheetPDF(opt){
   let y=200;
   if(opt.img){
     try{
-      const maxH=430;
+      const maxH=380;
       const ar=opt.img.naturalWidth/opt.img.naturalHeight;
       let ih=maxH, iw=ih*ar;
       if(iw>maxW){iw=maxW;ih=iw/ar;}
@@ -2032,17 +2032,15 @@ function sheetPDF(opt){
     head("المواصفات");
     (opt.rows||[]).slice(0,6).forEach(r=>{
       const label=String(r[0]), val=String(r[1]);
-      const lw=290;
-      const vlines=wrap(val, "19px Cairo, sans-serif", maxW-lw-24).slice(0,3);
-      const rowH=Math.max(34, vlines.length*26+8);
-      c.textAlign="right"; c.fillStyle="#7A5A5F"; c.font="19px Cairo, sans-serif";
-      wrap(label, "19px Cairo, sans-serif", lw).slice(0,2).forEach((l,i)=>c.fillText(l, W-M, y+i*24));
-      c.textAlign="left"; c.fillStyle="#3B0111"; try{c.direction="ltr";}catch(e){}
-      vlines.forEach((l,i)=>c.fillText(l, M, y+i*24));
       try{c.direction="rtl";}catch(e){}
-      y+=rowH;
+      c.textAlign="right"; c.fillStyle="#7A5A5F"; c.font="17px Cairo, sans-serif";
+      c.fillText(label, W-M, y); y+=23;
+      c.fillStyle="#3B0111"; c.font="17px Cairo, sans-serif";
+      const vlines=wrap(val, "17px Cairo, sans-serif", maxW).slice(0,2);
+      vlines.forEach(l=>{c.fillText(l, W-M, y); y+=23;});
+      y+=9;
     });
-    y+=14;
+    y+=6;
   }
   const cols=[...new Set((opt.colors||[]).map(x=>String(x).toUpperCase()).filter(x=>/^#[0-9A-F]{6}$/.test(x)))].slice(0,6);
   if(cols.length){
@@ -2073,9 +2071,10 @@ function sheetPDF(opt){
   if((opt.steps||[]).length){
     if(y < H-120){
       y+=18; head("خطوات فوتوشوب");
+      try{c.direction="rtl";}catch(e){}
       c.font="17px Cairo, sans-serif"; c.fillStyle="#3B0111"; c.textAlign="right";
       opt.steps.slice(0,6).forEach((t,i)=>{
-        const ls=wrap(arNum(i+1)+") "+iso(t), "17px Cairo, sans-serif", maxW);
+        const ls=wrap("\u202B"+arNum(i+1)+") "+iso(t)+"\u202C", "17px Cairo, sans-serif", maxW);
         if(y+ls.length*24 > H-90) return;
         ls.forEach(l=>{c.fillText(l, W-M, y); y+=24;});
         y+=4;
