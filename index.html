@@ -439,7 +439,9 @@ const LIB=[
 ["مقاسات: تصميمات المدرسين ٢٠٠٠×٢٥٠٠، الثمنيل 16:9، شهادة A4 عرضي، واشتغل RGB وحوّل CMYK + Flatten قبل التسليم","2000×2500","محمد قيم · <a href='https://www.youtube.com/watch?v=Z74P_9seSQQ' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٢ — شهادة تقدير A4 ↗</a>"],
 ["ريتاتش كامرا رو: تكستشر +١٠، كلاريتي، شاربن، نويز ريدكشن، فينيت، وإرجاع تفاصيل البشرة ببراش ماسك فلو ٢٢٪","+10 / 22%","<span class='kind r'>إعداد بيشتغل</span> محمد قيم · <a href='https://www.youtube.com/watch?v=eZtfuwVwdv4' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٦ — الثمنيل للمدرسين ↗</a>"],
 ["تنضيف حواف القص: Filter > Other > Minimum ٣ بكسل","3px","<span class='kind r'>إعداد بيشتغل</span> محمد قيم · <a href='https://www.youtube.com/watch?v=-p6uoYkRxLo' target='_blank' rel='noopener' style='color:var(--gold2)'>المحاضرة ٣ — تصاميم الأحداث السياسية ↗</a>"]
-]}
+]},
+{t:"الدمج",note:"قسم مخصص لقواعد الدمج: إزاي طبقتين يندمجوا (Blend Modes، Clipping Mask، الأوباسيتي) وإمتى الدمج يبان طبيعي وإمتى يبوّظ الصورة. القواعد هتنزل هنا من التعلم الذاتي — مفيش حاجة مكتوبة من عندي.",r:[]},
+{t:"الريتاتش وأنواعه",note:"قسم الريتاتش: تنضيف البشرة، إزالة الشوائب، الفرق بين الريتاتش الكامل والتنعيم، وريتاتش المنتجات والكامرا رو. القواعد هتنزل هنا من التعلم الذاتي.",r:[]}
 ];
 
 /* ===== 3) قائمة التحقق والغلطات ===== */
@@ -543,8 +545,10 @@ function compute(){
 }
 
 /* ===== 5) المكتبة ===== */
-$("#lib").innerHTML=(()=>{let n=0;return LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length} قاعدة</i></button><div class="body">`+
-  g.r.map(r=>{n++;return `<div class="rule"><p><span class="num">${n}</span> ${r[0]} <span class="num">${r[1]}</span></p><span class="src">${r[2]}</span></div>`}).join("")+`</div></div>`).join("")})();
+$("#lib").innerHTML=(()=>{let n=0;return LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length?g.r.length+" قاعدة":"فاضية"}</i></button><div class="body">`+
+  (g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+
+  g.r.map(r=>{n++;return `<div class="rule"><p><span class="num">${n}</span> ${r[0]} <span class="num">${r[1]}</span></p><span class="src">${r[2]}</span></div>`}).join("")+
+  (g.r.length?"":`<p class="note">لسه فاضي — القواعد هتنزل هنا أول ما تيجي من التعلم الذاتي.</p>`)+`</div></div>`).join("")})();
 $$("#lib .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
 
 /* ===== 6) قائمة التحقق ===== */
