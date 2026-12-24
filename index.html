@@ -1982,6 +1982,23 @@ function pdfBuild(jpeg, w, h){
   parts.forEach(b=>{out.set(b,o);o+=b.length;});
   return out;
 }
+function arNum(n){return String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);}
+function iso(s){return String(s).replace(/[A-Za-z0-9#][A-Za-z0-9#.,:%\/\u00d7+\u00b0-]*/g,m=>"\u2066"+m+"\u2069");}
+function stepsFor(it){
+  const out=[]; const sz=String(it.size||"").split("\u00d7");
+  if(sz.length===2) out.push("ملف جديد "+sz[0]+"\u00d7"+sz[1]+"px \u00b7 RGB \u00b7 72ppi للشاشة / 300ppi للطبع");
+  const bg=bgOf(it); if(bg) out.push("طبقة Solid Color "+bg+" كخلفية على الكادر كله");
+  (it.facts||[]).forEach(f=>{
+    const L=String(f[0]), V=String(f[1]);
+    if(/التباين/.test(L)) out.push("اختبر تباين النص: "+V+" (قاعدة ٦٧)");
+    else if(/المساحة/.test(L)) out.push("سيب مساحة فاضية "+V+" بنفس نسبة المرجع");
+    else if(/أجزاء/.test(L)) out.push("قسّم التكوين: "+V);
+    else if(/الزاوية/.test(L)) out.push("وزّع العناصر على زاوية "+V);
+  });
+  out.push("صدّر: PNG للشاشة \u00b7 CMYK + 300dpi + Flatten للطبع (قاعدة ٣٩)");
+  return out.slice(0,6);
+}
+
 function sheetPDF(opt){
   const W=1240,H=1754,M=60,maxW=W-2*M;
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
@@ -2053,6 +2070,18 @@ function sheetPDF(opt){
       y+=6;
     }
   }
+  if((opt.steps||[]).length){
+    if(y < H-260){
+      head("خطوات فوتوشوب");
+      c.font="18px Cairo, sans-serif"; c.fillStyle="#3B0111"; c.textAlign="right";
+      opt.steps.slice(0,6).forEach((t,i)=>{
+        const ls=wrap(arNum(i+1)+") "+iso(t), "18px Cairo, sans-serif", maxW);
+        if(y+ls.length*26 > H-90) return;
+        ls.forEach(l=>{c.fillText(l, W-M, y); y+=26;});
+        y+=6;
+      });
+    }
+  }
   c.textAlign="center"; c.fillStyle="#C8913E"; c.font="17px Cairo, sans-serif";
   c.fillText("الدستور · كل رقم مربوط بقاعدة · "+new Date().toLocaleDateString("ar-EG"), W/2, H-40);
   const url=cv.toDataURL("image/jpeg",0.9);
@@ -2077,7 +2106,7 @@ function sheetFromRef(catName, idx){
     sheetPDF({title:catName+" · "+it.t, img:img,
       rows:(it.facts||[]).map(f=>[f[0],f[1]]).concat([["المصدر",it.src||"—"],["المقاس",it.size||"—"]]),
       colors:(it.facts||[]).map(f=>String(f[1]).match(/#[0-9A-Fa-f]{6}/g)||[]).flat().slice(0,6).map(x=>x.toUpperCase()),
-      lines:(it.obs||[]).map(o=>o[0])});
+      lines:(it.obs||[]).map(o=>o[0]), steps:stepsFor(it)});
   };
   const im=new Image(); im.crossOrigin="anonymous";
   im.onload=()=>go(im); im.onerror=()=>go(null);
@@ -2089,7 +2118,8 @@ function sheetFromBrief(){
   const go=(img)=>sheetPDF({title:genCat+" · "+(it.t||"بريف"), img:img,
     rows:[["المقاس",genSize],["الخط",curFont],["الوضع",(MODES[curMode]||{}).name||""]],
     colors:((it.facts||[]).map(f=>String(f[1]).match(/#[0-9A-Fa-f]{6}/g)||[]).flat()).slice(0,6).map(x=>x.toUpperCase()),
-    lines:txt.filter(l=>l.trim()).slice(0,14)});
+    lines:txt.filter(l=>l.trim()).slice(0,14),
+    steps:txt.filter(l=>/^\s*[0-9]+\s*\)/.test(l)).map(l=>l.replace(/^\s*[0-9]+\s*\)\s*/,"")).slice(0,6)});
   const im=new Image(); im.crossOrigin="anonymous";
   im.onload=()=>go(im); im.onerror=()=>go(null);
   im.src=it.img||"";
