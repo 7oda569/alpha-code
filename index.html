@@ -2019,7 +2019,7 @@ function sheetPDF(opt){
   let y=200;
   if(opt.img){
     try{
-      const maxH=520;
+      const maxH=470;
       const ar=opt.img.naturalWidth/opt.img.naturalHeight;
       let ih=maxH, iw=ih*ar;
       if(iw>maxW){iw=maxW;ih=iw/ar;}
@@ -2060,25 +2060,26 @@ function sheetPDF(opt){
     });
     y+=156;
   }
+  const reserve=(opt.steps||[]).length?200:0;
   if((opt.lines||[]).length){
     head("التفكيك");
-    c.font="18px Cairo, sans-serif"; c.fillStyle="#4A0016"; c.textAlign="right";
+    c.font="17px Cairo, sans-serif"; c.fillStyle="#4A0016"; c.textAlign="right";
     for(const t of opt.lines){
       const ls=wrap("• "+t, "18px Cairo, sans-serif", maxW);
-      if(y+ls.length*26 > H-80) break;
-      ls.forEach(l=>{c.fillText(l, W-M, y); y+=26;});
+      if(y+ls.length*24 > H-80-reserve) break;
+      ls.forEach(l=>{c.fillText(l, W-M, y); y+=24;});
       y+=6;
     }
   }
   if((opt.steps||[]).length){
-    if(y < H-260){
+    if(y < H-120){
       head("خطوات فوتوشوب");
-      c.font="18px Cairo, sans-serif"; c.fillStyle="#3B0111"; c.textAlign="right";
+      c.font="17px Cairo, sans-serif"; c.fillStyle="#3B0111"; c.textAlign="right";
       opt.steps.slice(0,6).forEach((t,i)=>{
-        const ls=wrap(arNum(i+1)+") "+iso(t), "18px Cairo, sans-serif", maxW);
-        if(y+ls.length*26 > H-90) return;
-        ls.forEach(l=>{c.fillText(l, W-M, y); y+=26;});
-        y+=6;
+        const ls=wrap(arNum(i+1)+") "+iso(t), "17px Cairo, sans-serif", maxW);
+        if(y+ls.length*24 > H-90) return;
+        ls.forEach(l=>{c.fillText(l, W-M, y); y+=24;});
+        y+=4;
       });
     }
   }
