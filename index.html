@@ -1990,13 +1990,12 @@ function stepsFor(it){
   const bg=bgOf(it); if(bg) out.push("طبقة Solid Color "+bg+" كخلفية على الكادر كله");
   (it.facts||[]).forEach(f=>{
     const L=String(f[0]), V=String(f[1]);
-    if(/التباين/.test(L)) out.push("اختبر تباين النص: "+V+" (قاعدة ٦٧)");
+    if(/تباين/.test(L)) out.push("اختبر تباين النص: "+V+" (قاعدة ٦٧)");
     else if(/المساحة/.test(L)) out.push("سيب مساحة فاضية "+V+" بنفس نسبة المرجع");
     else if(/أجزاء/.test(L)) out.push("قسّم التكوين: "+V);
     else if(/الزاوية/.test(L)) out.push("وزّع العناصر على زاوية "+V);
   });
-  out.push("صدّر: PNG للشاشة \u00b7 CMYK + 300dpi + Flatten للطبع (قاعدة ٣٩)");
-  return out.slice(0,6);
+  return out.slice(0,5).concat(["صدّر: PNG للشاشة \u00b7 CMYK + 300dpi + Flatten للطبع (قاعدة ٣٩)"]);
 }
 
 function sheetPDF(opt){
@@ -2019,7 +2018,7 @@ function sheetPDF(opt){
   let y=200;
   if(opt.img){
     try{
-      const maxH=470;
+      const maxH=430;
       const ar=opt.img.naturalWidth/opt.img.naturalHeight;
       let ih=maxH, iw=ih*ar;
       if(iw>maxW){iw=maxW;ih=iw/ar;}
@@ -2031,7 +2030,7 @@ function sheetPDF(opt){
   const head=(t)=>{c.textAlign="right"; c.fillStyle="#3B0111"; c.font="bold 25px Cairo, sans-serif"; c.fillText(t, W-M, y); y+=36;};
   if((opt.rows||[]).length){
     head("المواصفات");
-    (opt.rows||[]).slice(0,7).forEach(r=>{
+    (opt.rows||[]).slice(0,6).forEach(r=>{
       const label=String(r[0]), val=String(r[1]);
       const lw=290;
       const vlines=wrap(val, "19px Cairo, sans-serif", maxW-lw-24).slice(0,3);
@@ -2060,7 +2059,7 @@ function sheetPDF(opt){
     });
     y+=156;
   }
-  const reserve=(opt.steps||[]).length?200:0;
+  const reserve=(opt.steps||[]).length?235:0;
   if((opt.lines||[]).length){
     head("التفكيك");
     c.font="17px Cairo, sans-serif"; c.fillStyle="#4A0016"; c.textAlign="right";
@@ -2073,7 +2072,7 @@ function sheetPDF(opt){
   }
   if((opt.steps||[]).length){
     if(y < H-120){
-      head("خطوات فوتوشوب");
+      y+=18; head("خطوات فوتوشوب");
       c.font="17px Cairo, sans-serif"; c.fillStyle="#3B0111"; c.textAlign="right";
       opt.steps.slice(0,6).forEach((t,i)=>{
         const ls=wrap(arNum(i+1)+") "+iso(t), "17px Cairo, sans-serif", maxW);
