@@ -1983,61 +1983,73 @@ function pdfBuild(jpeg, w, h){
   return out;
 }
 function sheetPDF(opt){
-  const W=1240,H=1754;
+  const W=1240,H=1754,M=60,maxW=W-2*M;
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
   const c=cv.getContext("2d");
+  const wrap=(txt,font,w)=>{
+    c.font=font;
+    const words=String(txt).split(/\s+/); const lines=[]; let line="";
+    words.forEach(wd=>{const t=line?line+" "+wd:wd; if(c.measureText(t).width>w&&line){lines.push(line);line=wd;}else{line=t;}});
+    if(line)lines.push(line); return lines;
+  };
   c.fillStyle="#FDFEFE"; c.fillRect(0,0,W,H);
   c.fillStyle="#3B0111"; c.fillRect(0,0,W,150);
-  c.fillStyle="#C8913E"; c.font="bold 46px Cairo, sans-serif"; c.textAlign="right";
-  c.fillText("الدستور — شيت تصميم", W-60, 78);
-  c.fillStyle="#E3B978"; c.font="24px Cairo, sans-serif";
-  c.fillText(String(opt.title||"").slice(0,60), W-60, 120);
-  let y=190;
+  c.textAlign="right"; c.fillStyle="#C8913E"; c.font="bold 44px Cairo, sans-serif";
+  c.fillText("الدستور — شيت تصميم", W-M, 76);
+  c.fillStyle="#E3B978"; c.font="22px Cairo, sans-serif";
+  wrap(opt.title||"", "22px Cairo, sans-serif", maxW).slice(0,2).forEach((l,i)=>c.fillText(l, W-M, 116+i*26));
+  let y=200;
   if(opt.img){
     try{
-      const maxW=W-120, maxH=760;
+      const maxH=520;
       const ar=opt.img.naturalWidth/opt.img.naturalHeight;
-      let iw=maxW, ih=iw/ar;
-      if(ih>maxH){ih=maxH;iw=ih*ar;}
-      c.drawImage(opt.img, W-60-iw, y, iw, ih);
-      y+=ih+30;
+      let ih=maxH, iw=ih*ar;
+      if(iw>maxW){iw=maxW;ih=iw/ar;}
+      c.drawImage(opt.img, W-M-iw, y, iw, ih);
+      c.strokeStyle="#E3DCD6"; c.strokeRect(W-M-iw, y, iw, ih);
+      y+=ih+40;
     }catch(e){}
   }
-  c.textAlign="right"; c.fillStyle="#3B0111"; c.font="bold 26px Cairo, sans-serif";
-  c.fillText("المواصفات", W-60, y+10); y+=34;
-  c.font="20px Cairo, sans-serif";
-  (opt.rows||[]).forEach(r=>{
-    if(y>H-260)return;
-    c.fillStyle="#7A5A5F"; c.textAlign="right"; c.fillText(String(r[0]), W-60, y);
-    c.fillStyle="#3B0111"; c.textAlign="left"; c.fillText(String(r[1]).slice(0,60), 60, y);
-    y+=32;
-  });
-  if((opt.colors||[]).length){
-    y+=10; c.textAlign="right"; c.fillStyle="#3B0111"; c.font="bold 26px Cairo, sans-serif";
-    c.fillText("الألوان", W-60, y); y+=24;
-    let x=W-60;
-    opt.colors.slice(0,6).forEach(col=>{
-      x-=170;
-      c.fillStyle=col; c.fillRect(x,y,150,90);
-      c.strokeStyle="#DDD"; c.strokeRect(x,y,150,90);
-      c.fillStyle="#3B0111"; c.font="18px monospace"; c.textAlign="center"; c.fillText(col, x+75, y+120);
+  const head=(t)=>{c.textAlign="right"; c.fillStyle="#3B0111"; c.font="bold 25px Cairo, sans-serif"; c.fillText(t, W-M, y); y+=36;};
+  if((opt.rows||[]).length){
+    head("المواصفات");
+    (opt.rows||[]).slice(0,7).forEach(r=>{
+      const label=String(r[0]), val=String(r[1]);
+      const lw=290;
+      const vlines=wrap(val, "19px Cairo, sans-serif", maxW-lw-24).slice(0,3);
+      const rowH=Math.max(34, vlines.length*26+8);
+      c.textAlign="right"; c.fillStyle="#7A5A5F"; c.font="19px Cairo, sans-serif";
+      wrap(label, "19px Cairo, sans-serif", lw).slice(0,2).forEach((l,i)=>c.fillText(l, W-M, y+i*24));
+      c.textAlign="left"; c.fillStyle="#3B0111";
+      vlines.forEach((l,i)=>c.fillText(l, M, y+i*24));
+      y+=rowH;
+    });
+    y+=14;
+  }
+  const cols=[...new Set((opt.colors||[]).map(x=>String(x).toUpperCase()).filter(x=>/^#[0-9A-F]{6}$/.test(x)))].slice(0,6);
+  if(cols.length){
+    head("الألوان");
+    const gap=14, sw=(maxW-gap*(cols.length-1))/cols.length;
+    cols.forEach((col,i)=>{
+      const x=W-M-sw-i*(sw+gap);
+      c.fillStyle=col; c.fillRect(x,y,sw,78);
+      c.strokeStyle="#D8D0CA"; c.strokeRect(x,y,sw,78);
+      c.fillStyle="#3B0111"; c.font="17px monospace"; c.textAlign="center"; c.fillText(col, x+sw/2, y+102);
       c.textAlign="right";
     });
-    y+=150;
+    y+=132;
   }
   if((opt.lines||[]).length){
-    c.fillStyle="#3B0111"; c.font="bold 26px Cairo, sans-serif"; c.textAlign="right";
-    c.fillText("التفكيك", W-60, y); y+=34;
-    c.font="18px Cairo, sans-serif"; c.fillStyle="#4A0016";
-    opt.lines.slice(0,8).forEach((t,i)=>{
-      if(y>H-90)return;
-      const s=String(t); const words=s.split(" "); let line=""; const maxW=W-140;
-      words.forEach(wd=>{const test=line?line+" "+wd:wd; if(c.measureText(test).width>maxW){c.fillText(line,W-60,y);y+=26;line=wd;}else line=test;});
-      if(line){c.fillText(line,W-60,y);y+=26;}
-      y+=4;
-    });
+    head("التفكيك");
+    c.font="18px Cairo, sans-serif"; c.fillStyle="#4A0016"; c.textAlign="right";
+    for(const t of opt.lines){
+      const ls=wrap("• "+t, "18px Cairo, sans-serif", maxW);
+      if(y+ls.length*26 > H-80) break;
+      ls.forEach(l=>{c.fillText(l, W-M, y); y+=26;});
+      y+=6;
+    }
   }
-  c.fillStyle="#C8913E"; c.font="18px Cairo, sans-serif"; c.textAlign="center";
+  c.textAlign="center"; c.fillStyle="#C8913E"; c.font="17px Cairo, sans-serif";
   c.fillText("الدستور · كل رقم مربوط بقاعدة · "+new Date().toLocaleDateString("ar-EG"), W/2, H-40);
   const url=cv.toDataURL("image/jpeg",0.9);
   const bin=atob(url.split(",")[1]);
@@ -2051,7 +2063,9 @@ function sheetPDF(opt){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast("اتصدّر الشيت PDF");
+  return cv;
 }
+
 function sheetFromRef(catName, idx){
   const g=SETS.find(x=>x.cat===catName); if(!g)return;
   const it=g.items[idx]; if(!it)return;
