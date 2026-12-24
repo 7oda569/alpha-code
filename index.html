@@ -146,6 +146,17 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 <section id="s-lib">
   <h2><span class="n">القسم ٢</span>المكتبة</h2>
   <p class="lead">كل قاعدة بجملتها ورقمها ومصدرها. القواعد اللي مصدرها مدونة أو يوتيوب أو ملاحظة تطبيق عليها بادج <span class="kind u">مصدر غير رسمي</span> — المصادر الأصلية بس (WCAG، W3C، ITU-R، GS1، Meta، Butterick، NN/g) هي اللي من غير بادج.</p>
+  <div class="card" id="srchBox">
+    <span class="lbl">بحث في المكتبة والمجاميع</span>
+    <input id="srchQ" type="search" placeholder="كلمة… أو رقم قاعدة (زي 24)">
+    <select id="srchSec"></select>
+    <div class="chips" id="srchSrc">
+      <button class="chip on" data-s="all">الكل</button>
+      <button class="chip" data-s="off">مصادر رسمية بس</button>
+      <button class="chip" data-s="uno">مصدر غير رسمي بس</button>
+    </div>
+    <div id="srchOut"></div>
+  </div>
   <div id="lib"></div>
 </section>
 
@@ -1847,7 +1858,7 @@ function distInit(){
   const w=$("#dstW"), h=$("#dstH");
   w.oninput=calc; h.oninput=calc;
   fmt.onchange=()=>{const f=DIST[+fmt.value]; w.value=f[1]; h.value=f[2]; calc();};
-  const f0=DIST[3]; w.value=f0[1]; h.value=f0[2];
+  fmt.value="3"; const f0=DIST[3]; w.value=f0[1]; h.value=f0[2];
   calc();
 }
 function distCalc(){
@@ -1870,11 +1881,62 @@ function distCalc(){
    `<p class="note">القاعدة: العين بتحل تفصيلة بحجم قوس دقيقة واحدة، فكل ما المسافة تزيد الـppi المطلوب يقل. الأرقام دي حساب مش توصية مصنع — لو المطبعة قالت رقم مختلف، اتباع المطبعة.</p>`;
 }
 
+
+/* ===== ١٤) بحث في المكتبة والمجاميع ===== */
+const SRCH={q:"",sec:"",src:"all"};
+function srchInit(){
+  const box=$("#srchBox"); if(!box||box.dataset.wired)return; box.dataset.wired="1";
+  const secs=["",...LIB.map(g=>g.t)];
+  $("#srchSec").innerHTML=secs.map(s=>`<option value="${s}">${s||"كل الأقسام"}</option>`).join("");
+  $("#srchQ").oninput=()=>{SRCH.q=$("#srchQ").value.trim();srchRender();};
+  $("#srchSec").onchange=()=>{SRCH.sec=$("#srchSec").value;srchRender();};
+  $$("#srchSrc .chip").forEach(b=>b.onclick=()=>{SRCH.src=b.dataset.s;$$("#srchSrc .chip").forEach(x=>x.classList.toggle("on",x===b));srchRender();});
+  srchRender();
+}
+function srchRender(){
+  const box=$("#srchOut"); if(!box)return;
+  const q=SRCH.q.toLowerCase();
+  const rules=[]; let n=0;
+  LIB.forEach(g=>g.r.forEach(r=>{
+    n++;
+    const src=String(r[2]).replace(/<[^>]*>/g,"").trim();
+    const unoff=UNOFF.some(u=>src.startsWith(u));
+    rules.push({n:n,sec:g.t,text:String(r[0]),code:String(r[1]),src:src,unoff:unoff});
+  }));
+  const refs=[];
+  SETS.forEach(g=>g.items.forEach(it=>refs.push({cat:g.cat,t:it.t,src:it.src,img:it.img,facts:(it.facts||[]).map(f=>f[0]+": "+f[1]).join(" · "),obs:(it.obs||[]).map(o=>o[0]).join(" · ")})));
+  const isNum=/^\d{1,3}$/.test(q);
+  const okRule=r=>{
+    if(SRCH.sec&&r.sec!==SRCH.sec)return false;
+    if(SRCH.src==="off"&&r.unoff)return false;
+    if(SRCH.src==="uno"&&!r.unoff)return false;
+    if(!q)return true;
+    if(isNum)return String(r.n)===q;
+    return (r.text+" "+r.src+" "+r.sec+" "+r.code).toLowerCase().includes(q);
+  };
+  const okRef=x=>{
+    if(SRCH.sec&&x.cat!==SRCH.sec)return false;
+    if(isNum)return false;
+    if(!q)return SRCH.sec?true:false;
+    return (x.t+" "+x.facts+" "+x.obs+" "+x.cat).toLowerCase().includes(q);
+  };
+  const R=rules.filter(okRule).slice(0,30);
+  const F=refs.filter(okRef).slice(0,12);
+  const total=rules.filter(okRule).length, totalF=refs.filter(okRef).length;
+  if(!q&&!SRCH.sec){box.innerHTML='<p class="note">اكتب كلمة أو رقم قاعدة — أو اختار قسم.</p>';return;}
+  box.innerHTML=
+    `<span class="lbl">قواعد (${total})</span>`+
+    (R.length?R.map(r=>`<div class="rule"><p><span class="num">${r.n}</span> ${r.text} <span class="num">${r.code}</span></p><span class="src">${r.sec} · ${r.src}${r.unoff?' <span class="kind u">مصدر غير رسمي</span>':''}</span></div>`).join(""):'<p class="note">مفيش قاعدة بالكلمة دي.</p>')+
+    (total>30?'<p class="note">معروض أول ٣٠ — ضيّق البحث.</p>':"")+
+    `<span class="lbl" style="margin-top:12px">مراجع (${totalF})</span>`+
+    (F.length?F.map(x=>`<div class="row"><div class="k" style="font-size:12px">${x.t}<small>${x.cat}${x.facts?" · "+x.facts.slice(0,90):""}</small></div><div class="v"><a href="${/^https?:/.test(x.src)?x.src:"#"}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">${/^https?:/.test(x.src)?"افتح ↗":"محلي"}</a></div></div>`).join(""):'<p class="note">مفيش مرجع بالكلمة دي.</p>');
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
   $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit();
+  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit(); if(t==="lib")srchInit();
   const nb=$$(".nav button").find(b=>b.dataset.t===t); if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
 }
@@ -1883,7 +1945,7 @@ $("#size").onchange=()=>{set(S.size,$("#size").value);compute();};
 curType=get(S.type,"poster"); if(!TYPES[curType])curType="poster";
 const _hp=(location.hash||"").replace("#","").split("/").filter(Boolean);
 curMode=_hp[1]&&MODES[_hp[1]]?_hp[1]:get(S.mode,"editorial"); if(!MODES[curMode])curMode="editorial";
-curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true); renderGen(); ckInit(); distInit();
+curFont=get(S.font,"Cairo"); if(!FONTLEAD[curFont])curFont="Cairo"; renderTypes(); renderSizes(); renderModes(); renderFontSel(); curPeople=+(get("dastour.people","1"))||1; if(!PEOPLE[curPeople])curPeople=1; renderPeople(); compute(); renderChk(); renderFund(); renderLib(); renderCats(); genPrompt(true); renderGen(); ckInit(); distInit(); srchInit();
 const fI=document.getElementById("fImg");
 if(fI)fI.onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();
  im.onload=()=>{window.__scanImg=im;try{const r=scanImage(im);SCAN.img=im;SCAN.rep=r;SCAN.text="";renderScan(r);renderElems();renderFonts();}catch(err){document.getElementById("scanOut").innerHTML='<div class="card"><p class="note">مقدرتش أقرا الصورة: '+err.message+'</p></div>';}URL.revokeObjectURL(u);};
