@@ -1701,16 +1701,35 @@ function ckRun(){
     }
     return k?{r:sR/k,g:sG/k,b:sB/k}:null;
   };
-  const scored=text.map(c=>{
-    const bg=ringBg(c); if(!bg)return null;
-    const a=ckHex(c.r,c.g,c.b), b=ckHex(bg.r,bg.g,bg.b);
-    return {c,a,b,ratio:ratio(a,b)};
-  }).filter(Boolean);
-  // ٦) أصغر نص: أصغر ارتفاع بيتكرر مرتين على الأقل
-  const byH=new Map();
-  text.forEach(c=>{const h=c.maxy-c.miny+1;byH.set(h,(byH.get(h)||0)+1)});
-  let smallH=0;
-  [...byH.entries()].sort((a,b)=>a[0]-b[0]).forEach(([h,cnt])=>{if(!smallH&&cnt>=2)smallH=h});
+  const scored=[];
+  const lines=[];
+  {
+    const byHh=new Map();
+    text.forEach(c=>{const h=c.maxy-c.miny+1; if(!byHh.has(h))byHh.set(h,[]); byHh.get(h).push(c)});
+    byHh.forEach((list,h)=>{
+      const clusters=[];
+      list.forEach(c=>{
+        const cy=(c.miny+c.maxy)/2;
+        let cl=clusters.find(k=>Math.abs(k.cy-cy)<=h*0.5);
+        if(!cl){cl={cy:cy,items:[]};clusters.push(cl)}
+        cl.items.push(c);
+      });
+      clusters.forEach(cl=>{
+        if(cl.items.length<3)return;
+        let mnx=1e9,mxx=0; cl.items.forEach(c=>{if(c.minx<mnx)mnx=c.minx;if(c.maxx>mxx)mxx=c.maxx});
+        if(mxx-mnx<W*0.06)return;
+        lines.push({h:h,items:cl.items});
+      });
+    });
+  }
+  lines.forEach(l=>{
+    l.items.slice(0,3).forEach(c=>{
+      const bg=ringBg(c); if(!bg)return;
+      const a=ckHex(c.r,c.g,c.b), b=ckHex(bg.r,bg.g,bg.b);
+      scored.push({c:c,a:a,b:b,ratio:ratio(a,b)});
+    });
+  });
+  const smallH=lines.length?Math.min.apply(null,lines.map(l=>l.h)):0;
   const scale=1/sc;
   const pxOrig=smallH?smallH*scale:0;
   const pt=pxOrig?pxOrig/CK.ppi*72:0;
@@ -1723,7 +1742,7 @@ function ckRun(){
     const c=w2.c; c2.strokeStyle="#FFD24A"; c2.strokeRect(c.minx-3,c.miny-3,(c.maxx-c.minx)+6,(c.maxy-c.miny)+6);
     c2.fillStyle="#FFD24A"; c2.fillText(String(i+1),c.minx-2,c.miny-6);
   });
-  CK.last={pal,colorCount,domCount,mt,mb,ml,mr,empty,pxOrig,pt,worst,sc,text:scored.length};
+  CK.last={pal,colorCount,domCount,mt,mb,ml,mr,empty,pxOrig,pt,worst,sc,text:scored.length,lines:lines.length};
   // ٨) الأخطاء
   const errs=[];
   worst.forEach((w2,i)=>{
@@ -1731,7 +1750,7 @@ function ckRun(){
   });
   const mPct=x=>x/W*100;
   [["فوق",mt],["تحت",mb],["شمال",ml],["يمين",mr]].forEach(([k,v])=>{
-    if(mPct(v)<5)errs.push(["الهامش "+k+" "+mPct(v).toFixed(1)+"٪ من العرض ("+Math.round(v*scale)+"px) — "+(v===0?"الصمغ في الحافة، يا إما bleed مقصود يا إما محتاج هامش":"أقل من 5٪"),"24"]);
+    if(mPct(v)<5)errs.push(["الهامش "+k+" "+mPct(v).toFixed(1)+"٪ من العرض ("+Math.round(v*scale)+"px) — "+(v===0?"التصميم واصل للحافة (bleed)؛ قاعدة 24 بتتكلم عن هامش النص مش عن الصورة":"أقل من 5٪"),"24"]);
   });
   if(pt&&pt<10)errs.push(["أصغر نص "+pt.toFixed(1)+" نقطة عند "+CK.ppi+"ppi ("+Math.round(pxOrig)+"px) — "+(pt<9?"تحت 9":"تحت 10"),"1"]);
   if(domCount>6)errs.push(["الألوان المسيطرة "+domCount+" — أكتر من 6، التوزيع بيتوه (المقاس كله "+colorCount+" لون)","49"]);
@@ -1742,7 +1761,7 @@ function ckRun(){
     ["المساحة الفاضية",empty.toFixed(1)+"٪"],
     ["الألوان المسيطرة (≥1٪)",domCount+" من "+colorCount+" لون مقاس"],
     ["أصغر نص مقاس",pxOrig?Math.round(pxOrig)+"px · "+pt.toFixed(1)+" نقطة عند "+CK.ppi+"ppi":"محتاج عينك"],
-    ["نقاط تباين اتقاست",scored.length+" نقطة"],
+    ["أسطر نص اتلقطت",lines.length+" سطر · "+scored.length+" نقطة تباين"],
     ["أضعف تباين",worst.length?worst[0].ratio.toFixed(2)+":1 ("+worst[0].a+" على "+worst[0].b+")":"محتاج عينك"]
   ];
   const box=$("#ckOut");
