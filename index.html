@@ -1742,12 +1742,35 @@ function ckRun(){
     const c=w2.c; c2.strokeStyle="#FFD24A"; c2.strokeRect(c.minx-3,c.miny-3,(c.maxx-c.minx)+6,(c.maxy-c.miny)+6);
     c2.fillStyle="#FFD24A"; c2.fillText(String(i+1),c.minx-2,c.miny-6);
   });
+  (CK.pairs||[]).forEach((pr,i)=>{
+    c2.fillStyle="#7BD9AC"; c2.beginPath(); c2.arc(pr.x,pr.y,Math.max(5,W/180),0,7); c2.fill();
+    c2.fillStyle="#08210F"; c2.fillText(String(i+1),pr.x-3,pr.y+4);
+  });
+  cv2.style.cursor="crosshair";
+  cv2.onclick=e=>{
+    const rect=cv2.getBoundingClientRect();
+    const x=Math.round((e.clientX-rect.left)/rect.width*W), y=Math.round((e.clientY-rect.top)/rect.height*H);
+    if(x<0||y<0||x>=W||y>=H)return;
+    const o=(y*W+x)*4; const hex=ckHex(d[o],d[o+1],d[o+2]);
+    CK.pending=CK.pending||[];
+    CK.pending.push({hex:hex,x:x,y:y});
+    if(CK.pending.length===2){
+      const t2=CK.pending[0], b2=CK.pending[1];
+      CK.pairs=CK.pairs||[];
+      CK.pairs.push({a:t2.hex,b:b2.hex,r:ratio(t2.hex,b2.hex),x:t2.x,y:t2.y});
+      CK.pending=[];
+      ckRun();
+      return;
+    }
+    c2.fillStyle="#7BD9AC"; c2.beginPath(); c2.arc(x,y,Math.max(5,W/180),0,7); c2.fill();
+  };
   CK.last={pal,colorCount,domCount,mt,mb,ml,mr,empty,pxOrig,pt,worst,sc,text:scored.length,lines:lines.length};
   // ٨) الأخطاء
   const errs=[];
   worst.forEach((w2,i)=>{
     if(w2.ratio<4.5)errs.push(["نقطة "+(i+1)+": تباين "+w2.ratio.toFixed(2)+":1 بين "+w2.a+" و"+w2.b+" — تحت 4.5:1","53"]);
   });
+  (CK.pairs||[]).forEach((p2,i)=>{if(p2.r<4.5)errs.push(["قياسك رقم "+(i+1)+": تباين "+p2.r.toFixed(2)+":1 بين "+p2.a+" و"+p2.b+" — تحت 4.5:1","53"]);});
   const mPct=x=>x/W*100;
   [["فوق",mt],["تحت",mb],["شمال",ml],["يمين",mr]].forEach(([k,v])=>{
     if(mPct(v)<5)errs.push(["الهامش "+k+" "+mPct(v).toFixed(1)+"٪ من العرض ("+Math.round(v*scale)+"px) — "+(v===0?"التصميم واصل للحافة (bleed)؛ قاعدة 24 بتتكلم عن هامش النص مش عن الصورة":"أقل من 5٪"),"24"]);
@@ -1762,15 +1785,21 @@ function ckRun(){
     ["الألوان المسيطرة (≥1٪)",domCount+" من "+colorCount+" لون مقاس"],
     ["أصغر نص مقاس",pxOrig?Math.round(pxOrig)+"px · "+pt.toFixed(1)+" نقطة عند "+CK.ppi+"ppi":"محتاج عينك"],
     ["أسطر نص اتلقطت",lines.length+" سطر · "+scored.length+" نقطة تباين"],
-    ["أضعف تباين",worst.length?worst[0].ratio.toFixed(2)+":1 ("+worst[0].a+" على "+worst[0].b+")":"محتاج عينك"]
+    ["أضعف تباين (من القياس اليدوي لو موجود)",(()=>{const m=(CK.pairs||[]).map(x=>x.r);if(m.length){const lo=Math.min.apply(null,m);return lo.toFixed(2)+":1";}return worst.length?worst[0].ratio.toFixed(2)+":1 ("+worst[0].a+" على "+worst[0].b+")":"محتاج عينك";})()]
   ];
   const box=$("#ckOut");
   box.innerHTML=`<span class="lbl">القياس</span>`+
     rows.map(r=>`<div class="row"><div class="k">${r[0]}</div><div class="v" style="font-size:12px;white-space:normal;max-width:60%;text-align:left">${r[1]}</div></div>`).join("")+
     `<span class="lbl" style="margin-top:10px">اللوحة</span>
      <div style="display:flex;gap:5px;margin-bottom:8px">${pal.map(p=>`<div style="flex:1"><div style="height:30px;border-radius:7px;background:${p.hex};border:1px solid var(--line)"></div><div class="note" style="margin:3px 0 0;font-size:9px;direction:ltr">${p.hex}</div></div>`).join("")}</div>
-     <span class="lbl">مكان المشاكل</span>`;
+     <span class="lbl">مكان المشاكل (تلميح آلي، مش OCR)</span>`;
   box.appendChild(cv2);
+  const pr=document.createElement("div");
+  pr.innerHTML=`<span class="lbl" style="margin-top:10px">قياسك بنقط — أدق من التلميح</span>
+    <p class="note" style="margin-top:0">دوس على بكسل من النص وبعدها على بكسل من الخلفية اللي حواليه. كل نقطتين = قياس واحد بالرقم. تقدر تعمل قد ما تحب من النقط، وكل قياس بياخد رقمه على الصورة.</p>`+
+    ((CK.pairs&&CK.pairs.length)?CK.pairs.map((p2,i)=>`<div class="row"><div class="k">نقطة ${i+1}<small style="direction:ltr">${p2.a} على ${p2.b}</small></div><div class="v">${p2.r.toFixed(2)}:1 ${p2.r>=4.5?"✓":(p2.r>=3?"△":"✗")}</div></div>`).join("")+`<button class="btn ghost" id="ckReset">امسح النقط</button>`:"");
+  box.appendChild(pr);
+  const rb=$("#ckReset"); if(rb)rb.onclick=()=>{CK.pairs=[];CK.pending=[];ckRun();};
   const list=document.createElement("div");
   list.innerHTML=errs.length?errs.map((e,i)=>`<div class="rule"><p><span class="num">${i+1}</span> ${e[0]} <span class="kind r">قاعدة ${e[1]}</span></p></div>`).join("")
     :'<p class="note">مفيش أخطاء من اللي بيتقاس بالبكسل. الباقي محتاج عينك: شكل الحروف، واتساق الهوية، وإحساس الصورة.</p>';
