@@ -1986,6 +1986,7 @@ function sheetPDF(opt){
   const W=1240,H=1754,M=60,maxW=W-2*M;
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
   const c=cv.getContext("2d");
+  try{c.direction="rtl";}catch(e){}
   const wrap=(txt,font,w)=>{
     c.font=font;
     const words=String(txt).split(/\s+/); const lines=[]; let line="";
@@ -2020,8 +2021,9 @@ function sheetPDF(opt){
       const rowH=Math.max(34, vlines.length*26+8);
       c.textAlign="right"; c.fillStyle="#7A5A5F"; c.font="19px Cairo, sans-serif";
       wrap(label, "19px Cairo, sans-serif", lw).slice(0,2).forEach((l,i)=>c.fillText(l, W-M, y+i*24));
-      c.textAlign="left"; c.fillStyle="#3B0111";
+      c.textAlign="left"; c.fillStyle="#3B0111"; try{c.direction="ltr";}catch(e){}
       vlines.forEach((l,i)=>c.fillText(l, M, y+i*24));
+      try{c.direction="rtl";}catch(e){}
       y+=rowH;
     });
     y+=14;
@@ -2034,10 +2036,12 @@ function sheetPDF(opt){
       const x=W-M-sw-i*(sw+gap);
       c.fillStyle=col; c.fillRect(x,y,sw,78);
       c.strokeStyle="#D8D0CA"; c.strokeRect(x,y,sw,78);
-      c.fillStyle="#3B0111"; c.font="17px monospace"; c.textAlign="center"; c.fillText(col, x+sw/2, y+102);
+      c.fillStyle="#3B0111"; c.font="17px monospace"; c.textAlign="center"; try{c.direction="ltr";}catch(e){}
+      c.fillText(col, x+sw/2, y+102);
+      try{c.direction="rtl";}catch(e){}
       c.textAlign="right";
     });
-    y+=132;
+    y+=156;
   }
   if((opt.lines||[]).length){
     head("التفكيك");
