@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B0111">
+<title>أدوات المؤثرات — الدستور</title>
+<style>
+:root{--bg:#2A000C;--bg2:#3B0111;--card:#4A0016;--gold:#C8913E;--gold2:#E3B978;--w:#FDFEFE;--m:#C9A9A9;--line:rgba(200,145,62,.28);--ok:#57C08B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#3B0111,#2A000C 60%,#220009);color:var(--w);font-family:Cairo,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.7;padding:0 0 40px}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+header{padding:16px 0 6px;text-align:center}
+.logo{font-family:Amiri,serif;font-size:28px;color:var(--gold);line-height:1.1}
+.sub{font-size:11.5px;color:var(--m);margin-top:3px}
+a{color:var(--gold2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.lbl{font-size:12px;color:var(--gold2);font-weight:700;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{background:#3B0111;border:1px solid var(--line);color:var(--w);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--gold);color:#2A000C;border-color:var(--gold);font-weight:700}
+select,input[type=text],input[type=number],textarea{width:100%;background:#3B0111;color:var(--w);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font:inherit;font-size:14px;margin-bottom:8px}
+input[type=file]{width:100%;color:var(--m);font-size:12px;margin-bottom:8px}
+.btn{display:block;width:100%;background:var(--gold);color:#2A000C;border:0;border-radius:11px;padding:11px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-weight:400;font-size:13px;padding:9px}
+.btn:disabled{opacity:.45}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:#220009;touch-action:none}
+#cvWrap{position:relative;margin-top:8px}
+.toolList{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:11px;background:#3B0111}
+.toolList button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;background:none;border:0;border-bottom:1px dashed rgba(200,145,62,.16);color:var(--w);font:inherit;font-size:13px;padding:9px 11px;cursor:pointer}
+.toolList button.on{background:rgba(200,145,62,.18);color:var(--gold2);font-weight:700}
+.toolList button i{font-style:normal;font-size:10.5px;color:var(--m);direction:ltr}
+.sl{margin-bottom:9px}
+.sl label{display:flex;justify-content:space-between;font-size:12px;color:var(--m);margin-bottom:2px}
+.sl label b{color:var(--gold2);direction:ltr;font-weight:700}
+.sl input[type=range]{width:100%;accent-color:var(--gold)}
+.note{font-size:11px;color:var(--m);line-height:1.65;margin:6px 0 0}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.hdr h2{font-size:16px;margin:0}
+.hdr a{font-size:11.5px}
+.tag{display:inline-block;font-size:10px;background:rgba(200,145,62,.16);color:var(--gold2);border-radius:5px;padding:0 6px;margin-inline-start:4px}
+#msg{font-size:11.5px;color:var(--gold2);min-height:16px;margin-top:6px}
+.lqBar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">أدوات المؤثرات</div>
+  <div class="sub">كل فلتر في فوتوشوب ليه أداة هنا — تحمّل صورة، تختار الأداة، تضبط، تنزّل الناتج · <a href="index.html#fx">رجوع للدستور</a></div>
+</header>
+
+<div class="card">
+  <span class="lbl">١) الصورة</span>
+  <input id="file" type="file" accept="image/*">
+  <div class="row2">
+    <button class="btn ghost" id="sample">صورة تجريبية</button>
+    <button class="btn ghost" id="alpha">شكل بخلفية شفافة</button>
+  </div>
+  <p class="note">الصورة مش بتترفع لأي سيرفر — كل المعالجة في المتصفح. للـLayer Styles حمّل PNG بخلفية شفافة.</p>
+</div>
+
+<div class="card">
+  <span class="lbl">٢) الأداة</span>
+  <input id="q" type="text" placeholder="ابحث بالاسم الإنجليزي أو العربي…">
+  <div class="chips" id="groups"></div>
+  <div class="toolList" id="list"></div>
+</div>
+
+<div class="card">
+  <div class="hdr"><h2 id="toolName">اختار أداة</h2><span class="tag" id="toolGroup"></span></div>
+  <div id="params"></div>
+  <div class="row2">
+    <button class="btn" id="apply" disabled>طبّق</button>
+    <button class="btn ghost" id="reset" disabled>رجّع الأصل</button>
+  </div>
+  <button class="btn ghost" id="cmp" disabled>قبل / بعد</button>
+  <button class="btn ghost" id="save" disabled>نزّل الصورة PNG</button>
+  <div id="msg"></div>
+  <div id="cvWrap"><canvas id="cv" width="10" height="10"></canvas></div>
+  <div class="lqBar" id="lqBar" style="display:none">
+    <button class="chip" data-lq="warp">Warp</button>
+    <button class="chip" data-lq="pucker">Pucker</button>
+    <button class="chip" data-lq="bloat">Bloat</button>
+    <button class="chip" data-lq="twirl">Twirl</button>
+    <button class="chip" data-lq="push">Push</button>
+    <button class="chip" data-lq="smooth">Smooth</button>
+    <button class="chip" data-lq="reconstruct">Reconstruct</button>
+  </div>
+</div>
+
+<p class="note" style="text-align:center">الحالة في الجدول: <b>أداة</b> = بتتنفذ هنا وبتطلع نفس النتيجة · <b>فوتوبيا</b> = بالسكريبت جوه فوتوبيا.</p>
+</div>
+<script src="fx-engine.js"></script>
+<script>
+const MODE={pinch:"pinch",spherize:"spherize",twirl:"twirl",ripple:"ripple",wave:"wave",zigzag:"zigzag",shear:"shear",polar:"polar",glass:"glass",ocean:"ocean",displace:"displace"};
+const MAXW=1100, MAXD=2000;
+let G=0, IMGW=0, IMGH=0, LQON=false, LQMODE="warp", SHOWORIG=false, FREEZE=null;
+const msg=s=>{$("#msg").textContent=s||"";};
+function fit(c,max){const k=Math.min(1,max/Math.max(c.width,c.height));if(k>=1)return copy(c);
+  const o=mk(Math.round(c.width*k),Math.round(c.height*k));ctx(o).drawImage(c,0,0,o.width,o.height);return o;}
+function setImage(img){
+  const c=mk(img.width,img.height);ctx(c).drawImage(img,0,0);
+  ORIG=fit(c,MAXW);CUR=copy(ORIG);IMGW=ORIG.width;IMGH=ORIG.height;FREEZE=null;
+  draw();msg("الصورة جاهزة — اختار أداة.");if(TOOL)apply();
+  $("#apply").disabled=$("#reset").disabled=$("#save").disabled=$("#cmp").disabled=!TOOL;
+}
+function draw(){
+  const src=SHOWORIG&&ORIG?ORIG:CUR;if(!src)return;
+  CV.width=src.width;CV.height=src.height;CTX.clearRect(0,0,CV.width,CV.height);CTX.drawImage(src,0,0);
+}
+function params(){const P={};$$("#params [data-k]").forEach(el=>{const k=el.dataset.k,v=el.value;
+  P[k]=(el.type==="range"||el.dataset.num==="1")?+v:v;});return P;}
+function renderParams(){
+  const box=$("#params");box.innerHTML="";
+  if(!TOOL)return;
+  (TOOL.p||[]).forEach(def=>{
+    const [k,a,b,c,d]=def;
+    if(b==="color"){box.insertAdjacentHTML("beforeend",`<div class="sl"><label>${d}</label><input type="color" data-k="${k}" value="${c}" style="height:38px"></div>`);}
+    else if(b==="sel"){box.insertAdjacentHTML("beforeend",`<div class="sl"><label>${d}</label><select data-k="${k}">${a.map(([v,l])=>`<option value="${v}" ${v===c?"selected":""}>${l}</option>`).join("")}</select></div>`);}
+    else{const step=(b-a)<=2?0.1:1;box.insertAdjacentHTML("beforeend",
+      `<div class="sl"><label>${d}<b id="v_${k}">${c}</b></label><input type="range" data-k="${k}" min="${a}" max="${b}" step="${step}" value="${c}"></div>`);}
+  });
+  box.querySelectorAll("input,select").forEach(el=>{
+    el.oninput=()=>{const vv=$("#v_"+el.dataset.k);if(vv)vv.textContent=el.value;clearTimeout(el._t);el._t=setTimeout(apply,140);};
+  });
+  $("#lqBar").style.display=(TOOL.g===9)?"flex":"none";
+}
+function apply(){
+  if(!ORIG||!TOOL)return;
+  msg("بيتحسب…");
+  setTimeout(()=>{
+    const P=params();if(MODE[TOOL.id])P.mode=MODE[TOOL.id];
+    if(TOOL.id==="glass"||TOOL.id==="displace"){const n=noiseMap(ORIG.width,ORIG.height,6,21);if(TOOL.id==="glass")GLASS_N=c2im(n).data;else DISP_N=c2im(n).data;}
+    try{CUR=TOOL.f(copy(ORIG),P);draw();msg("تم — "+TOOL.n);}catch(e){msg("خطأ: "+e.message);}
+    $("#reset").disabled=$("#save").disabled=false;
+  },10);
+}
+function selectTool(id){
+  TOOL=T.find(x=>x.id===id)||null;
+  $$("#list button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  if(!TOOL){$("#toolName").textContent="اختار أداة";$("#toolGroup").textContent="";$("#params").innerHTML="";return;}
+  $("#toolName").textContent=TOOL.n;$("#toolGroup").textContent=GNAMES[TOOL.g];
+  $("#apply").disabled=$("#reset").disabled=$("#save").disabled=$("#cmp").disabled=!ORIG;
+  renderParams();
+  const nb=$(`#list button[data-id="${id}"]`);if(nb)nb.scrollIntoView({block:"nearest"});
+  if(ORIG)apply(); else msg(TOOL.note||"");
+  if(TOOL.note)msg(TOOL.note);
+}
+function renderList(){
+  const q=($("#q").value||"").trim().toLowerCase();
+  const rows=T.filter(x=>(G===99||x.g===G)&&(!q||x.n.toLowerCase().includes(q)||x.ar.toLowerCase().includes(q)));
+  $("#list").innerHTML=rows.map(x=>`<button data-id="${x.id}" class="${TOOL&&TOOL.id===x.id?"on":""}"><span>${x.n}<br><span style="font-size:11px;color:var(--m)">${x.ar}</span></span><i>${GNAMES[x.g]}</i></button>`).join("")||`<div style="padding:10px;font-size:12px;color:var(--m)">مفيش نتيجة</div>`;
+  $$("#list button").forEach(b=>b.onclick=()=>selectTool(b.dataset.id));
+}
+/* groups chips */
+$("#groups").innerHTML=[["كل الأقسام",99]].concat(GNAMES.map((n,i)=>[n,i])).map(([n,i])=>`<button class="chip ${i===99?"on":""}" data-g="${i}">${n}</button>`).join("");
+$$("#groups .chip").forEach(b=>b.onclick=()=>{G=+b.dataset.g;$$("#groups .chip").forEach(x=>x.classList.toggle("on",x===b));renderList();});
+$("#q").oninput=renderList;
+$("#apply").onclick=apply;
+$("#cmp").onclick=()=>{SHOWORIG=!SHOWORIG;draw();$("#cmp").textContent=SHOWORIG?"شايف الأصل — اضغط للناتج":"قبل / بعد";};
+document.addEventListener("dragover",e=>{e.preventDefault();});
+document.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;
+  const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{setImage(im);URL.revokeObjectURL(u);};im.src=u;});
+$("#reset").onclick=()=>{if(!ORIG)return;CUR=copy(ORIG);draw();msg("رجعت للأصل");};
+$("#save").onclick=()=>{
+  if(!CUR)return;msg("بيجهز الملف…");
+  const P=params();let out=CUR;
+  if(Math.max(IMGW,IMGH)<MAXD&&ORIG&&(MODE[TOOL.id]||TOOL.id==="raw"||TOOL.g===8)){/* keep current */}
+  out.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download=(TOOL?TOOL.id:"fx")+"-"+Date.now()+".png";a.click();msg("اتنزّل PNG");},"image/png");
+};
+/* before / after */
+$("#cvWrap").addEventListener("contextmenu",e=>e.preventDefault());
+CV.addEventListener("pointerdown",e=>{if(!TOOL||TOOL.g!==9||!ORIG)return;LQON=true;lqStart(e);});
+CV.addEventListener("pointermove",e=>{if(LQON)lqMove(e);});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>CV.addEventListener(ev,()=>{LQON=false;}));
+let last=null;
+function pos(e){const r=CV.getBoundingClientRect();return [ (e.clientX-r.left)/r.width*CV.width, (e.clientY-r.top)/r.height*CV.height ];}
+function lqStart(e){last=pos(e);}
+function lqMove(e){
+  const [x,y]=pos(e);if(!last){last=[x,y];return;}
+  const dx=x-last[0],dy=y-last[1],P=params(),rad=Math.max(6,CV.width*(P.size/100));
+  if(LQMODE==="reconstruct"){CUR=copy(ORIG);draw();last=[x,y];return;}
+  if(LQMODE==="freeze"||LQMODE==="thaw"){if(!FREEZE)FREEZE=new Uint8Array(CV.width*CV.height);
+    const cx=Math.round(x),cy=Math.round(y),r=Math.round(rad);
+    for(let yy=Math.max(0,cy-r);yy<Math.min(CV.height,cy+r);yy++)for(let xx=Math.max(0,cx-r);xx<Math.min(CV.width,cx+r);xx++){
+      if(Math.hypot(xx-cx,yy-cy)<r)FREEZE[yy*CV.width+xx]=LQMODE==="freeze"?1:0;}
+    msg(LQMODE==="freeze"?"اتحمت منطقة":"اتفك الحماية");last=[x,y];return;}
+  const im=c2im(CUR),d=im.data,w=CV.width,h=CV.height,o=new ImageData(w,h),od=o.data;
+  od.set(d);
+  const cx=Math.round(x),cy=Math.round(y),r=Math.round(rad);
+  for(let yy=Math.max(0,cy-r);yy<Math.min(h,cy+r);yy++)for(let xx=Math.max(0,cx-r);xx<Math.min(w,cx+r);xx++){
+    const dist=Math.hypot(xx-cx,yy-cy);if(dist>r)continue;
+    if(FREEZE&&FREEZE[yy*w+xx])continue;
+    const t=1-dist/r,str=t*t*(P.amt/100)*1.6;
+    let sx=xx,sy=yy;
+    if(LQMODE==="twirl"){const a=Math.atan2(yy-cy,xx-cx)+str*0.6,rr=dist;sx=cx+Math.cos(a)*rr;sy=cy+Math.sin(a)*rr;}
+    else if(LQMODE==="pucker"){sx=cx+(xx-cx)*(1-str*0.5);sy=cy+(yy-cy)*(1-str*0.5);}
+    else if(LQMODE==="bloat"){sx=cx+(xx-cx)*(1+str*0.5);sy=cy+(yy-cy)*(1+str*0.5);}
+    else if(LQMODE==="push"){sx=xx-Math.sign(dx||1)*str*8;sy=yy;}
+    else {sx=xx-dx*str;sy=yy-dy*str;}
+    const sxx=Math.round(sx),syy=Math.round(sy);
+    if(sxx<0||syy<0||sxx>=w||syy>=h)continue;
+    const si=(syy*w+sxx)*4,di=(yy*w+xx)*4;
+    od[di]=d[si];od[di+1]=d[si+1];od[di+2]=d[si+2];od[di+3]=d[si+3];
+  }
+  CUR=im2c(o);draw();last=[x,y];
+}
+$$("#lqBar .chip").forEach(b=>b.onclick=()=>{LQMODE=b.dataset.lq;$$("#lqBar .chip").forEach(x=>x.classList.toggle("on",x===b));msg("وضع الفرشاة: "+b.textContent);});
+/* loading */
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{setImage(im);URL.revokeObjectURL(u);};im.src=u;};
+$("#sample").onclick=()=>{setImage(sampleScene());};
+$("#alpha").onclick=()=>{setImage(alphaShape());};
+function sampleScene(){
+  const w=900,h=675,c=mk(w,h),x=ctx(c);
+  const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"#1b2a4a");g.addColorStop(.5,"#7a4a2a");g.addColorStop(1,"#f0c070");
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.arc(w*0.72,h*0.26,60,0,7);x.fill();
+  x.fillStyle="rgba(200,145,62,.95)";x.beginPath();x.arc(w*0.3,h*0.55,110,0,7);x.fill();
+  x.fillStyle="rgba(60,180,160,.9)";x.beginPath();x.arc(w*0.55,h*0.72,80,0,7);x.fill();
+  x.fillStyle="#12040a";x.fillRect(0,h*0.82,w,h*0.18);
+  for(let i=0;i<40;i++){x.fillStyle=`rgba(255,255,255,${0.05+Math.random()*0.25})`;x.fillRect(Math.random()*w,Math.random()*h*0.8,2+Math.random()*3,2+Math.random()*3);}
+  x.fillStyle="#fff";x.font="900 54px Cairo, sans-serif";x.textAlign="center";x.fillText("محمود",w/2,h*0.2);
+  return c;
+}
+function alphaShape(){
+  const w=900,h=675,c=mk(w,h),x=ctx(c);
+  x.fillStyle="rgba(0,0,0,0)";x.fillRect(0,0,w,h);
+  x.fillStyle="#FDFEFE";x.font="900 150px Cairo, sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.fillText("محمود",w/2,h/2);
+  x.fillStyle="#C8913E";x.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?40:100;x.lineTo(w/2+Math.cos(a)*r*2.2,h/2+Math.sin(a)*r*2.2);}
+  x.closePath();x.fill();
+  return c;
+}
+/* hash route */
+const hp=(location.hash||"").replace("#","");
+renderList();
+if(hp&&T.find(x=>x.id===hp))selectTool(hp);
+$("#sample").click();
+</script>
+</body>
+</html>

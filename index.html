@@ -104,6 +104,20 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 .brief{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-family:Cairo,sans-serif;font-size:12.3px;line-height:1.95;text-align:right;direction:rtl;margin:9px 0 0;color:var(--w);background:#3B0111;border:1px solid var(--line);border-radius:11px;padding:11px}
 #genNeed{font-size:10.5px;color:var(--m);margin-top:6px;display:block}
 </style>
+<style>
+.fxBar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fxRow{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:7px;background:var(--card)}
+.fxRow .en{font-weight:700;font-size:13.5px;direction:ltr;text-align:left;display:block;color:var(--w)}
+.fxRow .ar{font-size:12.3px;color:#EBD9C6;line-height:1.6;display:block;margin:2px 0 5px}
+.fxRow .st{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fxRow .st b{font-size:10.5px;background:rgba(87,192,139,.18);color:#7FE0AE;border:1px solid rgba(87,192,139,.4);border-radius:6px;padding:1px 7px;font-weight:700}
+.fxRow .st b.ap{background:rgba(200,145,62,.16);color:var(--gold2);border-color:var(--line)}
+.fxRow .st a{font-size:11px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+.fxG{border:1px solid var(--line);border-radius:12px;margin-bottom:9px;overflow:hidden;background:var(--card)}
+.fxG>button{width:100%;text-align:right;background:none;border:0;color:var(--w);font:inherit;font-size:14px;font-weight:700;padding:11px 12px;cursor:pointer;display:flex;justify-content:space-between}
+.fxG>button i{color:var(--gold);font-style:normal;font-size:11.5px}
+.fxG .in{display:none;padding:0 10px 10px}.fxG.open .in{display:block}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -362,6 +376,21 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 <footer>الدستور · نسخة ١ · كل رقم مربوط بقاعدة</footer>
 </div>
 
+<section id="s-fx">
+  <h2><span class="n">القسم ١٣</span>المؤثرات — أدوات فوتوشوب</h2>
+  <p class="lead">كل فلتر في فوتوشوب بنفس اسمه الإنجليزي وتأثيره بالعربي زي ما كتبته، ومعاه حالته. الحالة واحدة من اتنين: <b>فوتوبيا</b> = بالسكريبت جوه فوتوبيا، أو <b>أداة</b> = بنيناها وشغالة في المتصفح على الموبايل — تضغط «افتح الأداة» تحمّل صورتك وتشوف الناتج لايف وتنزّله.</p>
+  <div class="card">
+    <a class="btn" href="fx.html" style="display:block;text-align:center;text-decoration:none">افتح مختبر المؤثرات ↗</a>
+    <p class="note">١٢٩ أداة في ١٢ قسم · كل المعالجة في المتصفح، الصورة مش بتترفع لأي سيرفر · شغال على الموبايل باللمس.</p>
+  </div>
+  <div class="card">
+    <span class="lbl">دوّر على أداة</span>
+    <input id="fxQ" placeholder="Exposure أو تفتيح أو ظل…">
+    <div class="fxBar" id="fxChips"></div>
+    <p class="note" id="fxCount"></p>
+  </div>
+  <div id="fxOut"></div>
+</section>
 <nav><div class="nav">
   <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
   <button data-t="gen"><b>✧</b>مولّد</button>
@@ -374,6 +403,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="sets"><b>▩</b>المجاميع</button>
   <button data-t="yt"><b>▶</b>من يوتيوب</button>
   <button data-t="learn"><b>◎</b>التعلّم</button>
+  <button data-t="fx"><b>✦</b>المؤثرات</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
 <div id="toast">تم النسخ</div>
@@ -2180,11 +2210,45 @@ function sheetFromBrief(){
   im.src=it.img||"";
 }
 
+const FX=[{"n": 1, "t": "Camera Raw", "rows": [["Exposure", "☀️ ↑ تفتيح الصورة / ↓ تعتيمها", "raw"], ["Contrast", "↗ زيادة التباين / ↘ تقليله", "raw"], ["Highlights", "☀️ ↑ تقوية الإضاءات / ↓ استعادتها", "raw"], ["Shadows", "🌑 ↑ إظهار الظلال / ↓ تعتيمها", "raw"], ["Whites", "⚪ ↑ زيادة الأبيض / ↓ تقليله", "raw"], ["Blacks", "⚫ ↑ رفع الأسود / ↓ تعميقه", "raw"], ["Temperature", "🔥 دافئ ↔ بارد ❄️", "raw"], ["Tint", "🟢 أخضر ↔ أرجواني 🟣", "raw"], ["Texture", "🔍 ↑ إبراز الملمس / ↓ تنعيمه", "raw"], ["Clarity", "✨ ↑ وضوح / ↓ نعومة", "raw"], ["Dehaze", "🌫️ ضباب ← إزالة الضباب", "raw"], ["Vibrance", "🎨 ↑ تقوية الألوان الضعيفة / ↓ تهدئتها", "raw"], ["Saturation", "🌈 ↑ تشبع / ↓ بهتان", "raw"], ["Sharpening", "🔪 ↑ حدة التفاصيل / ↓ تقليلها", "raw"], ["Noise Reduction", "📉 تشويش ← تقليل التشويش", "raw"], ["Color Grading", "🎨 ظلال + إضاءات + درجات متوسطة", "ls_gradient"], ["Optics", "📷 تشوه العدسة ← تصحيح", "lenscorr"], ["Geometry", "📐 منظور مائل ← منظور مستقيم", "vanish"], ["Masking", "🎯 تعديل الصورة كلها ← تعديل منطقة محددة", "iris"]]}, {"n": 2, "t": "Blur", "rows": [["Gaussian Blur", "🖼️ صورة واضحة → تمويه ناعم", "gaussian"], ["Motion Blur", "🏃 عنصر ثابت → إحساس بالحركة", "motion"], ["Radial Blur", "🎯 مركز → تمويه دائري أو زووم", "radial"], ["Lens Blur", "📸 خلفية واضحة → عزل عدسة", "lens"], ["Field Blur", "🎯 نقاط مختلفة → درجات عزل", "field"], ["Iris Blur", "🔵 منطقة كاملة → عزل دائري", "iris"], ["Tilt-Shift", "🏙️ مشهد طبيعي → مجسم مصغر", "tiltshift"], ["Path Blur", "➡️ مسار → تمويه اتجاهي", "path"], ["Spin Blur", "🔄 عنصر ثابت → دوران", "spin"], ["Box Blur", "🟦 صورة → تمويه مربعات", "box"], ["Surface Blur", "🧴 سطح خشن → سطح أنعم", "surface"], ["Smart Blur", "🖼️ تفاصيل → تمويه انتقائي", "smart"]]}, {"n": 3, "t": "Sharpen", "rows": [["Sharpen", "صورة ناعمة → حدة أعلى", "sharpen"], ["Sharpen More", "حدة عادية → حدة قوية", "sharpenmore"], ["Sharpen Edges", "حواف ضعيفة → حواف أوضح", "sharpenedges"], ["Unsharp Mask", "تفاصيل ناعمة → تفاصيل بارزة", "unsharp"], ["Smart Sharpen", "صورة أقل حدة → حدة قابلة للتحكم", "smartsharpen"]]}, {"n": 4, "t": "Distort", "rows": [["Displace", "سطح مستقيم → تشويه حسب الخامة", "displace"], ["Pinch", "شكل عادي → ضغط للداخل", "pinch"], ["Spherize", "سطح مسطح → شكل كروي", "spherize"], ["Twirl", "صورة عادية → دوران حلزوني", "twirl"], ["Ripple", "سطح ثابت → تموجات", "ripple"], ["Wave", "صورة مستقيمة → موجات", "wave"], ["ZigZag", "شكل عادي → تعرجات", "zigzag"], ["Shear", "صورة مستقيمة → انحناء", "shear"], ["Polar Coordinates", "مستطيل → شكل قطبي دائري", "polar"], ["Glass", "صورة واضحة → تأثير زجاج مشوه", "glass"], ["Ocean Ripple", "سطح ثابت → تموج مائي", "ocean"]]}, {"n": 5, "t": "Noise", "rows": [["Add Noise", "صورة نظيفة → حبيبات", "addnoise"], ["Reduce Noise", "صورة مشوشة → صورة أنظف", "reducenoise"], ["Despeckle", "بقع صغيرة → تقليل البقع", "despeckle"], ["Dust & Scratches", "غبار وخدوش → تنظيف", "dust"], ["Median", "تفاصيل شاذة → تنعيم البقع", "median"]]}, {"n": 6, "t": "Pixelate", "rows": [["Color Halftone", "صورة → نقاط طباعة ملونة", "halftone"], ["Crystallize", "صورة → بلورات", "crystallize"], ["Facet", "تفاصيل → مساحات لونية", "facet"], ["Fragment", "صورة → تكرار وإزاحة", "fragment"], ["Mezzotint", "صورة → طباعة قديمة", "mezzotint"], ["Mosaic", "صورة → مربعات", "mosaic"], ["Pointillize", "صورة → نقاط لونية", "pointillize"]]}, {"n": 7, "t": "Render", "rows": [["Clouds", "طبقة فارغة → سحب", "clouds"], ["Difference Clouds", "سحب ناعمة → سحب متباينة", "diffclouds"], ["Fibers", "طبقة فارغة → ألياف", "fibers"], ["Lens Flare", "صورة → وهج عدسة", "flare"], ["Lighting Effects", "إضاءة عادية → إضاءة موجهة", "lighting"]]}, {"n": 8, "t": "Stylize", "rows": [["Diffuse", "حواف منتظمة → تشتيت", "diffuse"], ["Emboss", "سطح مسطح → بروز أو حفر", "emboss"], ["Extrude", "شكل مسطح → امتداد ثلاثي الأبعاد", "extrude"], ["Find Edges", "صورة → خطوط الحواف", "findedges"], ["Oil Paint", "صورة → لوحة زيتية", "oilpaint"], ["Solarize", "صورة عادية → تأثير فوتوغرافي غير تقليدي", "solarize"], ["Tiles", "صورة → بلاطات", "tiles"], ["Trace Contour", "درجات لونية → خطوط حدود", "tracecontour"], ["Wind", "صورة ثابتة → خطوط حركة", "wind"]]}, {"n": 9, "t": "Filter Gallery", "rows": [["Colored Pencil", "صورة → رسم أقلام ملونة", "coloredpencil"], ["Cutout", "صورة → أشكال مسطحة", "cutout"], ["Dry Brush", "صورة → فرشاة جافة", "drybrush"], ["Film Grain", "صورة → حبيبات فيلم", "filmgrain"], ["Fresco", "صورة → رسم جداري", "fresco"], ["Neon Glow", "صورة → توهج نيون", "neonglow"], ["Paint Daubs", "صورة → ضربات فرشاة", "paintdaubs"], ["Palette Knife", "صورة → سكينة رسم", "paletteknife"], ["Plastic Wrap", "صورة → سطح بلاستيكي", "plasticwrap"], ["Poster Edges", "صورة → حواف بوستر", "posteredges"], ["Rough Pastels", "صورة → باستيل خشن", "roughpastels"], ["Smudge Stick", "صورة → تلطيخ", "smudgestick"], ["Sponge", "صورة → تأثير إسفنجي", "sponge"], ["Watercolor", "صورة → ألوان مائية", "watercolor"], ["Crosshatch", "صورة → خطوط متقاطعة", "crosshatch"], ["Spatter", "صورة → تناثر ألوان", "spatter"], ["Sumi-e", "صورة → حبر ياباني", "sumie"], ["Charcoal", "صورة → فحم", "charcoal"], ["Chrome", "صورة → كروم", "chrome"], ["Graphic Pen", "صورة → قلم تخطيط", "graphicpen"], ["Photocopy", "صورة → تصوير ضوئي", "photocopy"], ["Stamp", "صورة → ختم", "stamp"], ["Torn Edges", "صورة → حواف ممزقة", "tornedges"], ["Craquelure", "سطح → تشققات", "craquelure"], ["Grain", "صورة → تحبيب", "grain"], ["Stained Glass", "صورة → زجاج معشق", "stainedglass"], ["Texturizer", "صورة → خامة", "texturizer"]]}, {"n": 10, "t": "Liquify", "rows": [["Forward Warp", "دفع أجزاء الصورة → اتجاه جديد", "lqwarp"], ["Reconstruct", "شكل معدل → استعادة الأصل", "lqreconstruct"], ["Smooth", "تشوهات → انتقالات أنعم", "lqsmooth"], ["Twirl", "منطقة ثابتة → دوران", "lqtwirl"], ["Pucker", "منطقة عادية → ضغط للداخل", "lqpucker"], ["Bloat", "منطقة عادية → توسع للخارج", "lqbloat"], ["Push Left", "بكسلات → إزاحة جانبية", "lqpush"], ["Freeze Mask", "منطقة مكشوفة → منطقة محمية", "freeze"], ["Thaw Mask", "منطقة محمية → منطقة قابلة للتعديل", "thaw"], ["Face-Aware Liquify", "وجه → تحكم في عناصر الوجه", "faceaware"]]}, {"n": 11, "t": "أدوات متخصصة", "rows": [["Neural Filters", "صورة عادية → معالجة ذكية", "neural"], ["Vanishing Point", "سطح عادي → منظور مطابق", "vanish"], ["Lens Correction", "تشوه عدسة → تصحيح", "lenscorr"], ["Adaptive Wide Angle", "تشوه واسع → خطوط أكثر استقامة", "adaptive"], ["High Pass", "صورة → استخراج الحواف", "highpass"], ["Offset", "صورة → إزاحة مكانية", "offset"], ["Maximum", "مناطق فاتحة → توسع", "maximum"], ["Minimum", "مناطق داكنة → توسع", "minimum"], ["Custom", "صورة → معالجة بمعادلة مخصصة", "custom"]]}, {"n": 12, "t": "Layer Styles", "rows": [["Drop Shadow", "عنصر → ظل خارجي", "ls_drop"], ["Inner Shadow", "عنصر → ظل داخلي", "ls_inner"], ["Outer Glow", "عنصر → توهج خارجي", "ls_outer"], ["Inner Glow", "عنصر → توهج داخلي", "ls_innerglow"], ["Bevel & Emboss", "نص مسطح → نص بارز", "ls_bevel"], ["Satin", "عنصر → انعكاس داخلي", "ls_satin"], ["Color Overlay", "عنصر → لون موحد", "ls_color"], ["Gradient Overlay", "عنصر → تدرج لوني", "ls_gradient"], ["Pattern Overlay", "عنصر → خامة", "ls_pattern"], ["Stroke", "عنصر → إطار", "ls_stroke"]]}];
+const FXAP=["path","oilpaint","chrome","sumie","photocopy","charcoal","graphicpen","stamp","tornedges","craquelure","texturizer","stainedglass","crosshatch","spatter","sponge","smudgestick","roughpastels","paletteknife","paintdaubs","plasticwrap","posteredges","neon_glow","fresco","drybrush","coloredpencil","cutout","filmgrain","glass","displace","neural","vanish","adaptive","custom","faceaware","halftone","crystallize","facet","fragment","mezzotint","mosaic","pointillize"];
+const FXART=FX.find(g=>g.n===9); 
+function fxRender(){
+  if(!$("#fxChips"))return;
+  if(!fxRender._i){
+    $("#fxChips").innerHTML=[["كل الأقسام",0]].concat(FX.map(g=>[g.t,g.n])).map(([t,n],i)=>`<button class="chip ${i===0?"on":""}" data-n="${n}">${t}</button>`).join("");
+    $$("#fxChips .chip").forEach(b=>b.onclick=()=>{fxRender._g=+b.dataset.n;$$("#fxChips .chip").forEach(x=>x.classList.toggle("on",x===b));fxRender._open={};fxPaint();});
+    $("#fxQ").oninput=()=>fxPaint();
+    fxRender._i=1;fxRender._g=0;fxRender._open={1:true};
+  }
+  fxPaint();
+}
+function fxPaint(){
+  const q=($("#fxQ").value||"").trim().toLowerCase(),g=fxRender._g||0;
+  const open=fxRender._open||(fxRender._open={});
+  let total=0,html="";
+  FX.filter(x=>g===0||x.n===g).forEach(gr=>{
+    const rows=gr.rows.filter(r=>!q||r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q));
+    if(!rows.length)return; total+=rows.length;
+    const isOpen=(q||g!==0||open[gr.n]);
+    html+=`<div class="fxG ${isOpen?"open":""}"><button data-g="${gr.n}">${gr.t}<i>${rows.length} أداة ${isOpen?"▾":"▸"}</i></button><div class="in">`;
+    html+=rows.map(([en,ar,tid])=>{
+      const ap=FXAP.includes(tid);
+      return `<div class="fxRow"><span class="en">${en}</span><span class="ar">${ar}</span>
+      <div class="st"><b class="${ap?"ap":""}">أداة${ap?" · تقريب":""}</b><a href="fx.html#${tid}">افتح الأداة ↗</a></div></div>`;
+    }).join("");
+    html+=`</div></div>`;
+  });
+  $("#fxOut").innerHTML=html||`<div class="card"><p class="note">مفيش أداة بالاسم ده.</p></div>`;
+  $("#fxCount").textContent=total+" أداة معروضة من ١٢٩";
+  $$("#fxOut .fxG>button").forEach(b=>b.onclick=()=>{const n=+b.dataset.g;fxRender._open[n]=!fxRender._open[n];fxPaint();});
+}
+
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
   $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit(); if(t==="lib")srchInit();
+  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit(); if(t==="lib")srchInit(); if(t==="fx")fxRender();
   const nb=$$(".nav button").find(b=>b.dataset.t===t); if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
 }
