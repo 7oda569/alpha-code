@@ -90,6 +90,15 @@ input::placeholder{color:#8E7276}
 .mcard p{margin:0;font-size:12.3px;line-height:1.8;color:#F3E7D8}
 .mcard .msrc{display:block;margin-top:7px;font-size:10.5px;color:var(--m)}
 .mcard .msrc a{color:var(--gold2);text-decoration:none}
+select{width:100%;background:#3B0111;color:var(--w);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:13.5px;margin-bottom:9px}
+.gRow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(200,145,62,.18);align-items:flex-start}
+.gRow:last-child{border-bottom:0}
+.gRow .gk{font-size:12px;color:var(--m);flex:0 0 34%}
+.gRow .gv{font-size:12.8px;color:var(--w);flex:1;text-align:left}
+.gRow .gv small{display:block;font-size:10px;color:var(--gold2);margin-top:2px}
+.gsec{font-size:11.5px;color:var(--gold2);font-weight:700;margin:10px 0 2px}
+.gkind{font-size:9.5px;border-radius:5px;padding:0 5px;border:1px solid var(--line);color:var(--m);margin-inline-start:4px}
+.gkind.u{color:#E3B978;border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -105,6 +114,7 @@ input::placeholder{color:#8E7276}
     <button type="button" data-p="tools">أدوات</button>
     <button type="button" data-p="src">مصادر</button>
     <button type="button" data-p="market">شغل وسوق</button>
+    <button type="button" data-p="suggest">اقترح</button>
   </div>
 
   <div id="p-learn">
@@ -170,6 +180,18 @@ input::placeholder{color:#8E7276}
       <p class="note" id="sCount" style="margin:0"></p>
     </div>
     <div id="sList"></div>
+  </div>
+
+  <div id="p-suggest" style="display:none">
+    <div class="card">
+      <span class="lbl">اقترح — مقاس وتأثيرات جاهزة</span>
+      <p class="note" style="margin-top:0">اختار نوع التصميم والمنصة، واقترح مقاس كامل بالهامش والخطوط والتأثيرات — كل سطر جنبه رقم قاعدته.</p>
+      <span class="lbl" style="font-weight:400;color:var(--m);font-size:11px">نوع التصميم</span>
+      <select id="gType"></select>
+      <span class="lbl" style="font-weight:400;color:var(--m);font-size:11px">المنصة أو الغرض</span>
+      <select id="gPlat"></select>
+    </div>
+    <div id="gOut"></div>
   </div>
 
   <div id="p-market" style="display:none">
@@ -369,6 +391,8 @@ function subFor(p){
     h.textContent=TOOLVID?(arNum(TOOLVID.videos.length)+" فيديو · الروابط من وصف كل فيديو"):"بقرأ المصادر…";
   }else if(p==="market"){
     h.textContent=MARKET?(arNum(MARKET.rules.length)+" قواعد · "+arNum(MARKET.videos.length)+" فيديوهات"):"بقرأ شغل وسوق…";
+  }else if(p==="suggest"){
+    h.textContent=SUGGEST?(arNum(SUGGEST.types.length)+" نوع · "+arNum(SUGGEST.types.reduce((a,t)=>a+t.platforms.length,0))+" منصة · كل سطر بقاعدته"):"بجهّز المقترحات…";
   }else if(DATA){
     const c=counts(DATA.videos);
     h.textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(c.total)+" فيديو · فيديو فيديو";
@@ -378,10 +402,11 @@ let TOOLVID=null, MARKET=null, sQ="", PANEL="learn";
 function showPanel(p){
   PANEL=p;
   document.querySelectorAll("#ptabs button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
-  ["learn","tools","src","market"].forEach(k=>{$("#p-"+k).style.display=(k===p)?"":"none";});
+  ["learn","tools","src","market","suggest"].forEach(k=>{$("#p-"+k).style.display=(k===p)?"":"none";});
   if(p==="tools")loadTools();
   if(p==="src")loadToolVideos();
   if(p==="market")loadMarket();
+  if(p==="suggest")loadSuggest();
   subFor(p);
   try{history.replaceState(null,"","#"+p);}catch(e){}
   window.scrollTo(0,0);
@@ -412,6 +437,73 @@ function renderMarket(){
   $("#mVideos").innerHTML=`<div class="card" style="margin:12px 0 8px"><span class="lbl" style="margin:0">فيديوهات المسار</span></div>`+
     MARKET.videos.map(v=>`<div class="tcard"><div class="tch"><b>#${arNum(v.n)}</b><span class="vb b-pri">${esc(v.d)}</span>${v.note?`<span class="vb">${esc(v.note)}</span>`:""}</div><p class="tdesc">${esc(v.t)}</p><div class="tmeta"><a class="vopen" href="${esc(v.url)}" target="_blank" rel="noopener">افتح الفيديو ↗</a></div></div>`).join("");
   $("#mCaveat").innerHTML=`<div class="card" style="margin-top:10px"><span class="lbl">قيد على المسار</span><p class="leg">${esc(MARKET.caveat)}</p></div>`;
+}
+let SUGGEST=null, gType="", gPlat="";
+function loadSuggest(){
+  if(SUGGEST){subFor("suggest");return;}
+  fetch("./suggest.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(d=>{
+      SUGGEST=d;
+      $("#gType").innerHTML=d.types.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+      $("#gType").onchange=()=>{gType=$("#gType").value;gPlat="";fillPlats();renderSuggest();};
+      gType=d.types[0].id; $("#gType").value=gType;
+      fillPlats(); renderSuggest(); subFor("suggest");
+    })
+    .catch(e=>{$("#gOut").innerHTML=`<div class="card"><p class="note" style="margin:0">المقترحات مش متاحة: ${esc(e.message)}</p></div>`;});
+}
+function curType(){return SUGGEST.types.find(t=>t.id===gType)||SUGGEST.types[0];}
+function fillPlats(){
+  const t=curType();
+  $("#gPlat").innerHTML=t.platforms.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  gPlat=t.platforms[0].id; $("#gPlat").value=gPlat;
+  $("#gPlat").onchange=()=>{gPlat=$("#gPlat").value;renderSuggest();};
+}
+function pctPx(pct,w){return Math.round(w*pct/100);}
+function renderSuggest(){
+  const t=curType();
+  const p=t.platforms.find(x=>x.id===gPlat)||t.platforms[0];
+  const margin=t.safe.find(x=>x.k==="الهامش الخارجي");
+  const mPct=margin?parseInt(String(margin.v).replace(/[^\d]/g,""),10):0;
+  const mPx=mPct?pctPx(mPct,p.w):0;
+  const sizeRow=`<div class="gRow"><div class="gk">المقاس</div><div class="gv">${p.w}×${p.h}px <small>النسبة ${esc(p.ratio)}${p.dpi?" · "+p.dpi+" DPI":""}${p.cm?" · "+esc(p.cm):""}</small><small>${esc(p.src)}<span class="gkind ${p.kind==="unofficial"?"u":""}">${p.kind==="unofficial"?"متداول":"قاعدة"}</span></small></div></div>`;
+  const safeRows=t.safe.map(r=>{
+    let v=esc(r.v);
+    if(r.k==="الهامش الخارجي"&&mPx)v=`${esc(r.v)} = ${mPx}px من كل جهة`;
+    return `<div class="gRow"><div class="gk">${esc(r.k)}</div><div class="gv">${v}<small>${esc(r.src)}</small></div></div>`;
+  }).join("");
+  const typoRows=t.typography.map(r=>`<div class="gRow"><div class="gk">${esc(r.k)}</div><div class="gv">${esc(r.v)}<small>${esc(r.src)}</small></div></div>`).join("");
+  const fxRows=t.fx.map(f=>`<div class="gRow"><div class="gk">${esc(f.n)}</div><div class="gv">${esc(f.deg)}<small>ليه: ${esc(f.why)} · ${esc(f.src)}</small></div></div>`).join("");
+  $("#gOut").innerHTML=`<div class="card">
+    <span class="lbl">${esc(t.name)} — ${esc(p.name)}</span>
+    <div class="gsec">المقاس والمنطقة الآمنة</div>${sizeRow}${safeRows}
+    <div class="gsec">الخطوط</div>${typoRows}
+    <div class="gsec">التأثيرات المناسبة</div>${fxRows}
+    <div class="gsec">إيه اللي بيخرب أكتر حاجة</div>
+    <p class="note" style="margin:4px 0 0;font-size:12px;color:#EBD9C6">${esc(t.fail)}</p>
+    <button type="button" class="btn" id="gCopy" style="margin-top:12px">انسخ الاقتراح كله</button>
+  </div>`;
+  $("#gCopy").onclick=()=>{
+    const L=[];
+    L.push(`${t.name} — ${p.name}`);
+    L.push(`المقاس: ${p.w}×${p.h}px · ${p.ratio}${p.dpi?" · "+p.dpi+" DPI":""}${p.cm?" · "+p.cm:""}  [${p.src}]`);
+    t.safe.forEach(r=>L.push(`${r.k}: ${r.k==="الهامش الخارجي"&&mPx?r.v+" = "+mPx+"px من كل جهة":r.v}  [${r.src}]`));
+    L.push("الخطوط:");
+    t.typography.forEach(r=>L.push(`- ${r.k}: ${r.v}  [${r.src}]`));
+    L.push("التأثيرات:");
+    t.fx.forEach(f=>L.push(`- ${f.n}: ${f.deg} — ${f.why}  [${f.src}]`));
+    L.push(`إيه اللي بيخرب: ${t.fail}`);
+    const txt=L.join("\n");
+    const done=()=>{const b=$("#gCopy");b.textContent="اتنسخ ✓";setTimeout(()=>{b.textContent="انسخ الاقتراح كله";},1400);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+    else fallbackCopy(txt,done);
+  };
+}
+function fallbackCopy(txt,cb){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");cb();}catch(e){alert("انسخ يدوي: "+txt.slice(0,80)+"…");}
+  document.body.removeChild(ta);
 }
 function loadTools(){
   if(TOOLS)return;
@@ -444,6 +536,7 @@ $("#sQ").oninput=e=>{sQ=e.target.value;if(TOOLVID)renderSrc();};
 if(location.hash==="#tools")showPanel("tools");
 else if(location.hash==="#src")showPanel("src");
 else if(location.hash==="#market")showPanel("market");
+else if(location.hash==="#suggest")showPanel("suggest");
 
 fetch("./sources.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
