@@ -63,8 +63,9 @@ footer a{color:var(--gold2);text-decoration:none}
 #err{display:none}
 .leg{font-size:11px;color:var(--m);line-height:1.9;margin:0}
 .leg b{color:var(--gold2);font-weight:400}
-.tabs2{display:flex;gap:8px;margin:4px 0 12px}
-.tabs2 button{flex:1;background:#3B0111;border:1px solid var(--line);color:var(--m);border-radius:11px;padding:9px 6px;font:inherit;font-size:13px;cursor:pointer}
+.tabs2{display:flex;gap:8px;margin:4px 0 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs2::-webkit-scrollbar{display:none}
+.tabs2 button{flex:0 0 auto;background:#3B0111;border:1px solid var(--line);color:var(--m);border-radius:11px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .tabs2 button.on{background:var(--gold);color:#2A000C;border-color:var(--gold);font-weight:700}
 .tcard{border:1px solid rgba(200,145,62,.22);border-radius:12px;padding:10px 11px;margin-bottom:8px;background:var(--card)}
 .tch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -241,7 +242,7 @@ function fillBody(acc){
 }
 function render(){
   const V=DATA.videos, all=counts(V);
-  if($("#p-tools").style.display==="none"){$("#hsub").textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(all.total)+" فيديو · فيديو فيديو";}else{subFor("tools");}
+  if(PANEL==="learn"){$("#hsub").textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(all.total)+" فيديو · فيديو فيديو";}else{subFor(PANEL);}
   $("#nVid").textContent=arNum(all.total);
   $("#nDur").textContent=fmtSec(DATA.totals.duration_seconds||0);
   $("#nDone").textContent=arNum(all.done);
@@ -373,8 +374,9 @@ function subFor(p){
     h.textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(c.total)+" فيديو · فيديو فيديو";
   }
 }
-let TOOLVID=null, MARKET=null, sQ="";
+let TOOLVID=null, MARKET=null, sQ="", PANEL="learn";
 function showPanel(p){
+  PANEL=p;
   document.querySelectorAll("#ptabs button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
   ["learn","tools","src","market"].forEach(k=>{$("#p-"+k).style.display=(k===p)?"":"none";});
   if(p==="tools")loadTools();
