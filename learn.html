@@ -83,6 +83,12 @@ footer a{color:var(--gold2);text-decoration:none}
 #tQ{margin-bottom:9px}
 input[type=search],input[type=text]{width:100%;background:#3B0111;color:var(--w);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:13.5px}
 input::placeholder{color:#8E7276}
+.surl{font-size:11px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 8px;display:inline-block;margin:0 0 5px 5px;direction:ltr}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:8px;background:var(--card)}
+.mcard h4{margin:0 0 5px;font-size:13.5px;color:var(--gold2);font-weight:700}
+.mcard p{margin:0;font-size:12.3px;line-height:1.8;color:#F3E7D8}
+.mcard .msrc{display:block;margin-top:7px;font-size:10.5px;color:var(--m)}
+.mcard .msrc a{color:var(--gold2);text-decoration:none}
 </style>
 </head>
 <body>
@@ -96,6 +102,8 @@ input::placeholder{color:#8E7276}
   <div class="tabs2" id="ptabs">
     <button type="button" data-p="learn" class="on">ملف التعليم</button>
     <button type="button" data-p="tools">أدوات</button>
+    <button type="button" data-p="src">مصادر</button>
+    <button type="button" data-p="market">شغل وسوق</button>
   </div>
 
   <div id="p-learn">
@@ -151,6 +159,22 @@ input::placeholder{color:#8E7276}
       <span class="lbl">القائمة مفتحتش</span>
       <p class="note" style="margin-top:0">الصفحة بتقرأ من <b style="direction:ltr;display:inline-block">tools.json</b> جوه الموقع.</p>
     </div>
+  </div>
+
+  <div id="p-src" style="display:none">
+    <div class="card">
+      <span class="lbl">مصادر الأدوات — الفيديوهات اللي جابت كل أداة</span>
+      <p class="note" style="margin-top:0">كل أداة ليها كارت واحد بس في تبويب «أدوات» — هنا الفيديو والمواقع اللي اتكلم عنها. الشيب بيفتح الموقع، والزرار بيفتح الفيديو.</p>
+      <input id="sQ" type="search" placeholder="اسم موقع أو كلمة من عنوان الفيديو…">
+      <p class="note" id="sCount" style="margin:0"></p>
+    </div>
+    <div id="sList"></div>
+  </div>
+
+  <div id="p-market" style="display:none">
+    <div id="mRules"></div>
+    <div id="mVideos"></div>
+    <div id="mCaveat"></div>
   </div>
 
   <footer>الأصل في sources.json · التقدّم على المتصفح ده<br><a href="./index.html">↩ رجوع للدستور</a></footer>
@@ -285,7 +309,7 @@ function render(){
 /* ===== قسم الأدوات ===== */
 let TOOLS=null, tCat="all", tQ="";
 const CATLABEL={"صور وستوك":"صور وستوك","موك أب":"موك أب","فونتات":"فونتات","أدوات AI — صور":"AI صور","أدوات AI — فيديو":"AI فيديو","برامج وأدوات":"برامج وأدوات"};
-const CATORDER=["صور وستوك","موك أب","فونتات","أدوات AI — صور","أدوات AI — فيديو","برامج وأدوات"];
+const CATORDER=["صور وستوك","موك أب","فونتات","أدوات AI — صور","أدوات AI — فيديو","برامج وأدوات","غير مصنّف"];
 function costClass(c){
   c=String(c||"");
   if(c.indexOf("مجان")===0)return "free";
@@ -340,19 +364,52 @@ function subFor(p){
   const h=$("#hsub");
   if(p==="tools"){
     h.textContent=TOOLS?(arNum(TOOLS["أدوات"].length)+" أداة · "+arNum([...new Set(TOOLS["أدوات"].map(t=>t["فئة"]))].length)+" فئات · لينك لكل واحدة"):"بقرأ قائمة الأدوات…";
+  }else if(p==="src"){
+    h.textContent=TOOLVID?(arNum(TOOLVID.videos.length)+" فيديو · الروابط من وصف كل فيديو"):"بقرأ المصادر…";
+  }else if(p==="market"){
+    h.textContent=MARKET?(arNum(MARKET.rules.length)+" قواعد · "+arNum(MARKET.videos.length)+" فيديوهات"):"بقرأ شغل وسوق…";
   }else if(DATA){
     const c=counts(DATA.videos);
     h.textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(c.total)+" فيديو · فيديو فيديو";
   }
 }
+let TOOLVID=null, MARKET=null, sQ="";
 function showPanel(p){
   document.querySelectorAll("#ptabs button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
-  $("#p-learn").style.display=p==="learn"?"":"none";
-  $("#p-tools").style.display=p==="tools"?"":"none";
+  ["learn","tools","src","market"].forEach(k=>{$("#p-"+k).style.display=(k===p)?"":"none";});
   if(p==="tools")loadTools();
+  if(p==="src")loadToolVideos();
+  if(p==="market")loadMarket();
   subFor(p);
-  try{history.replaceState(null,"",p==="tools"?"#tools":"#learn");}catch(e){}
+  try{history.replaceState(null,"","#"+p);}catch(e){}
   window.scrollTo(0,0);
+}
+function renderSrc(){
+  const q=sQ.trim().toLowerCase();
+  const list=TOOLVID.videos.filter(r=>{
+    if(!q)return true;
+    return (r.title+" "+r.sites.map(x=>x.name).join(" ")).toLowerCase().indexOf(q)>=0;
+  });
+  $("#sCount").textContent=arNum(list.length)+" فيديو من "+arNum(TOOLVID.videos.length);
+  $("#sList").innerHTML=list.map(r=>{
+    const cc=costClass(r.cost);
+    const sites=r.sites.length
+      ? r.sites.map(x=>`<a class="surl" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>`).join("")
+      : `<span class="vb">مفيش لينك موقع في الوصف — الفيديو نفسه بس</span>`;
+    return `<div class="tcard">
+      <div class="tch"><b>#${arNum(r.n)}</b><span class="tcost ${cc}">${esc(r.cost)}</span></div>
+      <p class="tdesc">${esc(r.title)}</p>
+      <div style="margin:2px 0 7px">${sites}</div>
+      <div class="tmeta"><a class="vopen" href="${esc(r.video)}" target="_blank" rel="noopener">افتح الفيديو ↗</a></div>
+    </div>`;
+  }).join("");
+}
+function renderMarket(){
+  $("#mRules").innerHTML=`<div class="card" style="margin-bottom:8px"><span class="lbl" style="margin:0">القواعد العملية — بنصها</span></div>`+
+    MARKET.rules.map(r=>`<div class="mcard"><h4>${esc(r.t)}</h4><p>${esc(r.q)}</p><span class="msrc">${esc(r.src)}${r.time&&r.time!=="—"?" · "+esc(r.time):""} · <a href="${esc(r.url)}" target="_blank" rel="noopener">الفيديو ↗</a></span></div>`).join("");
+  $("#mVideos").innerHTML=`<div class="card" style="margin:12px 0 8px"><span class="lbl" style="margin:0">فيديوهات المسار</span></div>`+
+    MARKET.videos.map(v=>`<div class="tcard"><div class="tch"><b>#${arNum(v.n)}</b><span class="vb b-pri">${esc(v.d)}</span>${v.note?`<span class="vb">${esc(v.note)}</span>`:""}</div><p class="tdesc">${esc(v.t)}</p><div class="tmeta"><a class="vopen" href="${esc(v.url)}" target="_blank" rel="noopener">افتح الفيديو ↗</a></div></div>`).join("");
+  $("#mCaveat").innerHTML=`<div class="card" style="margin-top:10px"><span class="lbl">قيد على المسار</span><p class="leg">${esc(MARKET.caveat)}</p></div>`;
 }
 function loadTools(){
   if(TOOLS)return;
@@ -365,9 +422,26 @@ function loadTools(){
       $("#hsub").textContent="قائمة الأدوات مش متاحة";
     });
 }
+function loadToolVideos(){
+  if(TOOLVID){subFor("src");return;}
+  fetch("./tool-videos.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(d=>{TOOLVID=d;renderSrc();subFor("src");})
+    .catch(e=>{$("#sCount").textContent="القائمة مش متاحة: "+e.message;});
+}
+function loadMarket(){
+  if(MARKET){subFor("market");return;}
+  fetch("./market.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(d=>{MARKET=d;renderMarket();subFor("market");})
+    .catch(e=>{$("#mRules").innerHTML=`<div class="card"><p class="note" style="margin:0">القواعد مش متاحة: ${esc(e.message)}</p></div>`;});
+}
 document.querySelectorAll("#ptabs button").forEach(b=>b.onclick=()=>showPanel(b.dataset.p));
 $("#tQ").oninput=e=>{tQ=e.target.value;if(TOOLS)renderTools();};
+$("#sQ").oninput=e=>{sQ=e.target.value;if(TOOLVID)renderSrc();};
 if(location.hash==="#tools")showPanel("tools");
+else if(location.hash==="#src")showPanel("src");
+else if(location.hash==="#market")showPanel("market");
 
 fetch("./sources.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
