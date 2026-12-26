@@ -407,6 +407,7 @@ function showPanel(p){
   if(p==="src")loadToolVideos();
   if(p==="market")loadMarket();
   if(p==="suggest")loadSuggest();
+  const ab=document.querySelector("#ptabs button.on"); if(ab&&ab.scrollIntoView)ab.scrollIntoView({block:"nearest",inline:"center"});
   subFor(p);
   try{history.replaceState(null,"","#"+p);}catch(e){}
   window.scrollTo(0,0);
