@@ -1,0 +1,462 @@
+{
+ "updated": "2026-12-26",
+ "note": "ملف التعليم — كل مصادر الفيديوهات اللي محمود بعتها، فيديو فيديو. الحالة: todo = لسه، doing = شغال، done = خلص. عدّل هنا والصفحة بتقرأ من الملف ده.",
+ "statuses": {
+  "todo": "لسه",
+  "doing": "شغال",
+  "done": "خلص"
+ },
+ "sources": [
+  {
+   "id": "principles",
+   "title": "مبادئ تصميم الجرافيك — Principles of Graphic Design",
+   "channel": "G. SALEM DESIGNS",
+   "url": "https://youtube.com/playlist?list=PL4xeUOr3Yk9fMuDOuggAd6NO44oIVVKWF",
+   "kind": "playlist",
+   "duration": "3:09:03",
+   "topic": "الأساس النظري: يعني إيه جرافيك ديزين، نظرية الألوان، التسلسل الهرمي، التكوين والتوازن، المساحة البيضاء، والنسبة الذهبية.\nمش تطبيق في برنامج — ده اللي بيخليك تعرف ليه التصميم شغال قبل ما تفتح فوتوشوب.",
+   "tags": [
+    "مبادئ",
+    "ألوان",
+    "تركيب"
+   ],
+   "video_count": 10,
+   "videos": [
+    {
+     "n": 1,
+     "id": "QB8A1KcAg5E",
+     "title": "What is Graphic Design - ما هو الجرافيك ديزين",
+     "duration": "12:36",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 2,
+     "id": "rZHYrjYAwIQ",
+     "title": "Principles of Graphic Design 1 - مبادىء الجرافيك ديزين * نظرية الالوان* ١",
+     "duration": "20:39",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 3,
+     "id": "41yHB4-WlhE",
+     "title": "Principles of Graphic Design 2 - مبادىء الجرافيك ديزين *التسلسل الهرمي* ٢",
+     "duration": "21:58",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 4,
+     "id": "kIAYn2W7nYI",
+     "title": "Graphic Design Principles 3 - Composition and Balance",
+     "duration": "15:40",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 5,
+     "id": "D0lPXGu1Ar8",
+     "title": "Principles of Graphic Design 4 - مبادىء الجرافيك ديزين *المساحه البيضاء و السلبيه* ٤",
+     "duration": "23:13",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 6,
+     "id": "lBu8cjPBakk",
+     "title": "Golden Ratio - شرح النسبه الذهبيه",
+     "duration": "22:11",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 7,
+     "id": "R4SArn7KQ3g",
+     "title": "ما هو الجرافيك ديزين؟",
+     "duration": "1:04:10",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 8,
+     "id": "BCaZn9FZ2Z4",
+     "title": "قاعدة مهمة جداً لكل مصمم جرافيك",
+     "duration": "3:12",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 9,
+     "id": "h2Tk2-OM4I4",
+     "title": "If You Want to Learn Graphic Design, Start Here",
+     "duration": "2:41",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 10,
+     "id": "md7k9yECnOA",
+     "title": "لو انت مصمم جرافيك - الكورس ده هيفرق معاك قوى",
+     "duration": "2:43",
+     "status": "todo",
+     "updated": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "title": "تعلم تصميمات السوشيال ميديا — دروس فوتوشوب للإعلانات",
+   "channel": "Wael Graphics",
+   "url": "https://youtube.com/playlist?list=PLFrL00Jg9Fd92mw6fbtEK5aW9QIMyBrWZ",
+   "kind": "playlist",
+   "duration": "4:13:38",
+   "topic": "تطبيق عملي في فوتوشوب: بوستات وإعلانات سوشيال ميديا، الجريد، كاروسيل إنستجرام، بوست رياضي، إمساكية رمضان، وعروض.\nده أقرب مصدر لشغل البوسترات اليومي بتاعك.",
+   "tags": [
+    "سوشيال",
+    "إعلانات",
+    "بوسترات"
+   ],
+   "video_count": 14,
+   "videos": [
+    {
+     "n": 1,
+     "id": "trMVZ3KTeak",
+     "title": "تصميم بوستات سوشيال ميديا احترافية باستخدام Grid في فوتوشوب | دليل شامل 2025",
+     "duration": "28:06",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 2,
+     "id": "fu0tJhlBj-E",
+     "title": "تعلم تصميم سوشيال ميديا بالفوتوشوب | تصميم الاعلانات 2024",
+     "duration": "16:01",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 3,
+     "id": "tQiq9kB5hbQ",
+     "title": "تعلم تصميم سوشيال ميديا بالفوتوشوب | تصميم الاعلانات 2024",
+     "duration": "12:45",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 4,
+     "id": "Oileo8Hjbzs",
+     "title": "تصميم كاروسيل انستغرام احترافي ومبهر باستخدام الفوتوشوب | تعلم تصميمات السوشيال ميديا",
+     "duration": "17:42",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 5,
+     "id": "vfkzmfnfXoA",
+     "title": "تعلم تصميم الصور الرياضية الاحترافية بالفوتوشوب",
+     "duration": "11:18",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 6,
+     "id": "7JU7pM87rLQ",
+     "title": "تصميم إعلانات سوشيال ميديا بالفوتوشوب للمبتدئين | تعلم تصميم إعلانات لمطعم برجر 2025",
+     "duration": "35:55",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 7,
+     "id": "6zUeNtXiBuM",
+     "title": "تصميم إمساكية رمضان 2025 باحترافية خطوة بخطوة باستخدام الفوتوشوب",
+     "duration": "9:26",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 8,
+     "id": "jYvrR9TeCwE",
+     "title": "تعلم تصميم سوشيال ميديا بالفوتوشوب | تصميم الاعلانات 2024 (التغذية الصحية)",
+     "duration": "18:15",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 9,
+     "id": "KYBxCobrZDk",
+     "title": "تعلم تصميم سوشيال ميديا بالفوتوشوب | تصميم الاعلانات",
+     "duration": "24:52",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 10,
+     "id": "N2i675mx-ww",
+     "title": "تعلم تصاميم السوشيال ميديا باحترافية باستخدام الارت بورد في الفوتوشوب",
+     "duration": "21:58",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 11,
+     "id": "Q3lYMXStmbE",
+     "title": "تعلم تصميم سوشيال ميديا باحترافية باستخدام الفوتوشوب",
+     "duration": "15:49",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 12,
+     "id": "GmRhrmF2WB4",
+     "title": "تعلم تصميمات السوشيال ميديا للمبتدئين بالفوتوشوب | تصميم اعلانات الاجهزة المنزلية 2025",
+     "duration": "19:45",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 13,
+     "id": "PqZrl13607M",
+     "title": "تعلم تصميم عروض رأس السنة 2025 بالفوتوشوب | تصميم الاعلانات",
+     "duration": "15:41",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 14,
+     "id": "ZW-HE4ISTvs",
+     "title": "تعلم تصميم سوشيال ميديا بالفوتوشوب | تصميم الاعلانات 2024",
+     "duration": "6:05",
+     "status": "todo",
+     "updated": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "ps-pro",
+   "title": "كورس الفوتوشوب الاحترافي — Level 02",
+   "channel": "Omar Fathy",
+   "url": "https://youtube.com/playlist?list=PLP5FY9qZlkNwTGRsi1nJMIi6u3kl0nwfl",
+   "kind": "playlist",
+   "duration": "6:22:48",
+   "topic": "أدوات فوتوشوب من جوه: الفرش، الماسكات، الريتاتش، الهيستوجرام والليفلز والكيرفز، الفلاتر اللونية، HDR، وماتش كولور.\nده اللي بيغطي قسم الريتاتش ومعالجة الصور في الدستور.",
+   "tags": [
+    "فوتوشوب",
+    "ريتاتش",
+    "ألوان"
+   ],
+   "video_count": 23,
+   "videos": [
+    {
+     "n": 1,
+     "id": "ftRRLpYu8c4",
+     "title": "أقوى كورس فوتوشوب احترافي معتمد في الوطن العربي",
+     "duration": "0:39",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 2,
+     "id": "VJpYlit-xJU",
+     "title": "1- Brushes [01] استخدام الفرش",
+     "duration": "25:00",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 3,
+     "id": "aVhtfqyrrjs",
+     "title": "2- Photoshop Symmetry Brush - رسم الزخارف التناظرية في الفوتوشوب",
+     "duration": "11:15",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 4,
+     "id": "mBWdkHXzUG0",
+     "title": "3- Custom Brushes - اصنع فرشاتك الخاصة في الفوتوشوب",
+     "duration": "11:26",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 5,
+     "id": "6ALbrIa66xs",
+     "title": "4- Brushes [02] - استخدام الفرش الجزء الثاني",
+     "duration": "38:11",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 6,
+     "id": "EH6gdkcw4ok",
+     "title": "5- Brushes Applications - تطبيقات على دروس الفرش",
+     "duration": "26:15",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 7,
+     "id": "umJM7CDVNnI",
+     "title": "6- Layer Mask استخدام الماسك في الفوتوشوب",
+     "duration": "22:28",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 8,
+     "id": "I4p1DN0ZknQ",
+     "title": "7- Layer Mask Applications تطبيقات على الماسك",
+     "duration": "20:38",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 9,
+     "id": "s2RrsqMtpaY",
+     "title": "8- Clipping Mask إظهار صورة داخل لاير أخرى - استخدام",
+     "duration": "24:40",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 10,
+     "id": "k3wTjR8M-ho",
+     "title": "9- Clipping Mask تطبيقات على الـ",
+     "duration": "19:12",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 11,
+     "id": "F7l0Gk0o-aA",
+     "title": "10- Retouching [01] كيفية إزالة شخص أو أي شىء من صورة",
+     "duration": "14:14",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 12,
+     "id": "YIXKmEKc0Co",
+     "title": "11- Retouching [02] إصلاح مشاكل الصور وإزالة العيوب",
+     "duration": "24:21",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 13,
+     "id": "VebTu7RUcIM",
+     "title": "12- Retouching [03] إصلاح الصور القديمة ومشاكل الوجه",
+     "duration": "21:28",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 14,
+     "id": "6X0wcdB7-g8",
+     "title": "13- Image Histogram - Levels - Curves احترف قراءة الرسم البياني للصورة",
+     "duration": "10:33",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 15,
+     "id": "LHx-WjBx0SA",
+     "title": "14- Levels ضبط إضاءة الصور باستخدام",
+     "duration": "22:51",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 16,
+     "id": "WyfjNbc7Yas",
+     "title": "15- Curves ضبط إضاءة الصورة باحتراف التعامل مع",
+     "duration": "15:29",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 17,
+     "id": "Pys-vk2-cDk",
+     "title": "16- Brightness and Contrast ضبط إضاءة الصور باستخدام",
+     "duration": "11:29",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 18,
+     "id": "oNfbo7S6ymM",
+     "title": "17- Black & White تأثير الأبيض و الأسود باستخدام",
+     "duration": "9:55",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 19,
+     "id": "ajIiTFIPGq4",
+     "title": "19- Photo Filter عمل تصميم وإضافة تأثير لوني عليه باستخدام",
+     "duration": "13:14",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 20,
+     "id": "_N4KfZfZN3k",
+     "title": "20- Color Lookup أضف تأثيرات الانستجرام على تصميمك في ثواني باستخدام",
+     "duration": "4:29",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 21,
+     "id": "ywNd--FwSj0",
+     "title": "21- Gradient Map أضف تأثير بوسترات الأفلام العالمية لتصميمك باستخدام",
+     "duration": "14:17",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 22,
+     "id": "X0mRs6cVt2M",
+     "title": "22- في ثواني HDR حول صورك العادية لـ",
+     "duration": "5:34",
+     "status": "todo",
+     "updated": "2026-12-26"
+    },
+    {
+     "n": 23,
+     "id": "es5mLicDXww",
+     "title": "23- Match Color عمل توافق لألوان صورة مع أخري باستخدام",
+     "duration": "15:10",
+     "status": "todo",
+     "updated": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "ai-design",
+   "title": "ازاي تستخدم الذكاء الاصطناعي وتعمل تصميمك في دقايق",
+   "channel": "Ahmed Mounir",
+   "url": "https://youtu.be/qLqQ0ozZuhg",
+   "kind": "video",
+   "duration": "14:23",
+   "topic": "فيديو واحد: استخدام الذكاء الاصطناعي عشان تطلّع فكرة أو خلفية أو تصميم كامل في دقايق.\nمفيد كأساس لسكشن البرومبت والمولّد في الدستور.",
+   "tags": [
+    "ذكاء اصطناعي",
+    "برومبت"
+   ],
+   "video_count": 1,
+   "videos": [
+    {
+     "n": 1,
+     "id": "qLqQ0ozZuhg",
+     "title": "ازاي تستخدم الذكاء الاصطناعي وتعمل تصميمك في دقايق",
+     "duration": "14:23",
+     "status": "todo",
+     "updated": "2026-12-26"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B0111">
+<title>ملف التعليم — الدستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2A000C;--bg2:#3B0111;--card:#4A0016;--gold:#C8913E;--gold2:#E3B978;--w:#FDFEFE;--m:#C9A9A9;--line:rgba(200,145,62,.28);--ok:#57C08B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#3B0111,#2A000C 60%,#220009);color:var(--w);font-family:Cairo,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;padding-bottom:28px}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.top{padding:12px 0 0}
+.top a{color:var(--gold2);text-decoration:none;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;display:inline-block}
+header{padding:14px 0 6px;text-align:center}
+.logo{font-family:Amiri,serif;font-size:34px;color:var(--gold);line-height:1.1}
+.sub{font-size:12px;color:var(--m);margin-top:4px}
+h2{font-size:18px;margin:18px 0 4px}
+p.lead{color:var(--m);font-size:12.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.lbl{font-size:12px;color:var(--gold2);font-weight:700;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chip{background:#3B0111;border:1px solid var(--line);color:var(--w);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--gold);color:#2A000C;border-color:var(--gold);font-weight:700}
+.btn{display:block;width:100%;background:var(--gold);color:#2A000C;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-weight:400;font-size:13px;padding:9px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(200,145,62,.18)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:13px}.row .v{font-size:14.5px;font-weight:700;color:var(--gold2);white-space:nowrap;direction:ltr}
+.note{font-size:11px;color:var(--m);line-height:1.7;margin:8px 0 0}
+.bar{height:7px;background:#3B0111;border-radius:99px;overflow:hidden;margin:8px 0 2px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:.25s}
+.nums{display:flex;gap:8px;text-align:center;margin:2px 0 6px}
+.nums div{flex:1;background:#3B0111;border:1px solid var(--line);border-radius:11px;padding:8px 4px}
+.nums b{display:block;font-size:17px;color:var(--gold2);line-height:1.3;direction:ltr}
+.nums span{font-size:10px;color:var(--m)}
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px}
+.src h3{font-size:15px;margin:0 0 2px;line-height:1.5;color:var(--w)}
+.src .ch{font-size:11.5px;color:var(--gold2);margin-bottom:8px}
+.src .ch span{color:var(--m)}
+.src .tp{font-size:12.3px;color:#EBD9C6;line-height:1.75;margin:8px 0 0;white-space:pre-line}
+.src .acts{display:flex;gap:8px;margin-top:10px}
+.src .acts a,.src .acts button{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 6px;font:inherit;font-size:12px;cursor:pointer;background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.src .acts a.gold{background:var(--gold);color:#2A000C;font-weight:700;border-color:var(--gold)}
+.vlist{display:none;margin-top:11px;border-top:1px solid var(--line);padding-top:4px}
+.vlist.open{display:block}
+.vrow{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.16)}
+.vrow:last-child{border-bottom:0}
+.vrow.hide{display:none}
+.vn{flex:0 0 22px;font-size:11px;color:var(--m);text-align:center;padding-top:2px}
+.vm{flex:1;min-width:0}
+.vt{color:var(--w);text-decoration:none;font-size:12.5px;line-height:1.6;display:block}
+.vt:active{color:var(--gold2)}
+.vmeta{font-size:10.5px;color:var(--m);margin-top:2px}
+.vmeta b{color:var(--gold2);font-weight:400;direction:ltr;display:inline-block}
+.vst{flex:0 0 auto;font:inherit;font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#3B0111;color:var(--m);cursor:pointer;min-width:56px}
+.vst.doing{border-color:var(--gold);color:var(--gold2);background:rgba(200,145,62,.14)}
+.vst.done{border-color:rgba(87,192,139,.55);color:#7BD9AC;background:rgba(87,192,139,.14)}
+.vrow[data-s="done"] .vt{color:var(--m)}
+footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
+footer a{color:var(--gold2);text-decoration:none}
+#err{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./index.html">↩ الدستور</a></div>
+  <header>
+    <div class="logo">ملف التعليم</div>
+    <div class="sub">كل مصدر من يوتيوب · فيديو فيديو بحالته</div>
+  </header>
+
+  <div class="card" id="sum">
+    <span class="lbl">المجموع</span>
+    <div class="nums">
+      <div><b id="nSrc">—</b><span>مصدر</span></div>
+      <div><b id="nVid">—</b><span>فيديو</span></div>
+      <div><b id="nDur">—</b><span>مدة كلية</span></div>
+      <div><b id="nDone">—</b><span>خلص</span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="note" id="sumNote">بقرأ الملف…</p>
+  </div>
+
+  <div class="chips" id="filt">
+    <button class="chip on" data-f="all">الكل</button>
+    <button class="chip" data-f="todo">لسه</button>
+    <button class="chip" data-f="doing">شغال</button>
+    <button class="chip" data-f="done">خلص</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card" id="err">
+    <span class="lbl">المحتوى مفتحش</span>
+    <p class="note" style="margin-top:0">الصفحة بتقرأ من <b style="direction:ltr;display:inline-block">learn-data.json</b> جنبها. لو فتحتها من الموبايل من غير نت أو من ملف لوحده، الملف مش هيتقرأ. افتحها من لينك الموقع.</p>
+  </div>
+
+  <footer>الحالة بتتحفظ على المتصفح ده · الأصل في learn-data.json<br><a href="./index.html">↩ رجوع للدستور</a></footer>
+</div>
+
+<script>
+const KEY="dastour.edu.v1";
+const LB={todo:"لسه",doing:"شغال",done:"خلص"};
+const NEXT={todo:"doing",doing:"done",done:"todo"};
+let DATA=null, ov={}, filt="all";
+try{ov=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){ov={};}
+const $=s=>document.querySelector(s);
+function saveOv(){try{localStorage.setItem(KEY,JSON.stringify(ov));}catch(e){}}
+function st(v){return (ov[v.id]&&ov[v.id].s)||v.status||"todo";}
+function upd(v){return (ov[v.id]&&ov[v.id].t)||v.updated;}
+function arDate(iso){
+  const d=new Date(String(iso)+"T00:00:00");
+  if(isNaN(d))return iso;
+  try{return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});}catch(e){return iso;}
+}
+function arNum(n){try{return Number(n).toLocaleString("ar-EG");}catch(e){return String(n);}}
+function durSec(d){
+  if(!d)return 0;
+  const p=String(d).split(":").map(Number);
+  if(p.length===3)return p[0]*3600+p[1]*60+p[2];
+  if(p.length===2)return p[0]*60+p[1];
+  return 0;
+}
+function fmtSec(t){
+  const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+  return h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function counts(){
+  const c={todo:0,doing:0,done:0,total:0};
+  DATA.sources.forEach(s=>s.videos.forEach(v=>{c.total++;c[st(v)]++;}));
+  return c;
+}
+function refresh(){
+  const c=counts();
+  $("#nSrc").textContent=arNum(DATA.sources.length);
+  $("#nVid").textContent=arNum(c.total);
+  $("#nDur").textContent=fmtSec(DATA.sources.reduce((a,s)=>a+durSec(s.duration),0));
+  $("#nDone").textContent=arNum(c.done);
+  $("#bar").style.width=(c.total?(c.done/c.total*100):0)+"%";
+  $("#sumNote").textContent="خلصت "+arNum(c.done)+" من "+arNum(c.total)+" · شغال على "+arNum(c.doing)+" · فاضل "+arNum(c.todo);
+  document.querySelectorAll("#filt .chip").forEach(b=>{
+    const f=b.dataset.f;
+    b.classList.toggle("on",f===filt);
+    b.textContent=(f==="all"?"الكل":LB[f])+" ("+arNum(f==="all"?c.total:c[f])+")";
+  });
+  DATA.sources.forEach(s=>{
+    if(!s._els)return;
+    const p={todo:0,doing:0,done:0};
+    s.videos.forEach(v=>p[st(v)]++);
+    s._els.done.textContent=arNum(p.done)+" / "+arNum(s.videos.length);
+    s._els.doing.textContent=arNum(p.doing);
+  });
+}
+function render(){
+  const box=$("#list");
+  box.innerHTML="";
+  DATA.sources.forEach((s,si)=>{
+    const el=document.createElement("div");
+    el.className="src";
+    const h=document.createElement("h3"); h.textContent=s.title; el.appendChild(h);
+    const ch=document.createElement("div"); ch.className="ch";
+    ch.appendChild(document.createTextNode(s.channel+" · "));
+    const sp=document.createElement("span");
+    sp.textContent=(s.kind==="playlist"?"بلاي ليست":"فيديو واحد"); ch.appendChild(sp); el.appendChild(ch);
+
+    s._els={};
+    [["عدد الفيديوهات",arNum(s.video_count),"n"],["المدة الكلية",s.duration,"d"],["خلص","","done"],["شغال","","doing"]].forEach(r=>{
+      const row=document.createElement("div"); row.className="row";
+      const k=document.createElement("div"); k.className="k"; k.textContent=r[0];
+      const v=document.createElement("div"); v.className="v"; v.textContent=r[1];
+      if(r[2]==="done"||r[2]==="doing")s._els[r[2]]=v;
+      row.appendChild(k); row.appendChild(v); el.appendChild(row);
+    });
+    const tp=document.createElement("p"); tp.className="tp"; tp.textContent=s.topic; el.appendChild(tp);
+
+    const acts=document.createElement("div"); acts.className="acts";
+    const yt=document.createElement("a"); yt.href=s.url; yt.target="_blank"; yt.rel="noopener"; yt.textContent="افتح على يوتيوب ↗"; acts.appendChild(yt);
+    const tg=document.createElement("button"); tg.type="button";
+    tg.textContent="الفيديوهات ("+arNum(s.video_count)+")"; acts.appendChild(tg);
+    el.appendChild(acts);
+
+    const vl=document.createElement("div"); vl.className="vlist"; if(si===0)vl.classList.add("open");
+    s.videos.forEach(v=>{
+      const row=document.createElement("div"); row.className="vrow";
+      const n=document.createElement("div"); n.className="vn"; n.textContent=arNum(v.n); row.appendChild(n);
+      const m=document.createElement("div"); m.className="vm";
+      const a=document.createElement("a"); a.className="vt"; a.href="https://www.youtube.com/watch?v="+v.id;
+      a.target="_blank"; a.rel="noopener"; a.textContent=v.title; m.appendChild(a);
+      const meta=document.createElement("div"); meta.className="vmeta";
+      const d=document.createElement("b"); d.textContent=v.duration; meta.appendChild(d);
+      meta.appendChild(document.createTextNode(" · آخر تحديث "+arDate(upd(v))));
+      m.appendChild(meta); row.appendChild(m);
+      const b=document.createElement("button"); b.type="button"; b.className="vst";
+      const paint=()=>{const k=st(v); b.className="vst"+(k==="todo"?"":" "+k); b.textContent=LB[k]; row.dataset.s=k;};
+      paint();
+      b.onclick=()=>{
+        ov[v.id]={s:NEXT[st(v)],t:new Date().toISOString().slice(0,10)};
+        saveOv(); paint(); refresh(); applyFilter();
+      };
+      row.appendChild(b);
+      vl.appendChild(row);
+    });
+    el.appendChild(vl);
+    tg.onclick=()=>vl.classList.toggle("open");
+    box.appendChild(el);
+  });
+  refresh(); applyFilter();
+}
+function applyFilter(){
+  document.querySelectorAll(".src").forEach((sEl,si)=>{
+    const src=DATA.sources[si];
+    const vl=sEl.querySelector(".vlist");
+    let shown=0;
+    sEl.querySelectorAll(".vrow").forEach((r,i)=>{
+      const v=src.videos[i];
+      const ok=(filt==="all")||st(v)===filt;
+      r.classList.toggle("hide",!ok); if(ok)shown++;
+    });
+    sEl.style.display=shown?"":"none";
+    if(filt!=="all"&&shown)vl.classList.add("open");
+  });
+}
+document.querySelectorAll("#filt .chip").forEach(b=>b.onclick=()=>{filt=b.dataset.f;refresh();applyFilter();});
+fetch("./learn-data.json",{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(d=>{DATA=d;$("#sumNote").textContent="";render();})
+  .catch(e=>{
+    $("#err").style.display="block";
+    $("#sumNote").textContent="المحتوى مش متاح: "+e.message;
+  });
+</script>
+</body>
+</html>
