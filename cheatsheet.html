@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B0111">
+<title>ورقة المرجع — الدستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2A000C;--bg2:#3B0111;--card:#4A0016;--gold:#C8913E;--gold2:#E3B978;--w:#FDFEFE;--m:#C9A9A9;--line:rgba(200,145,62,.28);--red:#E2566B;--ok:#57C08B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#3B0111,#2A000C 60%,#220009);color:var(--w);font-family:Cairo,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;padding-bottom:26px}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px}
+.top{padding:12px 0 0;display:flex;gap:7px;flex-wrap:wrap}
+.top a{color:var(--gold2);text-decoration:none;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;display:inline-block}
+header{padding:12px 0 4px;text-align:center}
+.logo{font-family:Amiri,serif;font-size:33px;color:var(--gold);line-height:1.1}
+.sub{font-size:12px;color:var(--m);margin-top:4px}
+.sw{position:sticky;top:0;z-index:9;padding:9px 0 8px;background:linear-gradient(180deg,#3B0111 78%,rgba(59,1,17,.92) 92%,rgba(59,1,17,0));margin:0 -14px;padding-inline:14px}
+#q{width:100%;background:#4A0016;border:1px solid var(--line);color:var(--w);border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;outline:none}
+#q::placeholder{color:#B08F8F;font-size:12.5px}
+#q:focus{border-color:var(--gold)}
+.chips{display:flex;gap:7px;margin-top:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#3B0111;border:1px solid var(--line);color:var(--w);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--gold);color:#2A000C;border-color:var(--gold);font-weight:700}
+.chip.warn.on{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:11.5px;color:var(--m);line-height:1.7;margin:6px 0 0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.sech{width:100%;display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--w);font:inherit;padding:12px 12px;cursor:pointer;text-align:right}
+.secn{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:rgba(200,145,62,.16);color:var(--gold2);font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--line)}
+.sect{font-size:14.5px;font-weight:700;flex:1;line-height:1.4}
+.secc{font-size:10.5px;color:var(--m);white-space:nowrap}
+.sech .ar{color:var(--gold);font-size:10px;transition:.2s;flex:0 0 auto}
+.sec.open .sech .ar{transform:rotate(180deg)}
+.secb{display:none;padding:0 9px 9px}
+.sec.open .secb{display:block}
+.sectools{display:flex;justify-content:flex-end;margin:0 2px 6px}
+.cpsec{font:inherit;font-size:10.5px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(200,145,62,.1);color:var(--gold2);cursor:pointer}
+.glbl{font-size:11px;color:var(--gold2);font-weight:700;display:block;margin:9px 3px 6px}
+.glbl:first-child{margin-top:2px}
+.it{background:#3B0111;border:1px solid rgba(200,145,62,.18);border-radius:11px;padding:9px 10px;margin-bottom:7px}
+.it.unv{border-color:rgba(226,86,107,.5);background:rgba(226,86,107,.08)}
+.h{display:block;font-size:13.5px;font-weight:700;color:var(--w);unicode-bidi:plaintext;line-height:1.6}
+.d{display:block;font-size:12.2px;color:#EBD9C6;line-height:1.65;margin-top:2px;unicode-bidi:plaintext}
+.ft{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:7px}
+.cp{font:inherit;font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(200,145,62,.14);color:var(--gold2);cursor:pointer}
+.cp:active{background:var(--gold);color:#2A000C}
+.bd{font-size:10px;border-radius:6px;padding:1px 7px;border:1px solid rgba(226,86,107,.55);background:rgba(226,86,107,.16);color:#F5AFB9;white-space:nowrap;font-weight:700}
+.vc{font-size:10.5px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;letter-spacing:.2px}
+.vc:active{background:var(--gold);color:#2A000C}
+.vc.many,.vc.none{color:var(--m);border-style:dashed;direction:rtl}
+.grid{display:flex;flex-wrap:wrap;gap:6px;padding:2px 2px 4px}
+.grid .vc{font-size:11px;padding:2px 7px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.lbl{font-size:12px;color:var(--gold2);font-weight:700;display:block;margin-bottom:6px}
+.leg{font-size:11.5px;color:var(--m);line-height:1.9;margin:0}
+.leg b{color:var(--gold2);font-weight:400}
+#empty{display:none}
+footer{text-align:center;font-size:10.5px;color:var(--m);padding:14px 0 6px;line-height:1.9}
+footer a{color:var(--gold2);text-decoration:none}
+#err{display:none}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#2A000C;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./index.html">↩ الدستور</a><a href="./learn.html">▶ ملف التعليم</a></div>
+  <header>
+    <div class="logo">ورقة المرجع</div>
+    <div class="sub" id="hsub">بقرأ الملف…</div>
+  </header>
+
+  <div class="sw">
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر: ٣٠٠٠×٢٠٠٠ · Ctrl+Alt+G · ظل · طباعة">
+    <div class="chips" id="filt"></div>
+    <p class="note" id="cnt"></p>
+  </div>
+
+  <div id="secs"></div>
+  <div class="card" id="empty"><span class="lbl">مفيش نتيجة</span><p class="note" style="margin:0">جرّب رقم المقاس لوحده (٣٠٠٠×٢٠٠٠)، أو كود الفيديو (THLF)، أو كلمة من الشرح.</p></div>
+
+  <div class="card">
+    <span class="lbl">يعني إيه؟</span>
+    <p class="leg">
+      <b>كود زي THLF</b> — دوس عليه يفتح الفيديو على يوتيوب.<br>
+      <b>⚠ مش متحقق</b> — البند ده مش مقتبس من فيديو في المسار، أو استنتاج. متعتمدش عليه قبل ما تجربه.<br>
+      <b>فيديوهات كتير</b> — الحمدي قاله في أكتر من فيديو، مش في واحد بعينه.<br>
+      <b>بدون كود</b> — أساسيات فوتوشوب مش من فيديو في المسار.<br>
+      وزرار <b>نسخ</b> جنب الاختصارات بينسخ المفتاح زي ما هو.
+    </p>
+  </div>
+
+  <div class="card" id="err">
+    <span class="lbl">المحتوى مفتحش</span>
+    <p class="note" style="margin-top:0">الصفحة بتقرأ من <b style="direction:ltr;display:inline-block">cheatsheet.json</b> جوه الموقع. لو فتحتها من غير نت، الملف مش هيتقرأ.</p>
+  </div>
+
+  <footer>الأصل في cheatsheet.json · من ٧٠ فيديو لأحمد حمدي<br><a href="./learn.html">▶ ملف التعليم</a> · <a href="./index.html">↩ الدستور</a></footer>
+</div>
+<div id="toast">اتنسخ</div>
+
+<script>
+const ARD="٠١٢٣٤٥٦٧٨٩";
+function nm(s){
+  return String(s==null?"":s)
+    .replace(/[٠-٩]/g,d=>ARD.indexOf(d))
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/[\u064B-\u0652\u0640]/g,"")
+    .replace(/×/g,"x").replace(/[–—]/g,"-")
+    .replace(/\s+/g," ").trim().toLowerCase();
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function arNum(n){try{return Number(n).toLocaleString("ar-EG");}catch(e){return String(n);}}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1500);}
+function copyTxt(t,label){
+  const ok=()=>toast(label||("اتنسخ: "+t));
+  const fb=()=>{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.top="-999px";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){toast("مقدرتش أنسخ");}document.body.removeChild(ta);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
+}
+
+let DATA=null, onlyUnv=false;
+const openSet=new Set(["0"]);
+const closedInSearch=new Set();
+
+function vidLink(c){
+  const full=(DATA.videos&&DATA.videos[c])||"";
+  return `<a class="vc" href="https://youtu.be/${esc(full)}" target="_blank" rel="noopener" title="${esc(full)}">${esc(c)}</a>`;
+}
+function itemHTML(it){
+  const codes=it.codes.map(vidLink).join("");
+  const many=it.many?`<span class="vc many">فيديوهات كتير</span>`:"";
+  const none=(!it.codes.length&&!it.many)?`<span class="vc none">بدون كود</span>`:"";
+  const unv=it.unverified?`<span class="bd">⚠ مش متحقق</span>`:"";
+  const cp=it.copy?`<button class="cp" type="button" data-copy="${esc(it.copy)}">⧉ نسخ</button>`:"";
+  const q=nm([it.head,it.desc,it.copy,it.codes.join(" "),it.codes.map(c=>(DATA.videos[c]||"")).join(" ")].join(" "));
+  return `<div class="it${it.unverified?" unv":""}" data-q="${esc(q)}" data-t="${esc(it.text)}">
+    <span class="h">${esc(it.head)}</span>${it.desc?`<span class="d">${esc(it.desc)}</span>`:""}
+    <div class="ft">${cp}${unv}${codes}${many}${none}</div></div>`;
+}
+
+function build(){
+  const secs=DATA.sections.slice();
+  const allCodes=Object.keys(DATA.videos||{}).sort();
+  let html="";
+  secs.forEach((s,si)=>{
+    const total=s.groups.reduce((a,g)=>a+g.items.length,0);
+    let body="";
+    s.groups.forEach(g=>{
+      if(g.name)body+=`<span class="glbl">${esc(g.name)}</span>`;
+      body+=`<div class="grp">`+g.items.map(itemHTML).join("")+`</div>`;
+    });
+    html+=`<section class="sec${openSet.has(String(si))?" open":""}" data-id="${si}" data-total="${total}">
+      <button class="sech" type="button"><span class="secn">${esc(s.num||"•")}</span><span class="sect">${esc(s.title)}</span><span class="secc">${arNum(total)} بند</span><span class="ar">▼</span></button>
+      <div class="secb"><div class="sectools"><button class="cpsec" type="button" data-sec="${si}">⧉ نسخ القسم كله</button></div>${body}</div>
+    </section>`;
+  });
+  const cg=allCodes.map(c=>`<a class="vc" href="https://youtu.be/${esc(DATA.videos[c])}" target="_blank" rel="noopener" data-q="${esc(nm(c+" "+DATA.videos[c]))}" title="${esc(DATA.videos[c])}">${esc(c)}</a>`).join("");
+  html+=`<section class="sec" data-id="codes" data-total="${allCodes.length}" data-unit="فيديو">
+    <button class="sech" type="button"><span class="secn">▶</span><span class="sect">كل أكواد الفيديوهات</span><span class="secc">${arNum(allCodes.length)} فيديو</span><span class="ar">▼</span></button>
+    <div class="secb"><div class="grid" id="codeGrid">${cg}</div></div>
+  </section>`;
+  $("#secs").innerHTML=html;
+
+  document.querySelectorAll(".sech").forEach(b=>b.onclick=()=>{
+    const sec=b.closest(".sec"), id=sec.dataset.id;
+    const filtering=!!nm($("#q").value)||onlyUnv;
+    if(filtering){
+      if(sec.classList.contains("open")){sec.classList.remove("open");closedInSearch.add(id);}
+      else{sec.classList.add("open");closedInSearch.delete(id);}
+      return;
+    }
+    sec.classList.toggle("open");
+    if(sec.classList.contains("open"))openSet.add(id);else openSet.delete(id);
+  });
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=e=>{e.stopPropagation();copyTxt(b.dataset.copy);});
+  document.querySelectorAll(".cpsec").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const sec=b.closest(".sec");
+    const lines=[...sec.querySelectorAll(".it")].filter(x=>x.style.display!=="none")
+      .map(x=>"• "+x.dataset.t+(x.classList.contains("unv")?"  [مش متحقق]":""));
+    copyTxt(lines.join("\n"),"اتنسخ القسم ("+arNum(lines.length)+" بند)");
+  });
+
+  const tot=DATA.totals||{};
+  $("#hsub").textContent=arNum(tot.items||0)+" بند · "+arNum(DATA.sections.length)+" أقسام · "+arNum(tot.videos||0)+" فيديو";
+  $("#filt").innerHTML=`<button class="chip on" type="button" data-f="all">الكل (${arNum(tot.items||0)})</button>
+    <button class="chip warn" type="button" data-f="unv">⚠ مش متحقق (${arNum(tot.unverified||0)})</button>`;
+  document.querySelectorAll("#filt .chip").forEach(b=>b.onclick=()=>{
+    onlyUnv=(b.dataset.f==="unv");
+    document.querySelectorAll("#filt .chip").forEach(x=>x.classList.toggle("on",x===b));
+    closedInSearch.clear();
+    apply();
+  });
+  $("#cnt").textContent=DATA.meta||"";
+  apply();
+}
+
+function apply(){
+  const toks=nm($("#q").value).split(" ").filter(Boolean);
+  const filtering=toks.length>0||onlyUnv;
+  let total=0, shown=0;
+  document.querySelectorAll(".sec").forEach(sec=>{
+    let n=0;
+    sec.querySelectorAll(".it").forEach(it=>{
+      const okT=toks.every(t=>(it.dataset.q||"").indexOf(t)>=0);
+      const okU=!onlyUnv||it.classList.contains("unv");
+      const show=okT&&okU;
+      it.style.display=show?"":"none";
+      if(show)n++;
+    });
+    sec.querySelectorAll(".grp").forEach(g=>{
+      const vis=[...g.querySelectorAll(".it")].some(x=>x.style.display!=="none");
+      g.style.display=vis?"":"none";
+      const lbl=g.previousElementSibling;
+      if(lbl&&lbl.classList.contains("glbl"))lbl.style.display=vis?"":"none";
+    });
+    if(sec.dataset.id==="codes"){
+      sec.querySelectorAll("#codeGrid .vc").forEach(a=>{
+        const ok=toks.every(t=>(a.dataset.q||"").indexOf(t)>=0);
+        a.style.display=ok?"":"none";
+        if(ok)n++;
+      });
+    }
+    const tot=+sec.dataset.total;
+    const unit=sec.dataset.unit||"بند";
+    sec.querySelector(".secc").textContent=filtering?arNum(n)+" من "+arNum(tot):arNum(tot)+" "+unit;
+    sec.style.display=n?"":"none";
+    if(filtering)sec.classList.toggle("open",n>0&&!closedInSearch.has(sec.dataset.id));
+    else sec.classList.toggle("open",openSet.has(sec.dataset.id));
+    total+=n;
+    if(n)shown++;
+  });
+  if(filtering)$("#cnt").textContent=arNum(total)+" نتيجة في "+arNum(shown)+" قسم · من "+arNum((DATA.totals||{}).items||0)+" بند";
+  else $("#cnt").textContent=DATA.meta||"";
+  $("#empty").style.display=total?"none":"block";
+}
+
+$("#q").addEventListener("input",()=>{closedInSearch.clear();apply();});
+fetch("./cheatsheet.json",{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(d=>{DATA=d;build();})
+  .catch(e=>{$("#err").style.display="block";$("#hsub").textContent="المحتوى مش متاح: "+e.message;});
+</script>
+</body>
+</html>
