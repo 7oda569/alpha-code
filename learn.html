@@ -151,7 +151,7 @@ function refresh(){
     if(!s._els)return;
     const p={todo:0,doing:0,done:0};
     s.videos.forEach(v=>p[st(v)]++);
-    s._els.done.textContent=arNum(p.done)+" / "+arNum(s.videos.length);
+    s._els.done.textContent=arNum(p.done)+" من "+arNum(s.videos.length);
     s._els.doing.textContent=arNum(p.doing);
   });
 }
@@ -172,6 +172,7 @@ function render(){
       const row=document.createElement("div"); row.className="row";
       const k=document.createElement("div"); k.className="k"; k.textContent=r[0];
       const v=document.createElement("div"); v.className="v"; v.textContent=r[1];
+      if(r[2]==="done")v.dir="rtl";
       if(r[2]==="done"||r[2]==="doing")s._els[r[2]]=v;
       row.appendChild(k); row.appendChild(v); el.appendChild(row);
     });
@@ -211,6 +212,7 @@ function render(){
   refresh(); applyFilter();
 }
 function applyFilter(){
+  let total=0;
   document.querySelectorAll(".src").forEach((sEl,si)=>{
     const src=DATA.sources[si];
     const vl=sEl.querySelector(".vlist");
@@ -221,8 +223,15 @@ function applyFilter(){
       r.classList.toggle("hide",!ok); if(ok)shown++;
     });
     sEl.style.display=shown?"":"none";
+    total+=shown;
     if(filt!=="all"&&shown)vl.classList.add("open");
   });
+  let em=document.getElementById("empty");
+  if(!total){
+    if(!em){em=document.createElement("div");em.id="empty";em.className="card";em.style.textAlign="center";$("#list").appendChild(em);}
+    em.textContent="مفيش فيديو بالحالة دي — "+(filt==="todo"?"كل حاجة بدأت":"لسه محدّدش حاجة هنا")+".";
+    em.style.display="block";
+  }else if(em){em.style.display="none";}
 }
 document.querySelectorAll("#filt .chip").forEach(b=>b.onclick=()=>{filt=b.dataset.f;refresh();applyFilter();});
 fetch("./learn-data.json",{cache:"no-store"})
