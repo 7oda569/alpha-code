@@ -63,15 +63,40 @@ footer a{color:var(--gold2);text-decoration:none}
 #err{display:none}
 .leg{font-size:11px;color:var(--m);line-height:1.9;margin:0}
 .leg b{color:var(--gold2);font-weight:400}
+.tabs2{display:flex;gap:8px;margin:4px 0 12px}
+.tabs2 button{flex:1;background:#3B0111;border:1px solid var(--line);color:var(--m);border-radius:11px;padding:9px 6px;font:inherit;font-size:13px;cursor:pointer}
+.tabs2 button.on{background:var(--gold);color:#2A000C;border-color:var(--gold);font-weight:700}
+.tcard{border:1px solid rgba(200,145,62,.22);border-radius:12px;padding:10px 11px;margin-bottom:8px;background:var(--card)}
+.tch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tch b{font-size:13.5px;color:var(--w);font-weight:700}
+.tdesc{font-size:12.4px;color:#EBD9C6;line-height:1.7;margin:5px 0 7px}
+.tnote{font-size:11px;color:var(--m);line-height:1.7;margin:7px 0 0;border-top:1px dashed rgba(200,145,62,.16);padding-top:6px}
+.tmeta{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.tcost{font-size:10.5px;border-radius:6px;padding:1px 7px;border:1px solid var(--line);color:var(--gold2);background:rgba(200,145,62,.12)}
+.tcost.free{color:#7BD9AC;border-color:rgba(87,192,139,.42);background:rgba(87,192,139,.14)}
+.tcost.paid{color:#E88A98;border-color:rgba(226,86,107,.35);background:rgba(226,86,107,.12)}
+.vsrc{font-size:11px;color:var(--m);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.b-warn{background:rgba(226,86,107,.16);color:#E88A98;border-color:rgba(226,86,107,.45)}
+.ncard{border:1px solid var(--gold);border-radius:12px;padding:10px 11px;margin-bottom:8px;background:rgba(200,145,62,.08)}
+.ncard p{margin:0;font-size:12.4px;line-height:1.75;color:#F3E7D8}
+.ncard a{display:inline-block;margin-top:7px;font-size:11px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+#tQ{margin-bottom:9px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="./index.html">↩ الدستور</a> <a href="./cheatsheet.html">▤ ورقة المرجع</a></div>
+  <div class="top"><a href="./index.html">↩ الدستور</a></div>
   <header>
     <div class="logo">ملف التعليم</div>
     <div class="sub" id="hsub">بقرأ الملف…</div>
   </header>
+
+  <div class="tabs2" id="ptabs">
+    <button type="button" data-p="learn" class="on">ملف التعليم</button>
+    <button type="button" data-p="tools">أدوات</button>
+  </div>
+
+  <div id="p-learn">
 
   <div class="card" id="sum">
     <span class="lbl">المجموع — كل المصادر</span>
@@ -105,8 +130,27 @@ footer a{color:var(--gold2);text-decoration:none}
     <span class="lbl">المحتوى مفتحش</span>
     <p class="note" style="margin-top:0">الصفحة بتقرأ من <b style="direction:ltr;display:inline-block">sources.json</b> جوه الموقع. لو فتحتها من غير نت، الملف مش هيتقرأ.</p>
   </div>
+  </div>
 
-  <footer>الأصل في sources.json · التقدّم على المتصفح ده<br><a href="./cheatsheet.html">▤ ورقة المرجع</a> · <a href="./index.html">↩ رجوع للدستور</a></footer>
+  <div id="p-tools" style="display:none">
+    <div class="card">
+      <span class="lbl">أهم ٥ حاجات من القائمة</span>
+      <div id="notes"><p class="note" style="margin:0">بقرأ…</p></div>
+    </div>
+    <div class="card">
+      <span class="lbl">دوّر على أداة</span>
+      <input id="tQ" type="search" placeholder="اسم، أو كلام زي فونت / موك أب / فيديو…">
+      <div class="chips" id="tCats" style="margin-bottom:0"></div>
+    </div>
+    <p class="note" id="tCount" style="margin:0 0 8px"></p>
+    <div id="tList"></div>
+    <div class="card" id="tErr" style="display:none">
+      <span class="lbl">القائمة مفتحتش</span>
+      <p class="note" style="margin-top:0">الصفحة بتقرأ من <b style="direction:ltr;display:inline-block">tools.json</b> جوه الموقع.</p>
+    </div>
+  </div>
+
+  <footer>الأصل في sources.json · التقدّم على المتصفح ده<br><a href="./index.html">↩ رجوع للدستور</a></footer>
 </div>
 
 <script>
@@ -170,7 +214,7 @@ function fillBody(acc){
 }
 function render(){
   const V=DATA.videos, all=counts(V);
-  $("#hsub").textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(all.total)+" فيديو · فيديو فيديو";
+  if($("#p-tools").style.display==="none"){$("#hsub").textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(all.total)+" فيديو · فيديو فيديو";}else{subFor("tools");}
   $("#nVid").textContent=arNum(all.total);
   $("#nDur").textContent=fmtSec(DATA.totals.duration_seconds||0);
   $("#nDone").textContent=arNum(all.done);
@@ -235,6 +279,93 @@ function render(){
   if(!any){em.style.display="block";em.textContent="مفيش فيديو بالفلتر ده في المصدر ده.";}
   else em.style.display="none";
 }
+/* ===== قسم الأدوات ===== */
+let TOOLS=null, tCat="all", tQ="";
+const CATLABEL={"صور وستوك":"صور وستوك","موك أب":"موك أب","فونتات":"فونتات","أدوات AI — صور":"AI صور","أدوات AI — فيديو":"AI فيديو","برامج وأدوات":"برامج وأدوات"};
+const CATORDER=["صور وستوك","موك أب","فونتات","أدوات AI — صور","أدوات AI — فيديو","برامج وأدوات"];
+function costClass(c){
+  c=String(c||"");
+  if(c.indexOf("مجان")===0)return "free";
+  if(c.indexOf("مدفوع")===0)return "paid";
+  return "";
+}
+function toolByName(name){
+  if(!TOOLS)return null;
+  const n=String(name).trim(), L=TOOLS["أدوات"];
+  return L.find(t=>t["الاسم"]===n)||L.find(t=>t["الاسم"].indexOf(n)===0)||null;
+}
+function renderNotes(){
+  const box=$("#notes");
+  if(!TOOLS)return;
+  const notes=TOOLS.notes_for_mahmoud||[];
+  box.innerHTML=notes.map(n=>{
+    const parts=String(n).split(" — ");
+    const head=parts[0], rest=parts.slice(1).join(" — ");
+    const t=toolByName(head);
+    return `<div class="ncard"><p><b style="color:var(--gold2)">${esc(head)}</b>${rest?" — "+esc(rest):""}</p>${t?`<a href="${esc(t["اللينك"])}" target="_blank" rel="noopener">افتح ${esc(t["الاسم"])} ↗</a>`:""}</div>`;
+  }).join("")||`<p class="note" style="margin:0">مفيش ملاحظات.</p>`;
+}
+function renderTools(){
+  const cats=TOOLS["أدوات"], counts={};
+  cats.forEach(t=>counts[t["فئة"]]=(counts[t["فئة"]]||0)+1);
+  $("#tCats").innerHTML=[["all","الكل",cats.length]]
+    .concat(CATORDER.filter(c=>counts[c]).map(c=>[c,CATLABEL[c]||c,counts[c]]))
+    .map(c=>`<button type="button" class="chip${tCat===c[0]?" on":""}" data-cat="${esc(c[0])}">${esc(c[1])} (${arNum(c[2])})</button>`).join("");
+  document.querySelectorAll("#tCats .chip").forEach(b=>b.onclick=()=>{tCat=b.dataset.cat;renderTools();});
+  const q=tQ.trim().toLowerCase();
+  const list=cats.filter(t=>{
+    if(tCat!=="all"&&t["فئة"]!==tCat)return false;
+    if(!q)return true;
+    return (t["الاسم"]+" "+t["بيديك"]+" "+t["ملاحظة"]+" "+(CATLABEL[t["فئة"]]||"")).toLowerCase().indexOf(q)>=0;
+  });
+  $("#tCount").textContent=list.length?(arNum(list.length)+" أداة من "+arNum(cats.length)):"مفيش نتيجة — جرّب كلمة تانية.";
+  $("#tList").innerHTML=list.map(t=>{
+    const un=t["متحقق"]===false, cc=costClass(t["التكلفة"]);
+    return `<div class="tcard">
+      <div class="tch"><b>${esc(t["الاسم"])}</b><span class="vb b-pri">${esc(CATLABEL[t["فئة"]]||t["فئة"])}</span>${un?'<span class="vb b-warn">⚠ متحققش</span>':""}</div>
+      <p class="tdesc">${esc(t["بيديك"])}</p>
+      <div class="tmeta">
+        <span class="tcost ${cc}">${esc(t["التكلفة"])}</span>
+        <a class="vopen" href="${esc(t["اللينك"])}" target="_blank" rel="noopener">افتح ↗</a>
+        ${t["فيديو"]?`<a class="vsrc" href="https://youtu.be/${esc(t["فيديو"])}" target="_blank" rel="noopener">المصدر ↗</a>`:""}
+      </div>
+      ${t["ملاحظة"]?`<p class="tnote">${esc(t["ملاحظة"])}</p>`:""}
+    </div>`;
+  }).join("");
+}
+function subFor(p){
+  const h=$("#hsub");
+  if(p==="tools"){
+    h.textContent=TOOLS?(arNum(TOOLS["أدوات"].length)+" أداة · "+arNum([...new Set(TOOLS["أدوات"].map(t=>t["فئة"]))].length)+" فئات · لينك لكل واحدة"):"بقرأ قائمة الأدوات…";
+  }else if(DATA){
+    const c=counts(DATA.videos);
+    h.textContent=arNum(DATA.sources.length)+" مصادر · "+arNum(c.total)+" فيديو · فيديو فيديو";
+  }
+}
+function showPanel(p){
+  document.querySelectorAll("#ptabs button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  $("#p-learn").style.display=p==="learn"?"":"none";
+  $("#p-tools").style.display=p==="tools"?"":"none";
+  if(p==="tools")loadTools();
+  subFor(p);
+  try{history.replaceState(null,"",p==="tools"?"#tools":"#learn");}catch(e){}
+  window.scrollTo(0,0);
+}
+function loadTools(){
+  if(TOOLS)return;
+  fetch("./tools.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(d=>{TOOLS=d;renderNotes();renderTools();subFor("tools");})
+    .catch(e=>{
+      $("#tErr").style.display="block";
+      $("#notes").innerHTML=`<p class="note" style="margin:0">القائمة مش متاحة: ${esc(e.message)}</p>`;
+      $("#hsub").textContent="قائمة الأدوات مش متاحة";
+    });
+}
+document.querySelectorAll("#ptabs button").forEach(b=>b.onclick=()=>showPanel(b.dataset.p));
+$("#tQ").oninput=e=>{tQ=e.target.value;if(TOOLS)renderTools();};
+if(location.hash==="#tools")showPanel("tools");
+
 fetch("./sources.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
   .then(d=>{DATA=d;render();})
