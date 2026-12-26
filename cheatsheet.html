@@ -221,7 +221,7 @@ function apply(){
     });
     if(sec.dataset.id==="codes"){
       sec.querySelectorAll("#codeGrid .vc").forEach(a=>{
-        const ok=toks.every(t=>(a.dataset.q||"").indexOf(t)>=0);
+        const ok=!onlyUnv&&toks.every(t=>(a.dataset.q||"").indexOf(t)>=0);
         a.style.display=ok?"":"none";
         if(ok)n++;
       });
