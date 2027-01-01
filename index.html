@@ -292,47 +292,21 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 </section>
 <section id="s-prompt">
   <h2><span class="n">القسم ٥</span>مولّد البرومبت</h2>
-  <p class="lead">برومبت إنجليزي ب٨ أقسام بالترتيب، واقعي مش كرتوني، ومن غير نص جوه الصورة، وبيسيب مساحة فاضية للنص العربي اللي بيتحط بعدين في فوتوبيا أو كانفا. الفكرة عربي، والبرومبت إنجليزي، ومتخلطهمش.</p>
+  <p class="lead">برومبت إنجليزي بترتيب الباك: نوع الصورة ← الموضوع ← المكان ← الإضاءة ← الكاميرا ← التكوين ← الألوان ← الخلفية. من غير نص جوه الصورة، ومساحة النص العربي بتتحط طبقة بعدين في فوتوبيا أو كانفا.</p>
+  <p class="note" style="margin:-6px 0 12px">كل قيمة في القسم ده من باك بيكسلز <span class="num">1.0.0</span> — اتقاس <span class="num">١ يناير ٢٠٢٧</span> على سيرفر محمود وPollinations. اللي مقاس عليه بادج «مقاس»، واللي اجتهاد عليه «قاعدة».</p>
 
   <div class="card">
     <span class="lbl">القالب</span>
-    <select id="pTpl">
-      <option value="editorial" selected>editorial · ستيل لايف بهدوء واقعي</option>
-      <option value="flat-swiss">flat-swiss · جرافيك مسطح</option>
-      <option value="vector-poster">vector-poster · فيكتور بوستر</option>
-      <option value="3d-studio">3d-studio · رندر استوديو</option>
-      <option value="sports-matchday">sports-matchday · ماتش دايت</option>
-      <option value="negative-space">negative-space · الخلفية هي البطل</option>
-      <option value="product-shot">product-shot · برودكت</option>
-      <option value="portrait">portrait · بورتريه</option>
-    </select>
-    <span class="lbl">نوع التصميم</span>
-    <select id="pType">
-      <option value="poster">بوستر · 4:5</option>
-      <option value="story">ستوري · 9:16</option>
-      <option value="thumb">ثمنيل يوتيوب · 16:9</option>
-      <option value="social">بوست سوشيال · 1:1</option>
-      <option value="pack">باكجنج · 1:1</option>
-    </select>
+    <select id="pTpl"></select>
+    <span class="lbl">نسبة الأبعاد</span>
+    <select id="pType"></select>
+    <span class="lbl">المزوّد</span>
+    <select id="pProv"></select>
     <span class="lbl">الموضوع</span>
-    <input id="pTopic" value="a football player on a floodlit pitch at night" placeholder="الموضوع بالإنجليزي">
+    <textarea id="pSubject" rows="2" dir="ltr" style="text-align:left">a single vintage film camera resting on a dark walnut desk</textarea>
     <p class="note" style="margin:4px 0 0">الموضوع بالإنجليزي. العربي بيدوّش الموديل، ومكانه طبقة النص بعدين.</p>
-    <span class="lbl">المود</span>
-    <select id="pMood">
-      <option value="cinematic">سينمائي</option>
-      <option value="clean">نظيف</option>
-      <option value="luxury">فخم</option>
-      <option value="sport">رياضي</option>
-      <option value="warm">حنين</option>
-      <option value="dark">غامق</option>
-    </select>
-    <span class="lbl">مساحة النص الفاضية</span>
-    <select id="pSpace">
-      <option value="up">فوق</option>
-      <option value="down" selected>تحت</option>
-      <option value="right">يمين</option>
-      <option value="left">شمال</option>
-    </select>
+    <span class="lbl">التكوين</span>
+    <select id="pComp"></select>
     <button class="btn" id="pGen">ولّد البرومبت</button>
     <div class="out" id="pLen"></div>
   </div>
@@ -341,106 +315,16 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <span class="lbl">البرومبت</span>
     <textarea id="pOut" readonly></textarea>
     <button class="btn ghost" id="pCopy">انسخ</button>
-    <p class="note" id="pTip">النص العربي مش جوه البرومبت. مساحة النص بتتحط طبقة بعدين في فوتوبيا أو كانفا، والبرومبت بيسيبها فاضية.</p>
+    <div id="pLint"></div>
   </div>
 
-  <div class="card">
-    <span class="lbl">بنية البرومبت · ٨ أقسام بالترتيب</span>
-    <p class="note" style="margin-top:0">الترتيب من دليل Black Forest Labs الرسمي (FLUX): حط الأول اللي يهم. اللي في أول جملة بيتنفّذ أكتر.</p>
-    <table class="tbl">
-      <tr><td style="width:50%"><b>النوع والستايل</b> · بيحدد نوع الصورة قبل أي حاجة</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">Editorial still-life photograph</span></td></tr>
-      <tr><td><b>الموضوع</b> · مين أو إيه، وبعمل إيه</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">a single vintage film camera resting on a dark walnut desk</span></td></tr>
-      <tr><td><b>المكان</b> · بيغيّر المزاج أكتر من أي حاجة</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">in a quiet studio with a concrete wall</span></td></tr>
-      <tr><td><b>الإضاءة</b> · المصدر + الاتجاه + الطبع</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">single soft window light from the left, deep shadows</span></td></tr>
-      <tr><td><b>الكاميرا</b> · الإحساس والعمق</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">35mm lens at f2.8, shallow depth of field</span></td></tr>
-      <tr><td><b>التكوين</b> · فين المساحة الفاضية بالظبط</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">subject in the left third, generous empty space on the right</span></td></tr>
-      <tr><td><b>الألوان</b> · ٢ أو ٣ ألوان بأساميها</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">warm amber and deep teal palette</span></td></tr>
-      <tr><td><b>الخلفية</b> · بتخلي النص يقرا بعدين</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">plain uncluttered background</span></td></tr>
-    </table>
-    <p class="note">الطول الحلو <span class="num">350–700</span> حرف. فوق <span class="num">900</span> الالتزام بيقل: وصف <span class="num">900</span> حرف رجّع صورة عامة مش محددة. <span class="kind m">مقاس</span></p>
-  </div>
-
-  <div class="card">
-    <span class="lbl">ست قواعد صلبة · كل واحدة بدليلها</span>
-
-    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
-      <div style="font-size:12.6px;line-height:1.75"><b>١. مفيش نص في الصورة، عربي ولا إنجليزي.</b> <span class="kind r">قاعدة</span></div>
-      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">طلب كلمة «افتتاح» على موديل مجاني رجّع خط مش مفهوم شبه الكاليجرافي. وطلب ورقة فيها مساحة عنوان رجّع ورقة مليانة سطور نص مكسّر. وعلى السيرفر، الموديل كتب <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">Nartion</span> على جسم الكاميرا من نفسه.</div>
-    </div>
-
-    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
-      <div style="font-size:12.6px;line-height:1.75"><b>٢. متخليش ورقة أو لافتة أو شاشة هي الموضوع.</b> <span class="kind r">قاعدة</span></div>
-      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">الموديل بيحشوها نص وهمي. اطلب خلفية مجرّدة ومساحة فاضية بدلها.</div>
-    </div>
-
-    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
-      <div style="font-size:12.6px;line-height:1.75"><b>٣. الاستبعاد يتكتب كطلب إيجابي.</b> <span class="kind r">قاعدة</span></div>
-      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px"><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">plain uncluttered background</span> بدل <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">no text, no watermark</span>. المزوّدين المجانيين مش بينفّذوا نيجاتيف أصلًا: <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">flux-1-schnell</span> على السيرفر سكيما الإدخال عنده <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">prompt</span> و <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">steps</span> بس. <span class="kind m">مقاس</span></div>
-    </div>
-
-    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
-      <div style="font-size:12.6px;line-height:1.75"><b>٤. مفيش tags جودة.</b> <span class="kind r">قاعدة</span></div>
-      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px"><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">masterpiece · 8k · best quality · ultra detailed</span> بترمي مساحة من غير فايدة، ونفس دليل FLUX بيقول احذفها.</div>
-    </div>
-
-    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
-      <div style="font-size:12.6px;line-height:1.75"><b>٥. اتجاه الإضاءة تقريبي.</b> <span class="kind r">قاعدة</span></div>
-      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">نفس الوصف بالحرف: السيرفر حطّ النور شمال، والمزوّد التاني حطّه يمين. لو الاتجاه هو الفكرة، راجعه بعينك أو ظبطه في المحرر. <span class="kind m">مقاس</span></div>
-    </div>
-
-    <div style="padding:9px 0">
-      <div style="font-size:12.6px;line-height:1.75"><b>٦. الفكرة عربي، والبرومبت إنجليزي، ومتخلطهمش.</b> <span class="kind r">قاعدة</span></div>
-      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">الخلط بيدوّش الموديل. العربي مكانه طبقة النص بعدين.</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <span class="lbl">جدول النِسَب · المقاسات الفعلية مش المخمّنة</span>
-    <p class="note" style="margin-top:0">أغلب الموديلات المجانية ليها سقف مساحة <span class="num">589,824</span> بكسل، يعني <span class="num">768×768</span>. طلب <span class="num">1024×1024</span> رجّع <span class="num">768×768</span>، وطلب <span class="num">768×1024</span> رجّع <span class="num">665×886</span>. <span class="kind m">مقاس</span> ١ يناير ٢٠٢٧</p>
-    <table class="tbl">
-      <tr><td style="width:58px"><b>النسبة</b></td><td><b>الاستخدام</b></td><td><b>اللي بيطلع فعلًا</b></td></tr>
-      <tr><td><span class="num">1:1</span></td><td>بوست إنستجرام</td><td><span class="num">768×768</span></td></tr>
-      <tr><td><span class="num">4:5</span></td><td>بوست طولي</td><td><span class="num">686×858</span></td></tr>
-      <tr><td><span class="num">3:4</span></td><td>بوستر صغير</td><td><span class="num">665×886</span></td></tr>
-      <tr><td><span class="num">2:3</span></td><td>بوستر مطبوع</td><td><span class="num">627×941</span></td></tr>
-      <tr><td><span class="num">9:16</span></td><td>ستوري / ريلز</td><td><span class="num">576×1024</span></td></tr>
-      <tr><td><span class="num">1:1.414</span></td><td>A4</td><td><span class="num">645×912</span></td></tr>
-      <tr><td><span class="num">16:9</span></td><td>ثمنيل يوتيوب</td><td><span class="num">1024×576</span></td></tr>
-      <tr><td><span class="num">21:9</span></td><td>بانر عريض</td><td><span class="num">1172×502</span></td></tr>
-    </table>
-    <p class="note">المولّد فوق بيحسب المقاس من السقف، فبيطلع فرق بكسل أو اتنين عن اللي المزوّد بيرجّعه. الجدول ده هو المقاس الحقيقي.</p>
-  </div>
-
-  <div class="card">
-    <span class="lbl">القوالب الجاهزة · ٨</span>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">editorial</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">ستيل لايف بهدوء واقعي، إضاءة نافذة واحدة، خامات حقيقية.</div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">flat-swiss</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">جرافيك مسطح، لونين وأوف وايت، صفر عمق وصفر ظل اتجاهي.</div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">vector-poster</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">فيكتور بأشكال جريئة وحدود نضيفة، تلات ألوان بتباين عالي.</div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">3d-studio</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">رندر 3D بخامات مطفيّة، سوفت بوكس من فوق يمين، تدرّج ناعم.</div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">sports-matchday</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">ماتش دايت، كشافات ستاد من فوق وتباين عالي.</div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">negative-space</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">الخلفية هي البطل، حوالي <span class="num">85%</span> من الكادر فاضي. <span class="kind r">قاعدة</span></div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">product-shot</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">برودكت على سطح نضيف، إضاءة استوديو، حدة كاملة.</div></div>
-    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">portrait</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">بورتريه إيديتوري بملمس بشرة طبيعي، عمق ميدان ضحل.</div></div>
-    <p class="note"><b>sports-matchday</b>: ممنوع تطلب شعارات أو أسامي فرق أو نتيجة. الشعارات والأسامي بتطلع مكسّرة، وبتتركّب طبقات بعدين. <b>negative-space</b>: الخلفية اللي النص هو بطلها.</p>
-    
-  </div>
-
-  <div class="card">
-    <span class="lbl">ملاحظات المزوّدين · اتقاس ١ يناير ٢٠٢٧</span>
-    <div style="font-size:11.5px;color:var(--m);line-height:1.85">
-      <div>· موديل Pollinations مش <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">flux</span>، هو <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">sana</span>. <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">GET /models</span> رجّع <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">["sana"]</span>، والـEXIF فيه <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">"model":"sana"</span>. <span class="kind m">مقاس</span></div>
-      <div>· الشعار محروق في الصورة حتى مع <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">nologo=true</span>. أي صورة من هناك لازم تتقص قبل التسليم. <span class="kind m">مقاس</span></div>
-      <div>· السيرفر بيدي <span class="num">1024×1024</span> مربّع بس، وبيرفض <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">seed</span> و <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">steps</span> و <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">negative_prompt</span>. <span class="kind m">مقاس</span></div>
-      <div>· موديلات FLUX 2 على السيرفر مش شغالة بالـJSON الحالي، محتاجة <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">multipart</span>. اتقاس: <span class="num">502</span>. <span class="kind m">مقاس</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <span class="lbl">نموذج البرومبت النهائي</span>
-    <div dir="ltr" style="direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.75;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;unicode-bidi:isolate">Editorial photograph with a quiet, real feel · a single vintage film camera resting on a dark walnut desk · in a quiet studio with a concrete wall · single soft window light from the left, deep shadows · 35mm lens at f2.8, shallow depth of field · subject in the lower two thirds, generous plain space in the upper third · muted earth tones with one warm accent · plain uncluttered background</div>
-    <p class="note">بعده: مساحة فاضية فوق ← النص العربي طبقة في فوتوبيا أو المحرر ← التصدير.</p>
-  </div>
-
+  <div class="card"><span class="lbl">بنية البرومبت · ١٠ أقسام بالترتيب</span><div id="pkSecs"></div></div>
+  <div class="card"><span class="lbl">القواعد العشر</span><div id="pkRules"></div></div>
+  <div class="card"><span class="lbl">جدول النِسَب</span><div id="pkAspect"></div></div>
+  <div class="card"><span class="lbl">القوالب الثمانية · القيم الافتراضية</span><div id="pkPresets"></div></div>
+  <div class="card"><span class="lbl">الاستبعاد يتكتب كطلب إيجابي</span><div id="pkExcl"></div></div>
+  <div class="card"><span class="lbl">المزوّدين</span><div id="pkProv"></div></div>
+  <div class="card"><span class="lbl">نموذج البرومبت النهائي</span><div id="pkSample"></div></div>
   <div class="card">
     <span class="lbl">اللي مش داخل القسم</span>
     <div style="font-size:11.5px;color:var(--m);line-height:1.85">
@@ -449,6 +333,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
       <div>· مفيش وعود بتعديل صورة موجودة (image-to-image)، مش متاح على المزوّدين المجانيين.</div>
     </div>
   </div>
+  <div class="card"><span class="lbl">المصادر</span><div id="pkSrc"></div></div>
 </section>
 
 <section id="s-gen">
@@ -506,6 +391,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
 <div id="toast">تم النسخ</div>
+<script id="packData" type="application/json">{"id":"pixexls.prompt-pack","version":"1.0.0","lang":"ar-en","measuredAt":"2027-01-01","measuredBy":"قياس مباشر على المنشور https://7oda569.github.io/pixexls/ ومزوّدي الصور المجانيين (سيرفر محمود + Pollinations). كل رقم هنا اتقاس، مش منقول.","providers":{"worker-flux":{"id":"worker-flux","ar":"سيرفر محمود (Cloudflare Workers AI · flux-1-schnell)","en":"Mahmoud's Worker (Workers AI · flux-1-schnell)","priority":1,"constraints":{"maxChars":2048,"sizes":[[1024,1024]],"aspects":["1:1"],"negative":false,"seed":false,"steps":false,"widthHeight":false},"measured":{"ms":1387,"bytes":394221,"size":"1024×1024","at":"2027-01-01","image":"/downloads/prompt-ai/test-C-worker.jpg"},"quota":{"neuronsPerDay":10000,"neuronsPerImage":259,"imagesPerDayReal":"≈38","imagesPerDayShown":35,"approximate":true,"rpm":30,"note":"العدّاد محلي على الجهاز — تقديري، والواجهة لازم تكتب «تقديري» جنبه (قرار محمود)."}},"pollinations-sana":{"id":"pollinations-sana","ar":"Pollinations (بلا مفتاح · موديل sana)","en":"Pollinations (keyless · sana)","priority":2,"constraints":{"maxChars":900,"recommendedChars":700,"areaMaxPx":589824,"areaNote":"أقصى مساحة 768×768 = 589,824 بكسل، والنسبة بتتحفظ. طلب 1024×1024 رجّع 768×768، وطلب 768×1024 رجّع 665×886 — مقاسين اتقاسوا.","aspects":["1:1","4:5","3:4","2:3","9:16","3:2","4:3","16:9","21:9","A4"],"negative":false,"seed":true,"logo":true},"measured":{"model":"sana","modelProof":"GET https://image.pollinations.ai/models → [\"sana\"] · وEXIF الصورة فيه manufacturer=sana وmodel=sana","cooldownSeconds":45,"limitError":"HTTP 402 FREE_LIMIT + Retry-After","samples":[{"asked":"1024×1024","got":"768×768","bytes":51764,"ms":4090,"image":"/downloads/prompt-ai/test-A-768.jpg"},{"asked":"768×1024","got":"665×886","bytes":65969,"ms":3763,"image":"/downloads/prompt-ai/test-B-768x1024.jpg"}]},"quota":{"cooldownSeconds":45,"perNetwork":true,"note":"صورة كل ٤٥ ثانية لكل شبكة. الشعار محروق في الصورة — يعني أي صورة من هنا مش جاهزة للتسليم قبل قص الزاوية."}}},"sections":[{"id":"style","ar":"النوع والستايل","position":1,"required":true,"chars":"15–60","tips":"أول جملة بتحدد نوع الصورة قبل أي حاجة — بتغيّر التكوين نفسه. حدد المادة/الوسيط (photo · screen print · vector · 3D render) مش كلمة «beautiful».","banned":["masterpiece","best quality","8k","ultra detailed","trending on artstation"],"en_examples":["Editorial still-life photograph","Flat Swiss-style poster, screen print","Clean vector illustration","3D studio render, matte plastic and brushed metal","Candid documentary photograph, 35mm film grain"]},{"id":"subject","ar":"الموضوع","position":2,"required":true,"chars":"20–120","tips":"الموضوع بالتفاصيل اللي بتفرقه: لون، خامة، وضع. لو أكتر من عنصر، قول علاقتهم ببعض (who faces whom, who is in focus).","banned":["a beautiful design","something creative","a nice poster"],"en_examples":["a single vintage film camera resting on a dark walnut desk","two footballers facing each other, one in red one in white","a brass pen and one sheet of textured paper"]},{"id":"setting","ar":"المكان/الخلفية","position":3,"required":false,"chars":"10–80","tips":"المكان بيغيّر المزاج أكتر من أي حاجة تانية. لو التصميم محتاج مساحة نص، المكان هو اللي بيديها.","banned":["on a sheet of paper with a headline","on a poster with Arabic text","on a screen showing text"],"en_examples":["in a quiet studio with a concrete wall","against a plain warm cream backdrop","in a dim workshop, tools out of focus behind"]},{"id":"lighting","ar":"الإضاءة","position":4,"required":true,"chars":"10–60","tips":"حدد المصدر + الاتجاه + الطبع (ناعم/حاد). الاتجاه بيتنفّذ تقريبًا مش بالحرف — اتأكد بصريًا، ومتبنيش عليه لو الاتجاه هو الفكرة كلها.","banned":["good lighting","cinematic lighting masterpiece"],"en_examples":["single soft window light from the left, deep shadows","hard directional studio light, crisp shadow edge","warm golden-hour backlight, soft rim on the edges","flat even light, no shadow"]},{"id":"camera","ar":"الكاميرا/العدسة","position":5,"required":false,"chars":"10–60","tips":"الكاميرا بتتحكم في الإحساس والعمق. سيبها فاضية في الرسومات والـvector — مالها معنى هناك.","banned":["shot on Hasselblad X2D 200MP","award winning photography"],"en_examples":["35mm lens at f2, shallow depth of field","85mm portrait lens, background fully blurred","macro lens, extreme close-up","wide-angle 24mm, slight perspective distortion"]},{"id":"composition","ar":"التكوين","position":6,"required":true,"chars":"15–70","tips":"دي أهم حاجة في تصميم محتاج نص: قول فين المساحة الفاضية بالظبط (upper half · right third · bottom band). كلمات التكوين بتتنفّذ أكتر من الاتجاهات.","banned":["balanced composition","nice layout"],"en_examples":["subject in the left third, generous empty space on the right","centred composition, symmetrical","high-angle top-down flat lay","extreme negative space, tiny subject in the lower third"]},{"id":"colors","ar":"الألوان","position":7,"required":true,"chars":"10–50","tips":"٢–٣ ألوان بأساميها. البالِت من هوية محمود (أو من مرجعه) بيتكتب هنا حرفيًا — مش «ألوان حلوة».","banned":["vibrant colors","colorful"],"en_examples":["warm amber and deep teal palette","muted beige, olive and off-white","two-colour duotone: navy and sand","high-contrast black and white with one red accent"]},{"id":"background","ar":"الخلفية","position":8,"required":false,"chars":"10–50","tips":"الخلفية البسيطة هي اللي بتخلي الطبقة النصية تقرا بعدين. اطلب «plain / seamless / uncluttered» — مش «no text».","banned":["with empty space for text written on it"],"en_examples":["plain uncluttered background","seamless single-colour backdrop","soft out-of-focus environment"]},{"id":"negative","ar":"النيجاتيف","position":9,"required":false,"chars":"—","tips":"المزوّدان المجانيين مش بينفّذوا نيجاتيف: flux-1-schnell على السيرفر مش بياخد نيجاتيف خالص (seed وsteps بيترفضوا كمان)، وPollinations بتاخد negative_prompt كـparam بس أثره غير مثبت على sana. القاعدة: اكتب الاستبعاد كطلب إيجابي جوه الوصف.","banned":["no text","no watermark","without people","not blurry"],"en_examples":[]},{"id":"aspect","ar":"نسبة الأبعاد","position":10,"required":true,"chars":"—","tips":"السيرفر ١:١ بس (1024×1024). Pollinations بياخد أي نسبة في حدود المساحة. النِسَب والمقاسات الجاهزة تحت في aspectTable.","banned":[],"en_examples":[]}],"rules":[{"id":"no-text-in-image","rule_ar":"مطلبش من الموديل أي نص — عربي أو إنجليزي. النص بيتحط طبقة نص في المحرر بعد كده.","rule_en":"Never ask the model for text. Text is a layer in the editor.","evidence":"اتقاس ١ يناير ٢٠٢٧: طلب كلمة «افتتاح» بالعربي على Pollinations رجّع خط مش مفهوم شبه الكاليجرافي، مش الكلمة. وطلب ورقة فيها مساحة عنوان رجّع ورقة مليانة سطور نص مكسّر. وعلى السيرفر، flux كتب «Nartion» على جسم الكاميرا من نفسه."},{"id":"no-documents-as-subject","rule_ar":"متخليش ورقة/لافتة/شاشة/كتاب هو الموضوع — الموديل بيحشوها نص وهمي.","rule_en":"Don't make paper, signs or screens the subject; ask for plain space instead.","evidence":"طلب «sheet of paper … generous empty space for a headline» رجّع ورقة مكتوبة بسطور مش مفهومة."},{"id":"positive-exclusions","rule_ar":"الاستبعاد بيتكتب كطلب إيجابي: «plain uncluttered background» بدل «no text, no watermark».","rule_en":"Express exclusions positively.","evidence":"flux-1-schnell على السيرفر سكيما الإدخال عنده prompt وsteps بس — مفيش نيجاتيف. وPollinations بتاخد negative_prompt كـparam بس ده مش نيجاتيف حقيقي على sana."},{"id":"front-load","rule_ar":"أهم حاجة في أول الجملة. الترتيب مش قاعدة، بس اللي في الأول بيتنفّذ أكتر.","rule_en":"Put what matters most first.","evidence":"دليل Black Forest Labs الرسمي: «put first whatever matters most» — والترتيب المقترح: نوع الصورة → الموضوع → المكان → الإضاءة → الكادر."},{"id":"no-quality-tags","rule_ar":"مفيش tags جودة (masterpiece · 8k · best quality · ultra detailed). بترمي مساحة من غير فايدة.","rule_en":"No quality spam tags.","evidence":"نفس الدليل: «omit quality tags such as masterpiece»."},{"id":"light-direction-is-a-hint","rule_ar":"اتجاه الإضاءة بيتنفّذ تقريبًا. لو الاتجاه هو الفكرة، راجعه بعينك أو ظبطه في المحرر.","rule_en":"Light direction is a soft hint.","evidence":"نفس الوصف على المزوّدين: السيرفر حطّ النور شمال زي ما اتطلب، وPollinations حطّه يمين."},{"id":"length-budget","rule_ar":"الوصف الفعلي ٣٥٠–٧٠٠ حرف. فوق كده الالتزام بيقل والرابط بيطول.","rule_en":"350–700 chars sweet spot.","evidence":"وصف ٩٠٠ حرف (فيه تكرار حشو) على Pollinations اشتغل ورجّع صورة عامة مش محددة، والوقت زاد لـ٣.٧ ثانية."},{"id":"logo-crop","rule_ar":"أي صورة من Pollinations فيها شعار pollinations.ai محروق — لازم تتقص أو تتغطى قبل التسليم. nologo=true مش بينفّذ.","rule_en":"Pollinations burns a logo; crop it before delivery.","evidence":"اتأكد بصريًا في ٣ صور، رغم إرسال nologo=true."},{"id":"arabic-idea-to-english","rule_ar":"الفكرة بتتكتب عربي، والبرومبت بيطلع إنجليزي. الخلط بين اللغتين في نفس الوصف بيدوّش الموديل.","rule_en":"Arabic idea in, English prompt out.","evidence":"cinematic-prompt.js الحالي بيستبدل العربي اللي أكتر من نصه عربي بجملة إنجليزية — نفس المبدأ، بس هنا بقى قاعدة معلنة."},{"id":"worker-first","rule_ar":"السيرفر الأول (1024×1024 · ١.٤ ثانية · بدون شعار)، وPollinations احتياطي (٧٦٨ كحد أقصى · ٤٥ ثانية بين الصور · بشعار).","rule_en":"Worker first, Pollinations as fallback.","evidence":"قياس ١ يناير: السيرفر 1387ms و394KB و1024²؛ Pollinations 4090ms و51KB و768²."}],"exclusionsMap":[{"avoid":"no text","write":"plain uncluttered background, no lettering on surfaces"},{"avoid":"no watermark","write":"clean single-colour backdrop"},{"avoid":"no people","write":"empty interior, furniture only"},{"avoid":"not blurry","write":"sharp focus on the subject, crisp edge detail"},{"avoid":"no cartoon","write":"photographic realism, natural textures and skin"},{"avoid":"no clutter","write":"one object only, wide empty margin around it"}],"aspectTable":[{"ratio":"1:1","ar":"مربع","worker":[1024,1024],"pollinations":[768,768],"use":"بوست إنستجرام · صورة بروفايل"},{"ratio":"4:5","ar":"بورتريه","worker":null,"pollinations":[686,858],"use":"بوست إنستجرام طولي"},{"ratio":"3:4","ar":"بورتريه","worker":null,"pollinations":[665,886],"use":"بوستر صغير · كارت"},{"ratio":"2:3","ar":"بوستر","worker":null,"pollinations":[627,941],"use":"بوستر مطبوع"},{"ratio":"9:16","ar":"ستوري","worker":null,"pollinations":[576,1024],"use":"ستوري · ريلز · شاشة"},{"ratio":"1:1.414","ar":"A4","worker":null,"pollinations":[645,912],"use":"A4 رأسية"},{"ratio":"3:2","ar":"أفقي","worker":null,"pollinations":[941,627],"use":"صورة فوتوغرافية أفقية"},{"ratio":"16:9","ar":"عريض","worker":null,"pollinations":[1024,576],"use":"ثمنيل يوتيوب · بانر"},{"ratio":"21:9","ar":"سينمائي","worker":null,"pollinations":[1172,502],"use":"بانر عريض · هيدر"}],"presets":[{"id":"editorial","ar":"إعلاني/تحريري (Editorial)","when":"صورة أساسية لبوست أو غلاف، فيها مساحة لنص عربي.","aspect":"4:5","template":"{style}: editorial photograph, natural textures. {subject}. {setting}. Lighting: {lighting}. {camera}. {composition}. Colour palette: {colors}.","defaults":{"style":"Editorial photograph with a quiet, real feel","lighting":"single soft window light from one side, deep natural shadows","camera":"35mm lens at f2.8, shallow depth of field","composition":"subject in the lower two thirds, generous plain space in the upper third","colors":"muted earth tones with one warm accent","background":"plain uncluttered background"},"notes":"ممنوع أي كلمة عن نص في الصورة. المساحة الفاضية بتتطلب بكلمات التكوين."},{"id":"flat-swiss","ar":"سويسري مسطّح (Flat Swiss)","when":"بوستر تايبوغرافي، شبكة، مساحة سلبية كبيرة.","aspect":"2:3","template":"{style}: flat Swiss-style graphic poster, solid colour fields, no gradients. {subject}, reduced to simple geometric shapes. {composition}. Colour palette: {colors}.","defaults":{"style":"Flat Swiss-style graphic poster, screen-print feel","subject":"one bold geometric object","composition":"asymmetric grid, large empty field on one side","colors":"two flat colours plus off-white paper","background":"solid flat colour field"},"notes":"الرسومات المسطحة بتتقن الشكل والمساحة، ومش محتاجة كاميرا."},{"id":"vector-poster","ar":"بوستر فيكتور","when":"شغل جرافيك نضيف بيتصدّر SVG/PNG بعدين.","aspect":"2:3","template":"{style}: clean vector illustration, flat shapes, crisp edges, limited palette. {subject}. {composition}. Colour palette: {colors}.","defaults":{"style":"Clean vector illustration with crisp edges","composition":"centred emblem with wide even margin","colors":"three flat colours","background":"single flat colour"},"notes":"الفيكتور المولّد صورة نقطية — التصدير SVG حقيقي مش من هنا."},{"id":"3d-studio","ar":"رندر استوديو 3D","when":"منتج أو أيقونة بخامات ولمعة.","aspect":"1:1","template":"{style}: 3D studio render, matte and glossy materials. {subject}. {lighting}. {composition}. Colour palette: {colors}.","defaults":{"style":"3D studio render, soft plastic and brushed metal","lighting":"large softbox from above, subtle rim light","composition":"centred object on a seamless surface, wide margin","colors":"two-tone: deep navy and warm sand","background":"seamless studio backdrop"},"notes":"السيرفر بيدي 1024×1024 هنا — أنسب مزوّد للـ3D."},{"id":"sports-matchday","ar":"ماتش/رياضي (Matchday)","when":"بوستر مباراة أو إعلان رياضي — من غير أسامي أو شعارات أو نتيجة.","aspect":"4:5","template":"{style}: dramatic sports photograph, stadium at night. {subject}. Lighting: hard stadium floodlights from behind, strong rim light. {camera}. {composition}. Colour palette: {colors}.","defaults":{"style":"Dramatic sports photograph, night stadium","subject":"two footballers facing each other, silhouetted, no team badges","lighting":"hard floodlights from behind, haze and rim light","camera":"telephoto 200mm, compressed background","composition":"players in the lower half, open sky in the upper half for a scoreboard","colors":"deep navy and stadium white with one warm accent","background":"blurred floodlit stadium"},"notes":"ممنوع طلب شعارات أو أسامي أو أرقام — بتطلع مشوهة. الشعارات بتتركّب طبقات بعدين."},{"id":"negative-space","ar":"مساحة سلبية","when":"التصميم كله نص، والصورة مجرد خلفية.","aspect":"16:9","template":"{style}: minimalist photograph, extreme negative space. {subject}, very small in the frame. {composition}. Colour palette: {colors}.","defaults":{"style":"Minimalist photograph, quiet and empty","subject":"one small object at the edge of the frame","composition":"85% empty frame, subject in the bottom right corner","colors":"single muted tone with one accent","background":"plain seamless field"},"notes":"الخلفية الأفضل للتصاميم اللي نصها هو البطل."},{"id":"product-shot","ar":"صورة منتج","when":"منتج على خلفية نضيفة، لكتالوج أو إعلان.","aspect":"1:1","template":"{style}: commercial product photograph. {subject}, centred on a seamless backdrop. Lighting: {lighting}. {camera}. Colour palette: {colors}.","defaults":{"style":"Commercial product photograph, crisp and clean","lighting":"two soft lights, one from each side, soft shadow under the object","camera":"85mm lens, f8, full focus","colors":"product colour against a neutral off-white","background":"seamless off-white backdrop"},"notes":"الشعارات على المنتج بتطلع مكسّرة — اطلب منتج مجرّد."},{"id":"portrait","ar":"بورتريه","when":"شخص أو وجه، بإضاءة طبيعية.","aspect":"4:5","template":"{style}: natural portrait photograph. {subject}. Lighting: {lighting}. {camera}. {composition}. Colour palette: {colors}.","defaults":{"style":"Natural portrait photograph, honest skin texture","subject":"a person in their twenties, calm expression, looking slightly off camera","lighting":"soft window light from one side, gentle falloff","camera":"85mm lens at f1.8, background softly blurred","composition":"head and shoulders, eyes on the upper third line","colors":"warm neutral tones","background":"plain out-of-focus background"},"notes":"الوش بيتغير من صورة لصورة — للاتساق لازم مرجع صورة، وده مش متاح على المزوّدين المجانيين (image-to-image مش شغال)."}],"promptSkeleton":{"order":["style","subject","setting","lighting","camera","composition","colors","background"],"join":" · ","ar":"نوع الصورة → الموضوع → المكان → الإضاءة → الكاميرا → التكوين → الألوان → الخلفية.","lengthBudget":{"worker-flux":[350,900],"pollinations-sana":[300,700]}},"lint":{"checks":[{"id":"has-arabic","test":"/[\\u0600-\\u06FF]/","message_ar":"البرومبت فيه حروف عربية — الموديل بيتوه. اكتب الوصف إنجليزي وسيب العربي للنص في المحرر."},{"id":"negative-phrasing","test":"/\\b(no|without|don't|never)\\b/i","message_ar":"الاستبعاد مكتوب بصيغة سلبية — المزوّد مش بينفّذه. اكتبه كطلب إيجابي."},{"id":"quality-tags","test":"/\\b(masterpiece|best quality|8k|ultra detailed|trending on artstation)\\b/i","message_ar":"فيه tags جودة — بترمي مساحة من غير فايدة."},{"id":"asks-for-text","test":"/\\b(with (the )?(text|word|headline|title)|reading |written on)\\b/i","message_ar":"البرومبت بيطلب نص جوه الصورة — النص بيطلع مكسّر. شيله وحطه طبقة."},{"id":"too-long","test":"length","message_ar":"الوصف أطول من ميزانية المزوّد — اقصر وخلّي الأهم في الأول."},{"id":"too-short","test":"length","message_ar":"الوصف قصير — الموضوع لوحده مش كفاية. ضيف إضاءة وتكوين."}]},"sources":[{"title":"Black Forest Labs — Building a Good Prompt (FLUX)","url":"https://docs.bfl.ai/guides/prompting_unified_building","usedFor":"ترتيب الأقسام، منع tags الجودة، «حط الأول اللي يهم»"},{"title":"Cloudflare Workers AI — flux-1-schnell","url":"https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/","usedFor":"prompt ≤2048 حرف، steps ≤8 افتراضي 4، مفيش نيجاتيف"},{"title":"Pollinations Classic API docs","url":"https://image.pollinations.ai/ (APIDOCS)","usedFor":"٤٥ ثانية بين الصور، حد المساحة 768×768، seed، 402 FREE_LIMIT"},{"title":"OpenAI — Image generation guide","url":"https://platform.openai.com/docs/guides/image-generation","usedFor":"مقارنة: إزاي موديلات النص-لصورة الحالية بتتعامل مع تعقيد الوصف (مش مزوّد عندنا)"},{"title":"Google — Gemini image generation (Nano Banana)","url":"https://ai.google.dev/gemini-api/docs/image-generation","usedFor":"نسبة الأبعاد كـAPI param، تحرير متعدد اللفات — كمرجع، والموديل نفسه مش متاح على الخطة المجانية"}]}</script>
 <script>
 /* ===== 1) إعدادات الأنواع والمقاسات ===== */
 const TYPES={
@@ -836,57 +722,127 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".sw");if(!sw)re
   (navigator.clipboard?navigator.clipboard.writeText(hex):Promise.reject()).then(()=>toast("تم نسخ "+hex)).catch(()=>toast(hex));});
 
 /* ===== 8) مولّد البرومبت ===== */
-const CAP=589824;
-const TPL={
- editorial:{style:"Editorial photograph with a quiet, real feel",place:"in a quiet studio with a concrete wall",light:"single soft window light from the left, deep shadows",cam:"35mm lens at f2.8, shallow depth of field",col:"muted earth tones with one warm accent"},
- "flat-swiss":{style:"Flat Swiss graphic composition, two-dimensional with no depth",place:"on a plain off-white field with no environment",light:"even flat light with no directional shadow",cam:"straight-on flat view with no lens distortion",col:"two flat colours and off-white"},
- "vector-poster":{style:"Vector poster illustration with bold shapes and crisp edges",place:"on a flat single-colour field",light:"flat graphic shading with no photographic light",cam:"front-on flat view",col:"three flat colours with strong contrast"},
- "3d-studio":{style:"3D studio render with matte clay materials",place:"on a seamless studio floor",light:"large softbox from the top right with a gentle falloff",cam:"85mm lens at f4, medium depth of field",col:"soft neutrals with one saturated accent"},
- "sports-matchday":{style:"Broadcast sports matchday photograph at night",place:"on the pitch of an empty floodlit stadium",light:"stadium floodlights from above with a hard rim light",cam:"200mm lens at f2.8, tight depth of field",col:"deep red and off-white with a warm gold accent"},
- "negative-space":{style:"Minimal photograph where the background carries the frame",place:"against a plain wall with nothing on it",light:"single soft light from the left with a long gentle falloff",cam:"50mm lens at f4, even focus",col:"two muted tones only"},
- "product-shot":{style:"Product photograph on a plain surface with a commercial studio look",place:"on a plain seamless surface",light:"large softbox from the left with a low fill",cam:"100mm macro at f8, full sharpness",col:"neutral grey with one brand accent"},
- portrait:{style:"Editorial portrait photograph with natural skin texture",place:"against a plain studio wall",light:"soft window light from the left with a gentle shadow",cam:"85mm lens at f1.8, shallow depth of field",col:"warm neutral skin tones with one deep accent"}
-};
-const MOODS={
- cinematic:"cinematic grade with film grain",
- clean:"clean even grade, airy and bright",
- luxury:"luxurious grade with warm gold highlights and rich contrast",
- sport:"high-contrast broadcast grade, punchy and clean",
- warm:"warm golden-hour grade with soft haze",
- dark:"low-key grade with deep blacks and a muted palette"};
-const FORMAT={poster:["4:5","vertical"],story:["9:16","vertical"],thumb:["16:9","horizontal"],social:["1:1","square"],pack:["1:1","square"]};
-const SPACE={
- up:"subject in the lower two thirds, generous plain space in the upper third",
- down:"subject in the upper two thirds, generous plain space in the lower third",
- right:"subject in the left third, generous plain space on the right",
- left:"subject in the right third, generous plain space on the left"};
-function fitSize(r){const w=Math.round(Math.sqrt(CAP*r));return w+"×"+Math.round(CAP/w);}
-function numTxt(v){return '<b style="direction:ltr;unicode-bidi:isolate;display:inline-block">'+v+'</b>';}
+const PACK=JSON.parse(document.getElementById("packData").textContent);
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function ltr(s,sz){return '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:'+(sz||11)+'px;line-height:1.6">'+esc(s)+'</span>';}
+function kb(k){return '<span class="kind '+(k==="مقاس"?"m":"r")+'">'+k+'</span>';}
+function line(t){return '<div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)">'+t+'</div>';}
+const SECBYID={};PACK.sections.forEach(s=>SECBYID[s.id]=s);
+
+function pkFill(){
+  const tplSel=$("#pTpl"),typeSel=$("#pType"),provSel=$("#pProv"),compSel=$("#pComp");
+  if(!tplSel||!typeSel)return;
+  tplSel.innerHTML=PACK.presets.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.id)+' · '+esc(p.ar)+'</option>').join("");
+  typeSel.innerHTML=PACK.aspectTable.map(a=>'<option value="'+esc(a.ratio)+'"'+(a.ratio==="4:5"?" selected":"")+'>'+esc(a.ratio)+' · '+esc(a.ar)+' · \u2066'+a.pollinations[0]+"×"+a.pollinations[1]+'\u2069</option>').join("");
+  provSel.innerHTML=Object.keys(PACK.providers).map(k=>'<option value="'+esc(k)+'">'+esc(PACK.providers[k].ar)+'</option>').join("");
+  compSel.innerHTML='<option value="tpl">حسب القالب</option>'+SECBYID.composition.en_examples.map(e=>'<option value="'+esc(e)+'">'+esc(e)+'</option>').join("");
+}
+
+function pkSecs(){
+  $("#pkSecs").innerHTML=PACK.sections.map(s=>{
+    let t='<div style="font-size:12.6px;line-height:1.7"><b class="num">'+s.position+'</b> · <b>'+esc(s.ar)+'</b> '+(s.required?kb("مقاس"):'<span class="kind u">اختياري</span>')+(s.chars&&s.chars!=="—"?' <span class="note" style="display:inline;margin:0"><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">'+esc(s.chars)+'</span> حرف</span>':'')+'</div>';
+    if(s.tips)t+='<div class="note" style="margin-top:2px">'+esc(s.tips)+' '+kb("قاعدة")+'</div>';
+    if(s.en_examples&&s.en_examples.length)t+='<div style="margin-top:2px">'+ltr(s.en_examples[0])+'</div>';
+    if(s.banned&&s.banned.length)t+='<div class="note" style="margin-top:2px">ممنوع: '+ltr(s.banned.join(" · "))+'</div>';
+    return line(t);
+  }).join("");
+}
+
+function pkRules(){
+  $("#pkRules").innerHTML=PACK.rules.map((r,i)=>line(
+    '<div style="font-size:12.6px;line-height:1.75"><b class="num">'+(i+1)+'</b>. <b>'+esc(r.rule_ar)+'</b></div>'+
+    '<div class="note" style="margin-top:2px">'+esc(r.evidence||"")+'</div>')).join("");
+}
+
+function pkAspect(){
+  const rows=PACK.aspectTable.map(a=>'<tr><td><span class="num">'+esc(a.ratio)+'</span></td><td>'+esc(a.use)+'</td><td><span class="num">'+a.pollinations[0]+"×"+a.pollinations[1]+'</span><br>'+(a.worker?'<span class="note" style="display:inline;margin:0">سيرفر: '+ltr(a.worker[0]+"×"+a.worker[1])+'</span>':'')+'</td></tr>').join("");
+  $("#pkAspect").innerHTML='<table class="tbl"><tr><td style="width:56px"><b>النسبة</b></td><td><b>الاستخدام</b></td><td><b>المقاس الفعلي</b></td></tr>'+rows+'</table>'+
+    '<p class="note">السيرفر (flux-1-schnell) بيدي <span class="num">1024×1024</span> مربّع بس ومش بياخد نسبة. Pollinations سقف مساحته <span class="num">589,824</span> بكسل، يعني <span class="num">768×768</span>، والنسبة بتتحفظ. '+kb("مقاس")+'</p>';
+}
+
+function pkPresets(){
+  $("#pkPresets").innerHTML=PACK.presets.map(p=>{
+    const d=p.defaults,keys=[["style","الستايل"],["lighting","الإضاءة"],["camera","الكاميرا"],["composition","التكوين"],["colors","الألوان"],["background","الخلفية"],["subject","الموضوع"]];
+    let t='<div style="font-size:12.6px;line-height:1.7"><b>'+esc(p.id)+'</b> · '+esc(p.ar)+' · <span class="num">'+esc(p.aspect)+'</span> '+kb("مقاس")+'</div>';
+    t+='<div class="note" style="margin-top:2px">'+esc(p.when)+'</div>';
+    t+=keys.filter(k=>d[k[0]]).map(k=>'<div style="font-size:10.5px;color:var(--m);margin-top:3px">'+k[1]+': '+ltr(d[k[0]],10.5)+'</div>').join("");
+    if(p.notes)t+='<div class="note" style="margin-top:3px">'+esc(p.notes)+'</div>';
+    return line(t);
+  }).join("");
+}
+
+function pkExcl(){
+  $("#pkExcl").innerHTML='<p class="note" style="margin-top:0">المزوّدين المجانيين مش بينفّذوا نيجاتيف، فالاستبعاد بيتكتب كطلب إيجابي. '+kb("مقاس")+'</p>'+
+    '<table class="tbl"><tr><td style="width:45%"><b>متكتبش</b></td><td><b>اكتب</b></td></tr>'+
+    PACK.exclusionsMap.map(x=>'<tr><td>'+ltr(x.avoid)+'</td><td>'+ltr(x.write)+'</td></tr>').join("")+'</table>';
+}
+
+function pkProv(){
+  $("#pkProv").innerHTML=Object.keys(PACK.providers).map(k=>{
+    const v=PACK.providers[k],c=v.constraints||{},m=v.measured||{};
+    let t='<div style="font-size:12.6px;line-height:1.7"><b>'+esc(v.ar)+'</b> '+kb("مقاس")+'</div>';
+    const bits=[];
+    if(c.maxChars)bits.push("أقصى "+c.maxChars+" حرف");
+    if(c.recommendedChars)bits.push("المستحسن "+c.recommendedChars);
+    if(c.areaMaxPx)bits.push("سقف "+c.areaMaxPx.toLocaleString("en-US")+" بكسل");
+    if(c.negative===false)bits.push("نيجاتيف: مفيش");
+    if(c.seed===false)bits.push("seed: مفيش");
+    if(c.logo)bits.push("شعار محروق");
+    if(m.ms)bits.push(m.ms+" مللي");
+    if(m.size)bits.push("بيرجّع "+m.size);
+    if(m.cooldownSeconds)bits.push(m.cooldownSeconds+" ثانية بين الصور");
+    if(m.model)bits.push("الموديل "+m.model);
+    t+='<div class="note" style="margin-top:2px">'+bits.map(b=>ltr(b,10.5)).join(" · ")+'</div>';
+    if(m.modelProof)t+='<div class="note" style="margin-top:2px">'+ltr(m.modelProof,10.5)+'</div>';
+    if(m.limitError)t+='<div class="note" style="margin-top:2px">حد الاستخدام: '+ltr(m.limitError,10.5)+'</div>';
+    return line(t);
+  }).join("");
+}
+
+function pkSample(){
+  const p=PACK.presets[0],d=p.defaults;
+  const out=[d.style,d.subject||"a single vintage film camera resting on a dark walnut desk",d.setting,d.lighting,d.camera,d.composition,d.colors,d.background].filter(Boolean).join(PACK.promptSkeleton.join);
+  $("#pkSample").innerHTML='<div dir="ltr" style="direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.75;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;unicode-bidi:isolate">'+esc(out)+'</div>'+
+    '<p class="note">بعده: مساحة فاضية ← النص العربي طبقة في فوتوبيا أو المحرر ← التصدير.</p>';
+}
+
+function pkSrc(){
+  $("#pkSrc").innerHTML=PACK.sources.map(s=>line('<div style="font-size:11.5px;line-height:1.7"><a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:var(--gold2)">'+esc(s.title)+'</a></div><div class="note" style="margin-top:2px">'+esc(s.usedFor)+'</div>')).join("");
+}
+
+function promptOf(){
+  const p=PACK.presets.find(x=>x.id===$("#pTpl").value)||PACK.presets[0],d=p.defaults;
+  const subject=($("#pSubject").value||"").trim()||d.subject||"a quiet still life on a plain surface";
+  const comp=$("#pComp").value!=="tpl"?$("#pComp").value:d.composition;
+  return [d.style,subject,d.setting,d.lighting,d.camera,comp,d.colors,d.background].filter(Boolean).join(PACK.promptSkeleton.join);
+}
+function lintPrompt(t){
+  const out=[];
+  PACK.lint.checks.forEach(c=>{
+    if(c.id==="too-long"||c.id==="too-short")return;
+    try{if(new RegExp(c.test,"i").test(t))out.push(c.message_ar);}catch(e){}
+  });
+  const prov=$("#pProv").value,lim=PACK.promptSkeleton.lengthBudget[prov]||[350,700];
+  if(t.length>lim[1])out.push("الطول "+t.length+" فوق ميزانية المزوّد ("+lim[1]+" حرف) — اقصر وخلّي الأهم في الأول.");
+  if(t.length<lim[0])out.push("الطول "+t.length+" أقل من "+lim[0]+" حرف — الموضوع لوحده مش كفاية، ضيف إضاءة وتكوين.");
+  return out;
+}
 function genPrompt(silent){
-  const t=TPL[$("#pTpl").value]||TPL.editorial;
-  const topic=$("#pTopic").value.trim()||"a quiet still life on a plain surface";
-  const mood=MOODS[$("#pMood").value]||"";
-  const f=FORMAT[$("#pType").value]||FORMAT.poster;
-  const parts=[
-    t.style+(mood?", "+mood:""),
-    topic,
-    t.place,
-    t.light,
-    t.cam,
-    SPACE[$("#pSpace").value]+", "+f[1]+" "+f[0]+" frame",
-    t.col,
-    "plain uncluttered background with smooth unmarked surfaces"
-  ];
-  const out=parts.join(" · ");
-  $("#pOut").value=out;
-  const n=out.length, ok=(n>=350&&n<=700);
-  const ar=/[\u0600-\u06FF]/.test(topic);
-  const rr=parseFloat(f[0].split(":")[0])/parseFloat(f[0].split(":")[1]);
-  $("#pLen").innerHTML="الطول "+numTxt(n)+" حرف · "+(ok?"داخل المدى الحلو "+numTxt("350–700"):(n<350?"أقصر من "+numTxt("350"):"أطول من "+numTxt("700")+"، وفوق "+numTxt("900")+" الالتزام بيقل"))+" · المزوّد بيرجّع حوالي "+numTxt(fitSize(rr))+" بكسل، محسوب من سقف "+numTxt(CAP.toLocaleString("en-US"))+" بكسل"+(ar?" · <b>الموضوع فيه حروف عربية، حوّله إنجليزي الأول</b>":"");
+  const t=promptOf();
+  $("#pOut").value=t;
+  const prov=$("#pProv").value,lim=PACK.promptSkeleton.lengthBudget[prov]||[350,700];
+  const ratio=$("#pType").value,ar=PACK.aspectTable.find(a=>a.ratio===ratio)||PACK.aspectTable[0];
+  const sizeTxt=prov==="worker-flux"?(ar.worker?"المقاس "+numTxt(ar.worker[0]+"×"+ar.worker[1]+" بكسل"):"السيرفر بيدي 1:1 بس، فالنسبة دي مش متاحة عليه"):"المقاس "+numTxt(ar.pollinations[0]+"×"+ar.pollinations[1]+" بكسل");
+  const ok=t.length>=lim[0]&&t.length<=lim[1];
+  $("#pLen").innerHTML="الطول "+numTxt(t.length)+" حرف · ميزانية "+numTxt(lim[0]+"–"+lim[1])+" للمزوّد ده · "+(ok?"داخل المدى":"برة المدى")+" · "+sizeTxt;
+  const warn=lintPrompt(t);
+  $("#pLint").innerHTML=warn.length?warn.map(w=>'<div class="note" style="color:#E8A0A0;margin-top:6px">· '+esc(w)+'</div>').join(""):'<div class="note" style="color:#7BD9AC;margin-top:6px">· مفيش تحذيرات: مفيش عربي، مفيش نيجاتيف، مفيش tags جودة، والطول جوه الميزانية.</div>';
   if(!silent)toast("البرومبت جاهز");
 }
+function numTxt(v){return '<b style="direction:ltr;unicode-bidi:isolate;display:inline-block">'+v+'</b>';}
+pkFill();pkSecs();pkRules();pkAspect();pkPresets();pkExcl();pkProv();pkSample();pkSrc();
 $("#pGen").onclick=()=>genPrompt();
-["pTpl","pType","pMood","pSpace"].forEach(id=>{const el=$("#"+id);if(el)el.onchange=()=>genPrompt(true);});
+["pTpl","pType","pProv","pComp"].forEach(id=>{const el=$("#"+id);if(el)el.onchange=()=>genPrompt(true);});
 $("#pCopy").onclick=()=>{const t=$("#pOut");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast("تم النسخ")).catch(()=>{document.execCommand("copy");toast("تم النسخ")});};
 
 /* ===== 10) الأساسيات الأربعة ===== */
