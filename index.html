@@ -53,6 +53,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(42,0,12,.97);border-t
 .rule{padding:9px 0;border-top:1px dashed rgba(200,145,62,.18)}
 .rule p{margin:0;font-size:12.8px;line-height:1.75}
 .rule .num{color:var(--gold2);font-weight:700;direction:ltr;display:inline-block;font-size:12px}
+.num{color:var(--gold2);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:12px}
 .rule .src{display:block;font-size:10.5px;color:var(--m);margin-top:2px}
 .chk{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;background:var(--card);cursor:pointer}
 .chk .box{flex:0 0 20px;height:20px;border:1.5px solid var(--gold);border-radius:6px;margin-top:3px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#2A000C}
@@ -104,34 +105,12 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 .brief{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-family:Cairo,sans-serif;font-size:12.3px;line-height:1.95;text-align:right;direction:rtl;margin:9px 0 0;color:var(--w);background:#3B0111;border:1px solid var(--line);border-radius:11px;padding:11px}
 #genNeed{font-size:10.5px;color:var(--m);margin-top:6px;display:block}
 </style>
-<style>
-.fxBar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.fxRow{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:7px;background:var(--card)}
-.fxRow .en{font-weight:700;font-size:13.5px;direction:ltr;text-align:left;display:block;color:var(--w)}
-.fxRow .ar{font-size:12.3px;color:#EBD9C6;line-height:1.6;display:block;margin:2px 0 5px}
-.fxRow .st{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fxRow .st b{font-size:10.5px;background:rgba(87,192,139,.18);color:#7FE0AE;border:1px solid rgba(87,192,139,.4);border-radius:6px;padding:1px 7px;font-weight:700}
-.fxRow .st b.ap{background:rgba(200,145,62,.16);color:var(--gold2);border-color:var(--line)}
-.fxRow .st a{font-size:11px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:2px 8px}
-.fxG{border:1px solid var(--line);border-radius:12px;margin-bottom:9px;overflow:hidden;background:var(--card)}
-.fxG>button{width:100%;text-align:right;background:none;border:0;color:var(--w);font:inherit;font-size:14px;font-weight:700;padding:11px 12px;cursor:pointer;display:flex;justify-content:space-between}
-.fxG>button i{color:var(--gold);font-style:normal;font-size:11.5px}
-.fxG .in{display:none;padding:0 10px 10px}.fxG.open .in{display:block}
-</style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="logo">الدستور</div>
   <div class="sub">دستور تصميم محمود · كل رقم مربوط بقاعدة</div>
-  <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-    <a href="learn.html" style="font-size:11px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;text-decoration:none">▶ ملف التعليم</a>
-    <a href="learn.html#tools" style="font-size:11px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none">⚙ أدوات</a>
-    <a href="learn.html#src" style="font-size:11px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none">☍ مصادر</a>
-    <a href="learn.html#market" style="font-size:11px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none">◈ شغل وسوق</a>
-    <a href="learn.html#suggest" style="font-size:11px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;text-decoration:none">✧ اقترح</a>
-    <a href="https://7oda569.github.io/brief-reader/" target="_blank" rel="noopener" style="font-size:11px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;text-decoration:none">✎ اقرأ بريف</a>
-  </div>
 </header>
 
 <section id="s-spec" class="on">
@@ -294,12 +273,6 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 <section id="s-yt">
   <h2><span class="n">القسم ١٠</span>تعلّم من يوتيوب</h2>
   <p class="lead">٧ خطوات شفتها بتتكرر في فيديوهات تصميم حقيقية، وكل خطوة مربوطة برقم قاعدتها في الدستور — مش نصايح جانبها.</p>
-  <div class="card" style="border-color:var(--gold)">
-    <span class="lbl">ملف التعليم — كل مصدر فيديو فيديو</span>
-    <p class="note" style="margin-top:0">كل فيديو من المصادر اللي بعتها، بحالته (لسه / شغال / خلص)، وفلتر فوق. الحالة والعدد بيتقروا من ملف JSON واحد في الريبو.</p>
-    <a href="learn.html" style="display:block;text-align:center;text-decoration:none;background:var(--gold);color:#2A000C;font-weight:700;border-radius:11px;padding:11px;font-size:14px">افتح ملف التعليم</a>
-    <a href="learn.html#tools" style="display:block;text-align:center;text-decoration:none;color:var(--gold);border:1px solid var(--gold);border-radius:11px;padding:9px;font-size:12.5px;margin-top:8px">⚙ تبويب الأدوات — كل أداة بلينكها</a>
-  </div>
   <div class="card" id="ytChan"></div>
   <div class="card" id="ytBody"></div>
   <div class="card">
@@ -319,18 +292,31 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
 </section>
 <section id="s-prompt">
   <h2><span class="n">القسم ٥</span>مولّد البرومبت</h2>
-  <p class="lead">برومبت صورة إنجليزي جاهز، واقعي مش كرتوني، ومن غير نص جوه الصورة.</p>
+  <p class="lead">برومبت إنجليزي ب٨ أقسام بالترتيب، واقعي مش كرتوني، ومن غير نص جوه الصورة، وبيسيب مساحة فاضية للنص العربي اللي بيتحط بعدين في فوتوبيا أو كانفا. الفكرة عربي، والبرومبت إنجليزي، ومتخلطهمش.</p>
+
   <div class="card">
+    <span class="lbl">القالب</span>
+    <select id="pTpl">
+      <option value="editorial" selected>editorial · ستيل لايف بهدوء واقعي</option>
+      <option value="flat-swiss">flat-swiss · جرافيك مسطح</option>
+      <option value="vector-poster">vector-poster · فيكتور بوستر</option>
+      <option value="3d-studio">3d-studio · رندر استوديو</option>
+      <option value="sports-matchday">sports-matchday · ماتش دايت</option>
+      <option value="negative-space">negative-space · الخلفية هي البطل</option>
+      <option value="product-shot">product-shot · برودكت</option>
+      <option value="portrait">portrait · بورتريه</option>
+    </select>
     <span class="lbl">نوع التصميم</span>
     <select id="pType">
-      <option value="poster">بوستر</option>
-      <option value="story">ستوري</option>
-      <option value="thumb">ثمنيل يوتيوب</option>
-      <option value="social">بوست سوشيال</option>
-      <option value="pack">باكجنج</option>
+      <option value="poster">بوستر · 4:5</option>
+      <option value="story">ستوري · 9:16</option>
+      <option value="thumb">ثمنيل يوتيوب · 16:9</option>
+      <option value="social">بوست سوشيال · 1:1</option>
+      <option value="pack">باكجنج · 1:1</option>
     </select>
     <span class="lbl">الموضوع</span>
-    <input id="pTopic" value="لاعب كورة في ملعب ليلي" placeholder="اكتب الموضوع">
+    <input id="pTopic" value="a football player on a floodlit pitch at night" placeholder="الموضوع بالإنجليزي">
+    <p class="note" style="margin:4px 0 0">الموضوع بالإنجليزي. العربي بيدوّش الموديل، ومكانه طبقة النص بعدين.</p>
     <span class="lbl">المود</span>
     <select id="pMood">
       <option value="cinematic">سينمائي</option>
@@ -340,13 +326,128 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
       <option value="warm">حنين</option>
       <option value="dark">غامق</option>
     </select>
+    <span class="lbl">مساحة النص الفاضية</span>
+    <select id="pSpace">
+      <option value="up">فوق</option>
+      <option value="down" selected>تحت</option>
+      <option value="right">يمين</option>
+      <option value="left">شمال</option>
+    </select>
     <button class="btn" id="pGen">ولّد البرومبت</button>
+    <div class="out" id="pLen"></div>
   </div>
+
   <div class="card">
     <span class="lbl">البرومبت</span>
     <textarea id="pOut" readonly></textarea>
     <button class="btn ghost" id="pCopy">انسخ</button>
-    <p class="note" id="pTip">سيب مساحة فاضية للنص العربي، وحطه بعد كده في فوتوبيا أو كانفا.</p>
+    <p class="note" id="pTip">النص العربي مش جوه البرومبت. مساحة النص بتتحط طبقة بعدين في فوتوبيا أو كانفا، والبرومبت بيسيبها فاضية.</p>
+  </div>
+
+  <div class="card">
+    <span class="lbl">بنية البرومبت · ٨ أقسام بالترتيب</span>
+    <p class="note" style="margin-top:0">الترتيب من دليل Black Forest Labs الرسمي (FLUX): حط الأول اللي يهم. اللي في أول جملة بيتنفّذ أكتر.</p>
+    <table class="tbl">
+      <tr><td style="width:50%"><b>النوع والستايل</b> · بيحدد نوع الصورة قبل أي حاجة</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">Editorial still-life photograph</span></td></tr>
+      <tr><td><b>الموضوع</b> · مين أو إيه، وبعمل إيه</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">a single vintage film camera resting on a dark walnut desk</span></td></tr>
+      <tr><td><b>المكان</b> · بيغيّر المزاج أكتر من أي حاجة</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">in a quiet studio with a concrete wall</span></td></tr>
+      <tr><td><b>الإضاءة</b> · المصدر + الاتجاه + الطبع</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">single soft window light from the left, deep shadows</span></td></tr>
+      <tr><td><b>الكاميرا</b> · الإحساس والعمق</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">35mm lens at f2.8, shallow depth of field</span></td></tr>
+      <tr><td><b>التكوين</b> · فين المساحة الفاضية بالظبط</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">subject in the left third, generous empty space on the right</span></td></tr>
+      <tr><td><b>الألوان</b> · ٢ أو ٣ ألوان بأساميها</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">warm amber and deep teal palette</span></td></tr>
+      <tr><td><b>الخلفية</b> · بتخلي النص يقرا بعدين</td><td><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;color:#B58A5A;font-size:11.5px;line-height:1.6">plain uncluttered background</span></td></tr>
+    </table>
+    <p class="note">الطول الحلو <span class="num">350–700</span> حرف. فوق <span class="num">900</span> الالتزام بيقل: وصف <span class="num">900</span> حرف رجّع صورة عامة مش محددة. <span class="kind m">مقاس</span></p>
+  </div>
+
+  <div class="card">
+    <span class="lbl">ست قواعد صلبة · كل واحدة بدليلها</span>
+
+    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+      <div style="font-size:12.6px;line-height:1.75"><b>١. مفيش نص في الصورة، عربي ولا إنجليزي.</b> <span class="kind r">قاعدة</span></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">طلب كلمة «افتتاح» على موديل مجاني رجّع خط مش مفهوم شبه الكاليجرافي. وطلب ورقة فيها مساحة عنوان رجّع ورقة مليانة سطور نص مكسّر. وعلى السيرفر، الموديل كتب <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">Nartion</span> على جسم الكاميرا من نفسه.</div>
+    </div>
+
+    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+      <div style="font-size:12.6px;line-height:1.75"><b>٢. متخليش ورقة أو لافتة أو شاشة هي الموضوع.</b> <span class="kind r">قاعدة</span></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">الموديل بيحشوها نص وهمي. اطلب خلفية مجرّدة ومساحة فاضية بدلها.</div>
+    </div>
+
+    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+      <div style="font-size:12.6px;line-height:1.75"><b>٣. الاستبعاد يتكتب كطلب إيجابي.</b> <span class="kind r">قاعدة</span></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px"><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">plain uncluttered background</span> بدل <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">no text, no watermark</span>. المزوّدين المجانيين مش بينفّذوا نيجاتيف أصلًا: <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">flux-1-schnell</span> على السيرفر سكيما الإدخال عنده <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">prompt</span> و <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">steps</span> بس. <span class="kind m">مقاس</span></div>
+    </div>
+
+    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+      <div style="font-size:12.6px;line-height:1.75"><b>٤. مفيش tags جودة.</b> <span class="kind r">قاعدة</span></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px"><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">masterpiece · 8k · best quality · ultra detailed</span> بترمي مساحة من غير فايدة، ونفس دليل FLUX بيقول احذفها.</div>
+    </div>
+
+    <div style="padding:9px 0;border-bottom:1px dashed rgba(200,145,62,.18)">
+      <div style="font-size:12.6px;line-height:1.75"><b>٥. اتجاه الإضاءة تقريبي.</b> <span class="kind r">قاعدة</span></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">نفس الوصف بالحرف: السيرفر حطّ النور شمال، والمزوّد التاني حطّه يمين. لو الاتجاه هو الفكرة، راجعه بعينك أو ظبطه في المحرر. <span class="kind m">مقاس</span></div>
+    </div>
+
+    <div style="padding:9px 0">
+      <div style="font-size:12.6px;line-height:1.75"><b>٦. الفكرة عربي، والبرومبت إنجليزي، ومتخلطهمش.</b> <span class="kind r">قاعدة</span></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.75;margin-top:3px">الخلط بيدوّش الموديل. العربي مكانه طبقة النص بعدين.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="lbl">جدول النِسَب · المقاسات الفعلية مش المخمّنة</span>
+    <p class="note" style="margin-top:0">أغلب الموديلات المجانية ليها سقف مساحة <span class="num">589,824</span> بكسل، يعني <span class="num">768×768</span>. طلب <span class="num">1024×1024</span> رجّع <span class="num">768×768</span>، وطلب <span class="num">768×1024</span> رجّع <span class="num">665×886</span>. <span class="kind m">مقاس</span> ١ يناير ٢٠٢٧</p>
+    <table class="tbl">
+      <tr><td style="width:58px"><b>النسبة</b></td><td><b>الاستخدام</b></td><td><b>اللي بيطلع فعلًا</b></td></tr>
+      <tr><td><span class="num">1:1</span></td><td>بوست إنستجرام</td><td><span class="num">768×768</span></td></tr>
+      <tr><td><span class="num">4:5</span></td><td>بوست طولي</td><td><span class="num">686×858</span></td></tr>
+      <tr><td><span class="num">3:4</span></td><td>بوستر صغير</td><td><span class="num">665×886</span></td></tr>
+      <tr><td><span class="num">2:3</span></td><td>بوستر مطبوع</td><td><span class="num">627×941</span></td></tr>
+      <tr><td><span class="num">9:16</span></td><td>ستوري / ريلز</td><td><span class="num">576×1024</span></td></tr>
+      <tr><td><span class="num">1:1.414</span></td><td>A4</td><td><span class="num">645×912</span></td></tr>
+      <tr><td><span class="num">16:9</span></td><td>ثمنيل يوتيوب</td><td><span class="num">1024×576</span></td></tr>
+      <tr><td><span class="num">21:9</span></td><td>بانر عريض</td><td><span class="num">1172×502</span></td></tr>
+    </table>
+    <p class="note">المولّد فوق بيحسب المقاس من السقف، فبيطلع فرق بكسل أو اتنين عن اللي المزوّد بيرجّعه. الجدول ده هو المقاس الحقيقي.</p>
+  </div>
+
+  <div class="card">
+    <span class="lbl">القوالب الجاهزة · ٨</span>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">editorial</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">ستيل لايف بهدوء واقعي، إضاءة نافذة واحدة، خامات حقيقية.</div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">flat-swiss</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">جرافيك مسطح، لونين وأوف وايت، صفر عمق وصفر ظل اتجاهي.</div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">vector-poster</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">فيكتور بأشكال جريئة وحدود نضيفة، تلات ألوان بتباين عالي.</div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">3d-studio</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">رندر 3D بخامات مطفيّة، سوفت بوكس من فوق يمين، تدرّج ناعم.</div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">sports-matchday</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">ماتش دايت، كشافات ستاد من فوق وتباين عالي.</div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">negative-space</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">الخلفية هي البطل، حوالي <span class="num">85%</span> من الكادر فاضي. <span class="kind r">قاعدة</span></div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">product-shot</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">برودكت على سطح نضيف، إضاءة استوديو، حدة كاملة.</div></div>
+    <div style="padding:8px 0;border-bottom:1px dashed rgba(200,145,62,.18)"><div dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:right;color:#B58A5A;font-size:11.5px;font-weight:700">portrait</div><div style="font-size:11.5px;color:var(--m);line-height:1.75;margin-top:2px">بورتريه إيديتوري بملمس بشرة طبيعي، عمق ميدان ضحل.</div></div>
+    <p class="note"><b>sports-matchday</b>: ممنوع تطلب شعارات أو أسامي فرق أو نتيجة. الشعارات والأسامي بتطلع مكسّرة، وبتتركّب طبقات بعدين. <b>negative-space</b>: الخلفية اللي النص هو بطلها.</p>
+    
+  </div>
+
+  <div class="card">
+    <span class="lbl">ملاحظات المزوّدين · اتقاس ١ يناير ٢٠٢٧</span>
+    <div style="font-size:11.5px;color:var(--m);line-height:1.85">
+      <div>· موديل Pollinations مش <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">flux</span>، هو <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">sana</span>. <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">GET /models</span> رجّع <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">["sana"]</span>، والـEXIF فيه <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">"model":"sana"</span>. <span class="kind m">مقاس</span></div>
+      <div>· الشعار محروق في الصورة حتى مع <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">nologo=true</span>. أي صورة من هناك لازم تتقص قبل التسليم. <span class="kind m">مقاس</span></div>
+      <div>· السيرفر بيدي <span class="num">1024×1024</span> مربّع بس، وبيرفض <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">seed</span> و <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">steps</span> و <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">negative_prompt</span>. <span class="kind m">مقاس</span></div>
+      <div>· موديلات FLUX 2 على السيرفر مش شغالة بالـJSON الحالي، محتاجة <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">multipart</span>. اتقاس: <span class="num">502</span>. <span class="kind m">مقاس</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="lbl">نموذج البرومبت النهائي</span>
+    <div dir="ltr" style="direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.75;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;unicode-bidi:isolate">Editorial photograph with a quiet, real feel · a single vintage film camera resting on a dark walnut desk · in a quiet studio with a concrete wall · single soft window light from the left, deep shadows · 35mm lens at f2.8, shallow depth of field · subject in the lower two thirds, generous plain space in the upper third · muted earth tones with one warm accent · plain uncluttered background</div>
+    <p class="note">بعده: مساحة فاضية فوق ← النص العربي طبقة في فوتوبيا أو المحرر ← التصدير.</p>
+  </div>
+
+  <div class="card">
+    <span class="lbl">اللي مش داخل القسم</span>
+    <div style="font-size:11.5px;color:var(--m);line-height:1.85">
+      <div>· مفيش كلام عن موديلات مش متاحة (Nano Banana · GPT-Image · Midjourney) كأنها خيار. لو اتضافت في يوم، ليها قسمها.</div>
+      <div>· مفيش أرقام نِسَب منقولة من مقالات. الجدول فوق مقاس.</div>
+      <div>· مفيش وعود بتعديل صورة موجودة (image-to-image)، مش متاح على المزوّدين المجانيين.</div>
+    </div>
   </div>
 </section>
 
@@ -387,26 +488,10 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   </div>
   <div class="card" id="ckOut"><p class="note">لسه مفيش صورة. اختار تصميم من فوق.</p></div>
 </section>
-<footer>الدستور · نسخة ١ · كل رقم مربوط بقاعدة</footer>
+<footer>الدستور · نسخة ٢ · كل رقم مربوط بقاعدة</footer>
 </div>
 
-<section id="s-fx">
-  <h2><span class="n">القسم ١٣</span>المؤثرات — أدوات فوتوشوب</h2>
-  <p class="lead">كل فلتر في فوتوشوب بنفس اسمه الإنجليزي وتأثيره بالعربي زي ما كتبته، ومعاه حالته. الحالة واحدة من اتنين: <b>فوتوبيا</b> = بالسكريبت جوه فوتوبيا، أو <b>أداة</b> = بنيناها وشغالة في المتصفح على الموبايل — تضغط «افتح الأداة» تحمّل صورتك وتشوف الناتج لايف وتنزّله.</p>
-  <div class="card">
-    <a class="btn" href="fx.html" style="display:block;text-align:center;text-decoration:none">افتح مختبر المؤثرات ↗</a>
-    <p class="note">١٢٩ أداة في ١٢ قسم · كل المعالجة في المتصفح، الصورة مش بتترفع لأي سيرفر · شغال على الموبايل باللمس.</p>
-  </div>
-  <div class="card">
-    <span class="lbl">دوّر على أداة</span>
-    <input id="fxQ" placeholder="Exposure أو تفتيح أو ظل…">
-    <div class="fxBar" id="fxChips"></div>
-    <p class="note" id="fxCount"></p>
-  </div>
-  <div id="fxOut"></div>
-</section>
 <nav><div class="nav">
-  <a href="learn.html" style="flex:0 0 auto;min-width:54px;padding:6px 5px;color:var(--gold);font-size:9px;text-align:center;text-decoration:none;line-height:1.3;white-space:nowrap"><b style="display:block;font-size:14px;font-weight:400;margin-bottom:1px">☰</b>ملف التعليم</a>
   <button data-t="spec" class="on"><b>⌗</b>المواصفات</button>
   <button data-t="gen"><b>✧</b>مولّد</button>
   <button data-t="cats"><b>▥</b>الأقسام</button>
@@ -418,7 +503,6 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
   <button data-t="sets"><b>▩</b>المجاميع</button>
   <button data-t="yt"><b>▶</b>من يوتيوب</button>
   <button data-t="learn"><b>◎</b>التعلّم</button>
-  <button data-t="fx"><b>✦</b>المؤثرات</button>
   <button data-t="prompt"><b>✎</b>البرومبت</button>
 </div></nav>
 <div id="toast">تم النسخ</div>
@@ -727,7 +811,6 @@ const UNOFF=["The Futur","Satori","Gareth David","Film Riot","Learn Color Gradin
 $("#lib").innerHTML=(()=>{let n=0;return LIB.map((g,i)=>`<div class="acc${i===0?" open":""}"><button data-i="${i}">${g.t}<i>${g.r.length?g.r.length+" قاعدة":"فاضية"}</i></button><div class="body">`+
   (g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+
   ((g.srcs&&g.srcs.length)?`<span class="lbl" style="margin-top:8px">مصادر رسمية</span>`+g.srcs.map(x=>`<div class="row"><div class="k" style="font-size:11.5px">${x[0]}</div><div class="v"><a href="${x[1]}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:11px">افتح ↗</a></div></div>`).join(""):"")+
-  `<a href="learn.html" style="display:inline-block;margin:8px 0 0;font-size:11.5px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px">▶ فيديوهات القسم في ملف التعليم</a>`+
   g.r.map(r=>{n++;return `<div class="rule"><p><span class="num">${n}</span> ${r[0]} <span class="num">${r[1]}</span></p><span class="src">${r[2]}${UNOFF.some(u=>String(r[2]).replace(/<[^>]*>/g,"").trim().startsWith(u))?' <span class="kind u">مصدر غير رسمي</span>':''}</span></div>`}).join("")+
   (g.r.length?"":`<p class="note">لسه فاضي — القواعد هتنزل هنا أول ما تيجي من التعلم الذاتي.</p>`)+`</div></div>`).join("")})();
 $$("#lib .acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
@@ -753,21 +836,57 @@ document.addEventListener("click",e=>{const sw=e.target.closest(".sw");if(!sw)re
   (navigator.clipboard?navigator.clipboard.writeText(hex):Promise.reject()).then(()=>toast("تم نسخ "+hex)).catch(()=>toast(hex));});
 
 /* ===== 8) مولّد البرومبت ===== */
+const CAP=589824;
+const TPL={
+ editorial:{style:"Editorial photograph with a quiet, real feel",place:"in a quiet studio with a concrete wall",light:"single soft window light from the left, deep shadows",cam:"35mm lens at f2.8, shallow depth of field",col:"muted earth tones with one warm accent"},
+ "flat-swiss":{style:"Flat Swiss graphic composition, two-dimensional with no depth",place:"on a plain off-white field with no environment",light:"even flat light with no directional shadow",cam:"straight-on flat view with no lens distortion",col:"two flat colours and off-white"},
+ "vector-poster":{style:"Vector poster illustration with bold shapes and crisp edges",place:"on a flat single-colour field",light:"flat graphic shading with no photographic light",cam:"front-on flat view",col:"three flat colours with strong contrast"},
+ "3d-studio":{style:"3D studio render with matte clay materials",place:"on a seamless studio floor",light:"large softbox from the top right with a gentle falloff",cam:"85mm lens at f4, medium depth of field",col:"soft neutrals with one saturated accent"},
+ "sports-matchday":{style:"Broadcast sports matchday photograph at night",place:"on the pitch of an empty floodlit stadium",light:"stadium floodlights from above with a hard rim light",cam:"200mm lens at f2.8, tight depth of field",col:"deep red and off-white with a warm gold accent"},
+ "negative-space":{style:"Minimal photograph where the background carries the frame",place:"against a plain wall with nothing on it",light:"single soft light from the left with a long gentle falloff",cam:"50mm lens at f4, even focus",col:"two muted tones only"},
+ "product-shot":{style:"Product photograph on a plain surface with a commercial studio look",place:"on a plain seamless surface",light:"large softbox from the left with a low fill",cam:"100mm macro at f8, full sharpness",col:"neutral grey with one brand accent"},
+ portrait:{style:"Editorial portrait photograph with natural skin texture",place:"against a plain studio wall",light:"soft window light from the left with a gentle shadow",cam:"85mm lens at f1.8, shallow depth of field",col:"warm neutral skin tones with one deep accent"}
+};
 const MOODS={
- cinematic:"cinematic lighting, deep shadows, teal and orange grade, film grain, shallow depth of field, anamorphic look",
- clean:"clean studio lighting, soft even light, minimal props, airy negative space, crisp focus",
- luxury:"luxurious mood, dark burgundy backdrop, warm gold rim light, glossy highlights, rich contrast, premium editorial feel",
- sport:"dramatic stadium floodlights, dynamic angle, high contrast, motion energy, sweat and texture detail, broadcast sports poster look",
- warm:"warm golden hour light, nostalgic tones, soft haze, gentle contrast, natural colors",
- dark:"low-key lighting, single hard light source, deep blacks, muted palette, moody atmosphere"};
-const FORMAT={poster:"vertical poster, 4:5 aspect ratio",story:"vertical story, 9:16 aspect ratio",thumb:"YouTube thumbnail, 16:9 aspect ratio",social:"square social post, 1:1 aspect ratio",pack:"product packaging hero shot, square 1:1 aspect ratio"};
+ cinematic:"cinematic grade with film grain",
+ clean:"clean even grade, airy and bright",
+ luxury:"luxurious grade with warm gold highlights and rich contrast",
+ sport:"high-contrast broadcast grade, punchy and clean",
+ warm:"warm golden-hour grade with soft haze",
+ dark:"low-key grade with deep blacks and a muted palette"};
+const FORMAT={poster:["4:5","vertical"],story:["9:16","vertical"],thumb:["16:9","horizontal"],social:["1:1","square"],pack:["1:1","square"]};
+const SPACE={
+ up:"subject in the lower two thirds, generous plain space in the upper third",
+ down:"subject in the upper two thirds, generous plain space in the lower third",
+ right:"subject in the left third, generous plain space on the right",
+ left:"subject in the right third, generous plain space on the left"};
+function fitSize(r){const w=Math.round(Math.sqrt(CAP*r));return w+"×"+Math.round(CAP/w);}
+function numTxt(v){return '<b style="direction:ltr;unicode-bidi:isolate;display:inline-block">'+v+'</b>';}
 function genPrompt(silent){
-  const topic=$("#pTopic").value.trim()||"a moody still life";
-  const m=MOODS[$("#pMood").value], f=FORMAT[$("#pType").value];
-  $("#pOut").value=`Photorealistic ${f} about: ${topic}. ${m}. Shot on a full-frame camera, 50mm lens, realistic textures and natural skin tones, true-to-life colors, professional color grading. Composition: clear single focal point in the upper third, generous empty space on one side reserved for Arabic headline text, simple background with depth separation. No text, no letters, no logos, no watermarks, no cartoon or illustration style, no oversaturated colors. High detail, 4k, editorial quality.`;
+  const t=TPL[$("#pTpl").value]||TPL.editorial;
+  const topic=$("#pTopic").value.trim()||"a quiet still life on a plain surface";
+  const mood=MOODS[$("#pMood").value]||"";
+  const f=FORMAT[$("#pType").value]||FORMAT.poster;
+  const parts=[
+    t.style+(mood?", "+mood:""),
+    topic,
+    t.place,
+    t.light,
+    t.cam,
+    SPACE[$("#pSpace").value]+", "+f[1]+" "+f[0]+" frame",
+    t.col,
+    "plain uncluttered background with smooth unmarked surfaces"
+  ];
+  const out=parts.join(" · ");
+  $("#pOut").value=out;
+  const n=out.length, ok=(n>=350&&n<=700);
+  const ar=/[\u0600-\u06FF]/.test(topic);
+  const rr=parseFloat(f[0].split(":")[0])/parseFloat(f[0].split(":")[1]);
+  $("#pLen").innerHTML="الطول "+numTxt(n)+" حرف · "+(ok?"داخل المدى الحلو "+numTxt("350–700"):(n<350?"أقصر من "+numTxt("350"):"أطول من "+numTxt("700")+"، وفوق "+numTxt("900")+" الالتزام بيقل"))+" · المزوّد بيرجّع حوالي "+numTxt(fitSize(rr))+" بكسل، محسوب من سقف "+numTxt(CAP.toLocaleString("en-US"))+" بكسل"+(ar?" · <b>الموضوع فيه حروف عربية، حوّله إنجليزي الأول</b>":"");
   if(!silent)toast("البرومبت جاهز");
 }
 $("#pGen").onclick=()=>genPrompt();
+["pTpl","pType","pMood","pSpace"].forEach(id=>{const el=$("#"+id);if(el)el.onchange=()=>genPrompt(true);});
 $("#pCopy").onclick=()=>{const t=$("#pOut");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast("تم النسخ")).catch(()=>{document.execCommand("copy");toast("تم النسخ")});};
 
 /* ===== 10) الأساسيات الأربعة ===== */
@@ -1274,7 +1393,6 @@ function renderPeopleInfo(){
 function renderCats(){
   $("#cats").innerHTML=CATS.map((c,i)=>`<div class="acc${i===0?" open":""}"><button data-c="${i}">${c.t}<i>${c.types.length} أنواع</i></button><div class="body">
    <p class="note" style="margin:6px 0">${c.s}</p>
-   <a href="learn.html" style="display:inline-block;margin:0 0 8px;font-size:11.5px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px">▶ فيديوهات القسم في التعليم</a>
    ${c.types.map(t=>`<div class="rule"><p><b style="color:#E3B978">${t.n}</b> · <span dir="ltr" style="font-size:11px">${t.size}</span> · عنوان ${t.head} · هامش ${t.m}</p>
      ${t.r.map(r=>`<div class="mis">• ${r}</div>`).join("")}</div>`).join("")}
    </div></div>`).join("");
@@ -2227,45 +2345,11 @@ function sheetFromBrief(){
   im.src=it.img||"";
 }
 
-const FX=[{"n": 1, "t": "Camera Raw", "rows": [["Exposure", "☀️ ↑ تفتيح الصورة / ↓ تعتيمها", "raw"], ["Contrast", "↗ زيادة التباين / ↘ تقليله", "raw"], ["Highlights", "☀️ ↑ تقوية الإضاءات / ↓ استعادتها", "raw"], ["Shadows", "🌑 ↑ إظهار الظلال / ↓ تعتيمها", "raw"], ["Whites", "⚪ ↑ زيادة الأبيض / ↓ تقليله", "raw"], ["Blacks", "⚫ ↑ رفع الأسود / ↓ تعميقه", "raw"], ["Temperature", "🔥 دافئ ↔ بارد ❄️", "raw"], ["Tint", "🟢 أخضر ↔ أرجواني 🟣", "raw"], ["Texture", "🔍 ↑ إبراز الملمس / ↓ تنعيمه", "raw"], ["Clarity", "✨ ↑ وضوح / ↓ نعومة", "raw"], ["Dehaze", "🌫️ ضباب ← إزالة الضباب", "raw"], ["Vibrance", "🎨 ↑ تقوية الألوان الضعيفة / ↓ تهدئتها", "raw"], ["Saturation", "🌈 ↑ تشبع / ↓ بهتان", "raw"], ["Sharpening", "🔪 ↑ حدة التفاصيل / ↓ تقليلها", "raw"], ["Noise Reduction", "📉 تشويش ← تقليل التشويش", "raw"], ["Color Grading", "🎨 ظلال + إضاءات + درجات متوسطة", "ls_gradient"], ["Optics", "📷 تشوه العدسة ← تصحيح", "lenscorr"], ["Geometry", "📐 منظور مائل ← منظور مستقيم", "vanish"], ["Masking", "🎯 تعديل الصورة كلها ← تعديل منطقة محددة", "iris"]]}, {"n": 2, "t": "Blur", "rows": [["Gaussian Blur", "🖼️ صورة واضحة → تمويه ناعم", "gaussian"], ["Motion Blur", "🏃 عنصر ثابت → إحساس بالحركة", "motion"], ["Radial Blur", "🎯 مركز → تمويه دائري أو زووم", "radial"], ["Lens Blur", "📸 خلفية واضحة → عزل عدسة", "lens"], ["Field Blur", "🎯 نقاط مختلفة → درجات عزل", "field"], ["Iris Blur", "🔵 منطقة كاملة → عزل دائري", "iris"], ["Tilt-Shift", "🏙️ مشهد طبيعي → مجسم مصغر", "tiltshift"], ["Path Blur", "➡️ مسار → تمويه اتجاهي", "path"], ["Spin Blur", "🔄 عنصر ثابت → دوران", "spin"], ["Box Blur", "🟦 صورة → تمويه مربعات", "box"], ["Surface Blur", "🧴 سطح خشن → سطح أنعم", "surface"], ["Smart Blur", "🖼️ تفاصيل → تمويه انتقائي", "smart"]]}, {"n": 3, "t": "Sharpen", "rows": [["Sharpen", "صورة ناعمة → حدة أعلى", "sharpen"], ["Sharpen More", "حدة عادية → حدة قوية", "sharpenmore"], ["Sharpen Edges", "حواف ضعيفة → حواف أوضح", "sharpenedges"], ["Unsharp Mask", "تفاصيل ناعمة → تفاصيل بارزة", "unsharp"], ["Smart Sharpen", "صورة أقل حدة → حدة قابلة للتحكم", "smartsharpen"]]}, {"n": 4, "t": "Distort", "rows": [["Displace", "سطح مستقيم → تشويه حسب الخامة", "displace"], ["Pinch", "شكل عادي → ضغط للداخل", "pinch"], ["Spherize", "سطح مسطح → شكل كروي", "spherize"], ["Twirl", "صورة عادية → دوران حلزوني", "twirl"], ["Ripple", "سطح ثابت → تموجات", "ripple"], ["Wave", "صورة مستقيمة → موجات", "wave"], ["ZigZag", "شكل عادي → تعرجات", "zigzag"], ["Shear", "صورة مستقيمة → انحناء", "shear"], ["Polar Coordinates", "مستطيل → شكل قطبي دائري", "polar"], ["Glass", "صورة واضحة → تأثير زجاج مشوه", "glass"], ["Ocean Ripple", "سطح ثابت → تموج مائي", "ocean"]]}, {"n": 5, "t": "Noise", "rows": [["Add Noise", "صورة نظيفة → حبيبات", "addnoise"], ["Reduce Noise", "صورة مشوشة → صورة أنظف", "reducenoise"], ["Despeckle", "بقع صغيرة → تقليل البقع", "despeckle"], ["Dust & Scratches", "غبار وخدوش → تنظيف", "dust"], ["Median", "تفاصيل شاذة → تنعيم البقع", "median"]]}, {"n": 6, "t": "Pixelate", "rows": [["Color Halftone", "صورة → نقاط طباعة ملونة", "halftone"], ["Crystallize", "صورة → بلورات", "crystallize"], ["Facet", "تفاصيل → مساحات لونية", "facet"], ["Fragment", "صورة → تكرار وإزاحة", "fragment"], ["Mezzotint", "صورة → طباعة قديمة", "mezzotint"], ["Mosaic", "صورة → مربعات", "mosaic"], ["Pointillize", "صورة → نقاط لونية", "pointillize"]]}, {"n": 7, "t": "Render", "rows": [["Clouds", "طبقة فارغة → سحب", "clouds"], ["Difference Clouds", "سحب ناعمة → سحب متباينة", "diffclouds"], ["Fibers", "طبقة فارغة → ألياف", "fibers"], ["Lens Flare", "صورة → وهج عدسة", "flare"], ["Lighting Effects", "إضاءة عادية → إضاءة موجهة", "lighting"]]}, {"n": 8, "t": "Stylize", "rows": [["Diffuse", "حواف منتظمة → تشتيت", "diffuse"], ["Emboss", "سطح مسطح → بروز أو حفر", "emboss"], ["Extrude", "شكل مسطح → امتداد ثلاثي الأبعاد", "extrude"], ["Find Edges", "صورة → خطوط الحواف", "findedges"], ["Oil Paint", "صورة → لوحة زيتية", "oilpaint"], ["Solarize", "صورة عادية → تأثير فوتوغرافي غير تقليدي", "solarize"], ["Tiles", "صورة → بلاطات", "tiles"], ["Trace Contour", "درجات لونية → خطوط حدود", "tracecontour"], ["Wind", "صورة ثابتة → خطوط حركة", "wind"]]}, {"n": 9, "t": "Filter Gallery", "rows": [["Colored Pencil", "صورة → رسم أقلام ملونة", "coloredpencil"], ["Cutout", "صورة → أشكال مسطحة", "cutout"], ["Dry Brush", "صورة → فرشاة جافة", "drybrush"], ["Film Grain", "صورة → حبيبات فيلم", "filmgrain"], ["Fresco", "صورة → رسم جداري", "fresco"], ["Neon Glow", "صورة → توهج نيون", "neonglow"], ["Paint Daubs", "صورة → ضربات فرشاة", "paintdaubs"], ["Palette Knife", "صورة → سكينة رسم", "paletteknife"], ["Plastic Wrap", "صورة → سطح بلاستيكي", "plasticwrap"], ["Poster Edges", "صورة → حواف بوستر", "posteredges"], ["Rough Pastels", "صورة → باستيل خشن", "roughpastels"], ["Smudge Stick", "صورة → تلطيخ", "smudgestick"], ["Sponge", "صورة → تأثير إسفنجي", "sponge"], ["Watercolor", "صورة → ألوان مائية", "watercolor"], ["Crosshatch", "صورة → خطوط متقاطعة", "crosshatch"], ["Spatter", "صورة → تناثر ألوان", "spatter"], ["Sumi-e", "صورة → حبر ياباني", "sumie"], ["Charcoal", "صورة → فحم", "charcoal"], ["Chrome", "صورة → كروم", "chrome"], ["Graphic Pen", "صورة → قلم تخطيط", "graphicpen"], ["Photocopy", "صورة → تصوير ضوئي", "photocopy"], ["Stamp", "صورة → ختم", "stamp"], ["Torn Edges", "صورة → حواف ممزقة", "tornedges"], ["Craquelure", "سطح → تشققات", "craquelure"], ["Grain", "صورة → تحبيب", "grain"], ["Stained Glass", "صورة → زجاج معشق", "stainedglass"], ["Texturizer", "صورة → خامة", "texturizer"]]}, {"n": 10, "t": "Liquify", "rows": [["Forward Warp", "دفع أجزاء الصورة → اتجاه جديد", "lqwarp"], ["Reconstruct", "شكل معدل → استعادة الأصل", "lqreconstruct"], ["Smooth", "تشوهات → انتقالات أنعم", "lqsmooth"], ["Twirl", "منطقة ثابتة → دوران", "lqtwirl"], ["Pucker", "منطقة عادية → ضغط للداخل", "lqpucker"], ["Bloat", "منطقة عادية → توسع للخارج", "lqbloat"], ["Push Left", "بكسلات → إزاحة جانبية", "lqpush"], ["Freeze Mask", "منطقة مكشوفة → منطقة محمية", "freeze"], ["Thaw Mask", "منطقة محمية → منطقة قابلة للتعديل", "thaw"], ["Face-Aware Liquify", "وجه → تحكم في عناصر الوجه", "faceaware"]]}, {"n": 11, "t": "أدوات متخصصة", "rows": [["Neural Filters", "صورة عادية → معالجة ذكية", "neural"], ["Vanishing Point", "سطح عادي → منظور مطابق", "vanish"], ["Lens Correction", "تشوه عدسة → تصحيح", "lenscorr"], ["Adaptive Wide Angle", "تشوه واسع → خطوط أكثر استقامة", "adaptive"], ["High Pass", "صورة → استخراج الحواف", "highpass"], ["Offset", "صورة → إزاحة مكانية", "offset"], ["Maximum", "مناطق فاتحة → توسع", "maximum"], ["Minimum", "مناطق داكنة → توسع", "minimum"], ["Custom", "صورة → معالجة بمعادلة مخصصة", "custom"]]}, {"n": 12, "t": "Layer Styles", "rows": [["Drop Shadow", "عنصر → ظل خارجي", "ls_drop"], ["Inner Shadow", "عنصر → ظل داخلي", "ls_inner"], ["Outer Glow", "عنصر → توهج خارجي", "ls_outer"], ["Inner Glow", "عنصر → توهج داخلي", "ls_innerglow"], ["Bevel & Emboss", "نص مسطح → نص بارز", "ls_bevel"], ["Satin", "عنصر → انعكاس داخلي", "ls_satin"], ["Color Overlay", "عنصر → لون موحد", "ls_color"], ["Gradient Overlay", "عنصر → تدرج لوني", "ls_gradient"], ["Pattern Overlay", "عنصر → خامة", "ls_pattern"], ["Stroke", "عنصر → إطار", "ls_stroke"]]}];
-const FXAP=["coloredpencil","cutout","drybrush","filmgrain","fresco","neonglow","paintdaubs","paletteknife","plasticwrap","posteredges","roughpastels","smudgestick","sponge","watercolor","crosshatch","spatter","sumie","charcoal","chrome","graphicpen","photocopy","stamp","tornedges","craquelure","grain","stainedglass","texturizer","path","glass","displace","neural","vanish","adaptive","custom","faceaware"];
-const FXART=FX.find(g=>g.n===9); 
-function fxRender(){
-  if(!$("#fxChips"))return;
-  if(!fxRender._i){
-    $("#fxChips").innerHTML=[["كل الأقسام",0]].concat(FX.map(g=>[g.t,g.n])).map(([t,n],i)=>`<button class="chip ${i===0?"on":""}" data-n="${n}">${t}</button>`).join("");
-    $$("#fxChips .chip").forEach(b=>b.onclick=()=>{fxRender._g=+b.dataset.n;$$("#fxChips .chip").forEach(x=>x.classList.toggle("on",x===b));fxRender._open={};fxPaint();});
-    $("#fxQ").oninput=()=>fxPaint();
-    fxRender._i=1;fxRender._g=0;fxRender._open={1:true};
-  }
-  fxPaint();
-}
-function fxPaint(){
-  const q=($("#fxQ").value||"").trim().toLowerCase(),g=fxRender._g||0;
-  const open=fxRender._open||(fxRender._open={});
-  let total=0,html="";
-  FX.filter(x=>g===0||x.n===g).forEach(gr=>{
-    const rows=gr.rows.filter(r=>!q||r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q));
-    if(!rows.length)return; total+=rows.length;
-    const isOpen=(q||g!==0||open[gr.n]);
-    html+=`<div class="fxG ${isOpen?"open":""}"><button data-g="${gr.n}">${gr.t}<i>${rows.length} أداة ${isOpen?"▾":"▸"}</i></button><div class="in">`;
-    html+=rows.map(([en,ar,tid])=>{
-      const ap=FXAP.includes(tid);
-      return `<div class="fxRow"><span class="en">${en}</span><span class="ar">${ar}</span>
-      <div class="st"><b class="${ap?"ap":""}">أداة${ap?" · تقريب":""}</b><a href="fx.html#${tid}">افتح الأداة ↗</a></div></div>`;
-    }).join("");
-    html+=`</div></div>`;
-  });
-  $("#fxOut").innerHTML=html||`<div class="card"><p class="note">مفيش أداة بالاسم ده.</p></div>`;
-  $("#fxCount").textContent=total+" أداة معروضة من ١٢٩";
-  $$("#fxOut .fxG>button").forEach(b=>b.onclick=()=>{const n=+b.dataset.g;fxRender._open[n]=!fxRender._open[n];fxPaint();});
-}
-
 /* ===== 9) التابات والتشغيل ===== */
 function showTab(t){
   $$("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+t));
   $$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit(); if(t==="lib")srchInit(); if(t==="fx")fxRender();
+  set(S.tab,t); if(t==="gen")renderGen(); if(t==="ck")ckInit(); if(t==="fund")distInit(); if(t==="lib")srchInit();
   const nb=$$(".nav button").find(b=>b.dataset.t===t); if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
 }
