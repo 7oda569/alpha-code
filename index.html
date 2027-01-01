@@ -303,7 +303,7 @@ footer{text-align:center;font-size:10.5px;color:var(--m);padding:18px 0 6px}
     <span class="lbl">المزوّد</span>
     <select id="pProv"></select>
     <span class="lbl">الموضوع</span>
-    <textarea id="pSubject" rows="2" dir="ltr" style="text-align:left">a single vintage film camera resting on a dark walnut desk</textarea>
+    <textarea id="pSubject" rows="2" dir="ltr" style="text-align:left;min-height:64px">a single vintage film camera resting on a dark walnut desk</textarea>
     <p class="note" style="margin:4px 0 0">الموضوع بالإنجليزي. العربي بيدوّش الموديل، ومكانه طبقة النص بعدين.</p>
     <span class="lbl">التكوين</span>
     <select id="pComp"></select>
@@ -782,8 +782,9 @@ function pkProv(){
     const v=PACK.providers[k],c=v.constraints||{},m=v.measured||{};
     let t='<div style="font-size:12.6px;line-height:1.7"><b>'+esc(v.ar)+'</b> '+kb("مقاس")+'</div>';
     const bits=[];
-    if(c.maxChars)bits.push("أقصى "+c.maxChars+" حرف");
-    if(c.recommendedChars)bits.push("المستحسن "+c.recommendedChars);
+    bits.push("المدى الموصى به "+BUDGET.rec[0]+"–"+BUDGET.rec[1]);
+    bits.push("أقصى حد "+BUDGET.max);
+    if(c.maxChars&&c.maxChars>BUDGET.max)bits.push("سقف تقني "+c.maxChars+" حرف");
     if(c.areaMaxPx)bits.push("سقف "+c.areaMaxPx.toLocaleString("en-US")+" بكسل");
     if(c.negative===false)bits.push("نيجاتيف: مفيش");
     if(c.seed===false)bits.push("seed: مفيش");
@@ -810,6 +811,7 @@ function pkSrc(){
   $("#pkSrc").innerHTML=PACK.sources.map(s=>line('<div style="font-size:11.5px;line-height:1.7"><a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:var(--gold2)">'+esc(s.title)+'</a></div><div class="note" style="margin-top:2px">'+esc(s.usedFor)+'</div>')).join("");
 }
 
+const BUDGET={rec:[350,700],max:900};
 function promptOf(){
   const p=PACK.presets.find(x=>x.id===$("#pTpl").value)||PACK.presets[0],d=p.defaults;
   const subject=($("#pSubject").value||"").trim()||d.subject||"a quiet still life on a plain surface";
@@ -822,19 +824,20 @@ function lintPrompt(t){
     if(c.id==="too-long"||c.id==="too-short")return;
     try{if(new RegExp(c.test,"i").test(t))out.push(c.message_ar);}catch(e){}
   });
-  const prov=$("#pProv").value,lim=PACK.promptSkeleton.lengthBudget[prov]||[350,700];
-  if(t.length>lim[1])out.push("الطول "+t.length+" فوق ميزانية المزوّد ("+lim[1]+" حرف) — اقصر وخلّي الأهم في الأول.");
-  if(t.length<lim[0])out.push("الطول "+t.length+" أقل من "+lim[0]+" حرف — الموضوع لوحده مش كفاية، ضيف إضاءة وتكوين.");
+  const rec=BUDGET.rec,max=BUDGET.max;
+  if(t.length>max)out.push("الطول "+t.length+" فوق أقصى حد ("+max+" حرف) — المزوّد مش هيقبله، اقصر.");
+  else if(t.length>rec[1])out.push("الطول "+t.length+" فوق المدى الموصى به ("+rec[1]+" حرف) — فوق كده الصورة بتبقى عامة، لسه مقبول لحد "+max+".");
+  if(t.length<rec[0])out.push("الطول "+t.length+" أقل من "+rec[0]+" حرف — الموضوع لوحده مش كفاية، ضيف إضاءة وتكوين.");
   return out;
 }
 function genPrompt(silent){
   const t=promptOf();
   $("#pOut").value=t;
-  const prov=$("#pProv").value,lim=PACK.promptSkeleton.lengthBudget[prov]||[350,700];
+  const prov=$("#pProv").value,rec=BUDGET.rec,max=BUDGET.max;
   const ratio=$("#pType").value,ar=PACK.aspectTable.find(a=>a.ratio===ratio)||PACK.aspectTable[0];
   const sizeTxt=prov==="worker-flux"?(ar.worker?"المقاس "+numTxt(ar.worker[0]+"×"+ar.worker[1]+" بكسل"):"السيرفر بيدي 1:1 بس، فالنسبة دي مش متاحة عليه"):"المقاس "+numTxt(ar.pollinations[0]+"×"+ar.pollinations[1]+" بكسل");
-  const ok=t.length>=lim[0]&&t.length<=lim[1];
-  $("#pLen").innerHTML="الطول "+numTxt(t.length)+" حرف · ميزانية "+numTxt(lim[0]+"–"+lim[1])+" للمزوّد ده · "+(ok?"داخل المدى":"برة المدى")+" · "+sizeTxt;
+  const state=t.length>max?"برة المدى (فوق السقف)":(t.length>rec[1]?"فوق الموصى به، تحت السقف":(t.length<rec[0]?"أقصر من الموصى به":"داخل المدى"));
+  $("#pLen").innerHTML="الطول "+numTxt(t.length)+" حرف · المدى الموصى به "+numTxt(rec[0]+"–"+rec[1])+" · أقصى حد "+numTxt(max)+" · "+state+" · "+sizeTxt;
   const warn=lintPrompt(t);
   $("#pLint").innerHTML=warn.length?warn.map(w=>'<div class="note" style="color:#E8A0A0;margin-top:6px">· '+esc(w)+'</div>').join(""):'<div class="note" style="color:#7BD9AC;margin-top:6px">· مفيش تحذيرات: مفيش عربي، مفيش نيجاتيف، مفيش tags جودة، والطول جوه الميزانية.</div>';
   if(!silent)toast("البرومبت جاهز");
